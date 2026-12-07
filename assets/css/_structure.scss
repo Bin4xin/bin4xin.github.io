@@ -431,7 +431,7 @@ aside#sidebar1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 0px;
+    padding: 6px 8px;
     font-size: 0.8125rem;
     font-weight: 600;
     color: #1f2328;
@@ -473,6 +473,80 @@ details[open] > summary::after {
 #sidebar1 details > summary::-webkit-details-marker,
 #sidebar1 details > summary::marker {
 	display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Disclosure Chevron — 展开/收起指示器（唯一来源）
+   --------------------------------------------------------------
+   侧栏导航分组 #help-nav .nav-group-title 与页脚分组
+   #footerwrap .ftr-main-row details > summary 共用同一个箭头：
+     · 图形由 mask 绘制，取色跟随 currentColor，自动适配深色模式
+     · 展开态只做 transform 旋转，不再替换 content，避免闪烁并保留动画
+   ══════════════════════════════════════════════════════════════ */
+
+/* 沿用 ionicons chevron 的路径，按 16×16 视口等比缩放 */
+$chevron-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 5.75 8 10.25 12.5 5.75' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+@mixin disclosure-chevron {
+	content: '';
+	display: inline-block;
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	border-radius: 0;
+	background-color: currentColor;
+	-webkit-mask-image: $chevron-icon;
+	mask-image: $chevron-icon;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	transition: transform 0.2s ease;
+}
+
+/* 侧栏导航分组 + 页脚分组 */
+#help-nav .nav-group-title::after,
+#footerwrap .ftr-main-row details > summary::after {
+	@include disclosure-chevron;
+}
+
+/* 左右布局：标题靠左，箭头靠右 */
+#help-nav .nav-group-title,
+#footerwrap .ftr-main-row details > summary {
+	justify-content: flex-start;
+}
+#help-nav .nav-group-title::after,
+#footerwrap .ftr-main-row details > summary::after {
+	margin-left: auto;
+}
+
+/* 侧栏：箭头使用弱化的辅助色 */
+#help-nav .nav-group-title::after {
+	color: #7c8083;
+	@include dark{
+		color: #8b949e;
+	}
+}
+
+/* 页脚：箭头跟随页脚文本色（--ftr-text 定义于 _includes/footer.html） */
+#footerwrap .ftr-main-row details > summary::after {
+	color: var(--ftr-text, #656d76);
+}
+
+/* 展开态：箭头原地旋转（覆盖全局 details[open] > summary::after 的 rotate(90deg)） */
+#help-nav details[open] > .nav-group-title::after,
+#footerwrap .ftr-main-row details[open] > summary::after {
+	transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#help-nav .nav-group-title::after,
+	#footerwrap .ftr-main-row details > summary::after {
+		transition: none;
+	}
 }
 
 /* Nav items list */
