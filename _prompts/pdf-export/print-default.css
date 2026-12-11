@@ -1,0 +1,244 @@
+/*
+ * print-default.css — 通用打印兜底样式
+ *
+ * 用途：站点自身没有 @media print 规则（或规则不完整）时，注入本文件，
+ *       使页面获得一份可用的 A4 文档版式。
+ *
+ * 使用方式（Playwright）：
+ *   await page.emulateMedia({ media: 'print' });
+ *   await page.addStyleTag({ content: fs.readFileSync('print-default.css','utf8') });
+ *
+ * 前提：站点已在 <head> 引入了自己的样式表。本文件只做打印期覆盖，
+ *       不定义视觉风格，只保证「可打印、可分页、层级清晰」。
+ *
+ * 若站点已有 @media print 规则，优先用站点自己的；本文件仅作兜底。
+ */
+
+@media print {
+  /* ── 页面几何 ──────────────────────────────────────────
+     preferCSSPageSize:true 时由这条 @page 决定纸张与页边距。
+     margin 用 mm 是为了与常规打印习惯一致。 */
+  @page {
+    size: A4 portrait;
+    margin: 18mm 16mm;
+  }
+  /* 首页通常顶部要留白（封面感），需要时启用：
+  @page :first { margin-top: 24mm; }
+  */
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    /* 打印页宽 = A4 宽 - 左右页边距，必须让内容用满，否则会再被缩放一次 */
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    /* 打印用纯黑，避免大面积着色的墨量 */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ── 隐藏交互元素 ──────────────────────────────────────
+     导航、侧栏、按钮等在纸面上没有意义。这里用「语义 + 常见类名」双重匹配，
+     不依赖站点特有命名。 */
+  nav, aside, header nav, footer, .sidebar, .site-nav, .site-header,
+  .navbar, .nav, .menu, .breadcrumb, .breadcrumbs, .toc, .table-of-contents,
+  .sidebar-toggle, .menu-toggle, .theme-toggle, .search-box, .search,
+  .pagination, .pager, .comments, .comment-form, .share-buttons,
+  .social-share, .newsletter, .subscribe, .cookie-banner, .back-to-top,
+  .skip-link, .anchor-link, .copy-btn, .copy-button, .code-copy,
+  [role="navigation"], [role="banner"], [role="complementary"], [role="search"],
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* ── 版心 ──────────────────────────────────────────────
+     把内容容器拉满打印宽度，并去掉屏幕态的阴影/圆角/背景。 */
+  main, article, .content, .post-content, .entry-content, .markdown-body,
+  .doc-article-body, .article-content, .page-content, .post, .wrapper {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    float: none !important;
+    display: block !important;
+  }
+
+  /* ── 排版基线 ──────────────────────────────────────────
+     正文 11pt / 行高 1.7 是在 A4 上可读且不浪费纸面的常用组合。 */
+  body, p, li, dd, dt, td, th, blockquote, figcaption {
+    font-size: 11pt !important;
+    line-height: 1.7 !important;
+    color: #000 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* ── 标题层级 ──────────────────────────────────────────
+     用「视觉字号 + 留白」区分层级，不依赖 h1~h6 的语义标签，
+     因为很多站点的正文 h1 就是文章标题。
+     page-break-after:avoid 防止标题被单独甩到页尾。 */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+  }
+  h1 { font-size: 20pt !important; margin: 18pt 0 10pt !important; }
+  h2 {
+    font-size: 15pt !important;
+    margin: 16pt 0 8pt !important;
+    padding-bottom: 3pt;
+    border-bottom: 1px solid #bbb;
+  }
+  h3 { font-size: 13pt !important; margin: 13pt 0 6pt !important; }
+  h4 { font-size: 11.5pt !important; margin: 11pt 0 5pt !important; }
+  h5, h6 { font-size: 11pt !important; margin: 10pt 0 5pt !important; }
+
+  /* ── 段落与列表 ──────────────────────────────────────── */
+  p { margin: 0 0 8pt !important; }
+  ul, ol { margin: 0 0 9pt !important; padding-left: 20pt !important; }
+  li { margin-bottom: 3pt !important; }
+  li > ul, li > ol { margin-top: 3pt !important; margin-bottom: 3pt !important; }
+
+  /* ── 链接 ──────────────────────────────────────────────
+     纸面上颜色不可靠，加下划线保证可辨识。
+     外部链接在正文后补上 URL（站内相对链接不补）。 */
+  a { color: #000 !important; text-decoration: underline !important; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555;
+    word-break: break-all;
+  }
+  a[href^="#"]::after,
+  a[href^="/"]::after { content: "" !important; }
+
+  /* ── 表格 ──────────────────────────────────────────────
+     表头加浅底、边框转灰，保证灰度打印仍可读。
+     page-break-inside:avoid 防止表格被拦腰截断。 */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin: 0 0 10pt !important;
+  }
+  th, td {
+    border: 1px solid #999 !important;
+    padding: 5pt 7pt !important;
+    text-align: left !important;
+    vertical-align: top !important;
+    word-break: break-word;
+  }
+  th {
+    background: #f0f0f0 !important;
+    font-weight: 700 !important;
+  }
+  /* 跨页表格允许断行时，表头随每页重复 */
+  thead { display: table-header-group !important; }
+  tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+  caption {
+    caption-side: top !important;
+    font-size: 9.5pt !important;
+    text-align: left !important;
+    padding-bottom: 4pt !important;
+    color: #333 !important;
+  }
+
+  /* ── 代码 ──────────────────────────────────────────────
+     浅底 + 边框，保留缩进；8pt 字号以容纳较长行。
+     pre 整体不跨页断开，inline code 保持行内。 */
+  pre {
+    background: #f5f5f5 !important;
+    border: 1px solid #ddd !important;
+    padding: 8pt !important;
+    font-size: 8pt !important;
+    line-height: 1.5 !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  pre code {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    color: inherit !important;
+  }
+  code, kbd, samp {
+    font-size: 9pt !important;
+    background: #f0f0f0 !important;
+    border: 1px solid #ddd !important;
+    padding: 0 2pt !important;
+    border-radius: 0 !important;
+  }
+  /* 行内代码与正文同字号基线，避免行高跳动 */
+  p code, li code, td code, th code {
+    font-size: 9pt !important;
+  }
+
+  /* ── 引用块 ──────────────────────────────────────────── */
+  blockquote {
+    border-left: 3pt solid #888 !important;
+    background: #f9f9f9 !important;
+    color: #222 !important;
+    padding: 7pt 10pt !important;
+    margin: 0 0 9pt !important;
+    border-radius: 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  blockquote p:last-child { margin-bottom: 0 !important; }
+
+  /* ── 图片与媒体 ────────────────────────────────────────
+     移除屏幕态的懒加载占位与圆角；max-width 保证不溢出页面。 */
+  img, svg, video, canvas {
+    max-width: 100% !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  figure {
+    margin: 0 0 10pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  figcaption {
+    font-size: 9pt !important;
+    color: #444 !important;
+    text-align: center !important;
+    padding-top: 3pt !important;
+  }
+
+  /* ── 分隔线 ──────────────────────────────────────────── */
+  hr {
+    border: 0 !important;
+    border-top: 1px solid #ccc !important;
+    margin: 14pt 0 !important;
+  }
+
+  /* ── 其他 ────────────────────────────────────────────── */
+  dl { margin: 0 0 9pt !important; }
+  dt { font-weight: 700 !important; margin-bottom: 3pt !important; }
+  dd { margin: 0 0 6pt 0 !important; padding-left: 14pt !important; }
+  small { font-size: 9pt !important; }
+  mark { background: #fff !important; color: #000 !important; }
+  /* 打印时强制展开所有折叠内容 */
+  details { display: block !important; }
+  details > summary { display: block !important; }
+}

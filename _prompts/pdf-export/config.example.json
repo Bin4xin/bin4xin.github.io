@@ -1,0 +1,61 @@
+{
+  "//": "pdf-export 配置文件示例。复制为 config.json 后按站点实际结构修改。",
+
+  "baseUrl": "http://127.0.0.1:4000",
+  "items": [
+    {
+      "seq": 1,
+      "slug": "01_overview_scope",
+      "title": "检测对象与检测框架总览",
+      "url": "/document/19_miniapp_privacy_compliance/01_overview_scope/"
+    },
+    {
+      "seq": 2,
+      "slug": "02_overview_three_in_one",
+      "title": "三结合方法详解",
+      "url": "/document/19_miniapp_privacy_compliance/02_overview_three_in_one/"
+    }
+  ],
+
+  "output": {
+    "dir": "/home/bin4xin/aiWorkspace",
+    "perFolder": 6,
+    "folderPrefix": "Y26-S",
+    "zipName": "Y26-allyear.zip",
+    "manifestName": "manifest.md"
+  },
+
+  "render": {
+    "format": "A4",
+    "printBackground": true,
+    "displayHeaderFooter": false,
+    "preferCSSPageSize": true,
+    "margin": { "top": "0", "right": "0", "bottom": "0", "left": "0" },
+    "viewport": { "width": 1280, "height": 1400 },
+    "settleMs": 1200,
+    "printSettleMs": 600,
+    "retries": 3,
+    "minBytes": 20000,
+    "minBodyChars": 200
+  },
+
+  "selectors": {
+    "//": "站点无 print CSS 时，用这些选择器定位正文容器以便套用通用样式",
+    "title": ".doc-article-title",
+    "body": ".doc-article-body",
+    "article": "article"
+  },
+
+  "css": {
+    "//": "overrideCss: 相对本文件的路径，留空则不注入；builtinPrintCss: true 时注入 print-default.css 兜底",
+    "overrideCss": "override.css",
+    "builtinPrintCss": false,
+    "dropPaddingBottom": true
+  },
+
+  "validation": {
+    "blankInkRatio": 0.002,
+    "minPages": 1,
+    "expectA4Portrait": true
+  }
+}
