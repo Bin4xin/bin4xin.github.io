@@ -9,11 +9,11 @@
 
 **Security Researcher · Builder · Sentinel**
 
-<img src="https://github.com/Bin4xin/bin4xin.github.io/actions/workflows/deploy.yml/badge.svg" alt="build" />
-<img src="https://img.shields.io/github/license/Bin4xin/bin4xin.github.io?style=flat-square&logo=opensourceinitiative&logoColor=white&label=license" alt="license" />
-<img src="https://img.shields.io/github/stars/Bin4xin/bin4xin.github.io?style=flat-square&logo=github&logoColor=white&color=F01878" alt="stars" />
-<img src="https://img.shields.io/github/forks/Bin4xin/bin4xin.github.io?style=flat-square&logo=git&logoColor=white&color=FFCC66" alt="forks" />
-<img src="https://img.shields.io/github/last-commit/Bin4xin/bin4xin.github.io?style=flat-square&logo=git&logoColor=white&color=3366CC" alt="last commit" />
+<img src="https://img.shields.io/github/actions/workflow/status/Bin4xin/bin4xin.github.io/deploy.yml?style=flat&logo=githubactions&logoColor=white" alt="build" />
+<img src="https://img.shields.io/github/license/Bin4xin/bin4xin.github.io?style=flat&logo=opensourceinitiative&logoColor=white&label=license" alt="license" />
+<img src="https://img.shields.io/github/stars/Bin4xin/bin4xin.github.io?style=flat&logo=github&logoColor=white&color=F01878" alt="stars" />
+<img src="https://img.shields.io/github/forks/Bin4xin/bin4xin.github.io?style=flat&logo=git&logoColor=white&color=FFCC66" alt="forks" />
+<img src="https://img.shields.io/github/last-commit/Bin4xin/bin4xin.github.io?style=flat&logo=git&logoColor=white&color=3366CC" alt="last commit" />
 
 </div>
 
@@ -42,16 +42,16 @@ I'm **Bin4xin** (哨兵), a security researcher who builds, breaks, and document
 <table>
 <tr>
 <td align="center" width="25%">
-<a href="https://bin4xin.github.io/"><img src="https://img.shields.io/badge/Blog-F01878?style=for-the-badge&logo=ghost&logoColor=white" alt="Blog"/></a><br><sub><a href="https://bin4xin.github.io/">bin4xin.github.io</a></sub>
+<a href="https://bin4xin.github.io/"><img src="https://img.shields.io/badge/Blog-F01878?style=flat&logo=ghost&logoColor=white" alt="Blog"/></a><br><sub><a href="https://bin4xin.github.io/">bin4xin.github.io</a></sub>
 </td>
 <td align="center" width="25%">
-<a href="https://bin4xin.github.io/document/"><img src="https://img.shields.io/badge/Document-FF8204?style=for-the-badge&logo=bookstack&logoColor=white" alt="Document"/></a><br><sub><a href="https://bin4xin.github.io/document/">Doc Library</a></sub>
+<a href="https://bin4xin.github.io/document/"><img src="https://img.shields.io/badge/Document-FF8204?style=flat&logo=bookstack&logoColor=white" alt="Document"/></a><br><sub><a href="https://bin4xin.github.io/document/">Doc Library</a></sub>
 </td>
 <td align="center" width="25%">
-<a href="https://github.com/Bin4xin/bin4xin.github.io/wiki"><img src="https://img.shields.io/badge/Wiki-3366CC?style=for-the-badge&logo=wikimediafoundation&logoColor=white" alt="Wiki"/></a><br><sub><a href="https://github.com/Bin4xin/bin4xin.github.io/wiki">Knowledge Base</a></sub>
+<a href="https://github.com/Bin4xin/bin4xin.github.io/wiki"><img src="https://img.shields.io/badge/Wiki-3366CC?style=flat&logo=wikimediafoundation&logoColor=white" alt="Wiki"/></a><br><sub><a href="https://github.com/Bin4xin/bin4xin.github.io/wiki">Knowledge Base</a></sub>
 </td>
 <td align="center" width="25%">
-<a href="https://bin4xin.github.io/changelog/"><img src="https://img.shields.io/badge/Changelog-663399?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Changelog"/></a><br><sub><a href="https://bin4xin.github.io/changelog/">History</a></sub>
+<a href="https://bin4xin.github.io/changelog/"><img src="https://img.shields.io/badge/Changelog-663399?style=flat&logo=readthedocs&logoColor=white" alt="Changelog"/></a><br><sub><a href="https://bin4xin.github.io/changelog/">History</a></sub>
 </td>
 </tr>
 </table>
@@ -61,7 +61,7 @@ I'm **Bin4xin** (哨兵), a security researcher who builds, breaks, and document
 
 <!-- Profile counter + Stats badges (no Vercel dependency) -->
 <a href="https://github.com/Bin4xin">
-<img src="https://komarev.com/ghpvc/?username=Bin4xin&color=663399&style=for-the-badge&label=PROFILE+VIEWS" alt="profile views"/>
+<img src="https://komarev.com/ghpvc/?username=Bin4xin&color=663399&style=flat&label=PROFILE+VIEWS" alt="profile views"/>
 </a>
 <br><br>
 
@@ -217,7 +217,7 @@ bin4xin.github.io/
 
 <br>
 
-<img src="https://github.com/Bin4xin/bin4xin.github.io/actions/workflows/deploy.yml/badge.svg" alt="sentinel-sec build sync and reload" />
+<img src="https://img.shields.io/github/actions/workflow/status/Bin4xin/bin4xin.github.io/deploy.yml?style=flat&logo=githubactions&logoColor=white" alt="sentinel-sec build sync and reload" />
 
 <br>
 
