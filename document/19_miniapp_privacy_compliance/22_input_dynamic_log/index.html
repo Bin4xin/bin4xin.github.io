@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>输入数据（三）：动态行为采集数据 | © 哨兵</title>
+  <meta name="description" content="说明动态行为采集数据的来源与字段构成，解释完整网络请求 URL 与发生时间两个字段的判定价值，说明单会话的统计口径，并列举该日志在本系列中支撑的具体结论。">
+
+  <head>
+<meta charset="utf-8">
+<!--dev siwtch-->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name='mobile-web-app-capable' content='yes'/>
+<meta name='full-screen' content='true'/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--dev switch end-->
+<meta name="description" content="本站由哨兵安全实验室支持创办">
+
+    <meta name="baidu-site-verification" content="codeva-Bt0LqEvH6L" />
+<link rel="shortcut icon" href="/assets/img/favicon.png">
+<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="© 哨兵" />
+
+
+
+
+<!-- Open Graph metadata -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="输入数据（三）：动态行为采集数据 | © 哨兵" />
+<meta property="og:description" content="本站由哨兵安全实验室支持创办" />
+<meta property="og:image" content="https://bin4xin.github.io/assets/img/logo-share.png" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
+<meta property="og:url" content="https://bin4xin.github.io/document/19_miniapp_privacy_compliance/22_input_dynamic_log/" />
+<title> 输入数据（三）：动态行为采集数据 | © 哨兵 | SENTINEL SECURITY, LAB</title>
+<link rel="stylesheet" href="/assets/css/cate-document.css">
+<link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css">
+<link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+<!-- Bootstrap core CSS -->
+<link href="/assets/css/bootstrap.css" rel="stylesheet">
+<link href="/assets/css/bilibili_icon.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+<link href="/assets/css/style.css" rel="stylesheet">
+<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
+<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="/assets/css/card.css">
+
+<script src="/assets/js/jquery.min.js"></script>
+<!-- #### defer load ####################################################################################-->
+<script src="/assets/js/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
+<script defer src="/assets/js/pace.min.js"></script>
+<!-- #### defer load end ################################################################################-->
+
+<script defer src="/assets/js/jquery.sticky/1.0.4/jquery.sticky.js"></script>
+<script src="/assets/js/bootstrap.min.js"></script>
+
+
+</head>
+
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+</head>
+<body>
+    <div class="prefers-cs" role="group" aria-label="切换颜色主题">
+    <button class="prefers-cs-btn" data-pref="light" title="亮色模式">
+      <i class="fas fa-sun"></i>
+      <span class="prefers-cs-label">Light</span>
+    </button>
+    <button class="prefers-cs-btn" data-pref="auto" title="跟随系统">
+      <i class="fas fa-circle-half-stroke"></i>
+      <span class="prefers-cs-label">Auto</span>
+    </button>
+    <button class="prefers-cs-btn" data-pref="dark" title="暗色模式">
+      <i class="fas fa-moon"></i>
+      <span class="prefers-cs-label">Dark</span>
+    </button>
+  </div>
+  
+  <script>
+  (function(){
+    'use strict';
+  
+    var KEY  = 'prefers-color-scheme';
+    var btns = document.querySelectorAll('.prefers-cs-btn');
+  
+    function getSystemTheme(){
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+  
+    function applyTheme(theme){
+      if(theme === 'auto'){
+        theme = getSystemTheme();
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+  
+    function updateActiveState(pref){
+      btns.forEach(function(b){
+        b.classList.toggle('is-active', b.getAttribute('data-pref') === pref);
+      });
+    }
+  
+    // Init
+    var saved = localStorage.getItem(KEY) || 'auto';
+    applyTheme(saved);
+    updateActiveState(saved);
+  
+    // Click handlers
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pref = this.getAttribute('data-pref');
+        localStorage.setItem(KEY, pref);
+        applyTheme(pref);
+        updateActiveState(pref);
+      });
+    });
+  
+    // System theme change
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){
+      var current = localStorage.getItem(KEY) || 'auto';
+      if(current === 'auto'){
+        applyTheme('auto');
+      }
+    });
+  })();
+  </script>
+
+  <!-- Mobile sidebar toggle -->
+  <button class="doc-mobile-toggle" id="doc-mobile-toggle">
+    <i class="fas fa-bars-progress"></i>
+  </button>
+
+  <!-- Mobile TOC button -->
+  <button class="doc-toc-mobile-btn" id="doc-toc-mobile-btn" title="目录导航">
+    <i class="fas fa-list-ul"></i>
+  </button>
+
+  <!-- Mobile TOC overlay -->
+  <div class="doc-toc-mobile-overlay" id="doc-toc-mobile-overlay"></div>
+
+  <!-- Mobile TOC panel -->
+  <div class="doc-toc-mobile-panel" id="doc-toc-mobile-panel">
+    <div class="doc-toc-title">目录</div>
+    <ul class="doc-toc-list" id="doc-toc-mobile-list"></ul>
+  </div>
+
+  <div class="doc-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="doc-sidebar" id="doc-sidebar">
+      <div class="doc-brand">
+        <span class="doc-brand-tag">DOCUMENTATION</span>
+        <div class="doc-brand-title">© 哨兵</div>
+        <p class="doc-brand-sub">技术文档与参考手册</p>
+      </div>
+
+      
+
+
+
+
+
+
+
+
+
+<nav class="doc-nav">
+  <div class="doc-nav-header">
+    <i class="fas fa-book-open"></i>
+    <span>文档导航</span>
+  </div>
+
+  <div class="doc-nav-search">
+    <input type="text" id="doc-search" placeholder="搜索文档..." autocomplete="off" />
+    <i class="fas fa-search"></i>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="00_ctf">
+    <button class="doc-nav-group-toggle" data-target="doc-group-00_ctf">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>CTF</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-00_ctf">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/00_ctf/00_overview/" title="数据安全与AI安全理论赛知识点汇编">
+          <i class="fas fa-flag-checkered"></i>
+          <span class="doc-nav-label">知识点汇编</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/00_ctf/01_de5er1um_wp/" title="de5er1umWriteUp — ActiveMQ/Camel JMS">
+          <i class="fas fa-bug"></i>
+          <span class="doc-nav-label">de5er1um_wp</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/00_ctf/02_de5er1um_jar_analysis/" title="de5er1um.jar 逆向分析报告">
+          <i class="fas fa-flag-checkered"></i>
+          <span class="doc-nav-label">de5er1um_jar</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/00_ctf/03_echo_server_pwn_wp/" title="echo.rar 逆向分析报告 - 栈溢出漏洞利用">
+          <i class="fas fa-bug"></i>
+          <span class="doc-nav-label">echo溢出分析</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/00_ctf/04_project_backup_analysis/" title="project_backup.zip 逆向分析报告 - Git 仓库取证">
+          <i class="fas fa-code-branch"></i>
+          <span class="doc-nav-label">Git备份分析</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="01_ransomware">
+    <button class="doc-nav-group-toggle" data-target="doc-group-01_ransomware">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>RANSOMWARE</span>
+      <em class="doc-nav-count">6</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-01_ransomware">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/01_ransomware/00_overview/" title="勒索病毒应急响应技战法">
+          <i class="fas fa-pump-soap"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/01_ransomware/01_attack_model/" title="勒索病毒攻击传播模型">
+          <i class="fas fa-pump-soap"></i>
+          <span class="doc-nav-label">传播模型</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/01_ransomware/02_isolation/" title="紧急隔离与止血">
+          <i class="fas fa-pump-soap"></i>
+          <span class="doc-nav-label">隔离止血</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/01_ransomware/03_assessment/" title="影响评估与取证">
+          <i class="fas fa-pump-soap"></i>
+          <span class="doc-nav-label">评估取证</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/01_ransomware/04_recovery/" title="数据恢复与业务重建">
+          <i class="fas fa-pump-soap"></i>
+          <span class="doc-nav-label">恢复重建</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/01_ransomware/05_hardening/" title="安全加固与复盘">
+          <i class="fas fa-pump-soap"></i>
+          <span class="doc-nav-label">加固复盘</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="02_data_leak">
+    <button class="doc-nav-group-toggle" data-target="doc-group-02_data_leak">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>DATA LEAK</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-02_data_leak">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/02_data_leak/00_overview/" title="内部数据泄露应急溯源与取证技战法">
+          <i class="fas fa-user-secret"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/02_data_leak/01_discovery/" title="泄露发现与紧急响应">
+          <i class="fas fa-user-secret"></i>
+          <span class="doc-nav-label">发现响应</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/02_data_leak/02_tracing/" title="数据流转溯源与证据固定">
+          <i class="fas fa-user-secret"></i>
+          <span class="doc-nav-label">溯源取证</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/02_data_leak/03_assessment/" title="影响评估与处置建议">
+          <i class="fas fa-user-secret"></i>
+          <span class="doc-nav-label">评估处置</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="03_ddos">
+    <button class="doc-nav-group-toggle" data-target="doc-group-03_ddos">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>DDOS</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-03_ddos">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/03_ddos/00_overview/" title="DDoS 攻击应急响应技战法">
+          <i class="fas fa-bolt"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/03_ddos/01_detection/" title="攻击发现与紧急响应">
+          <i class="fas fa-bolt"></i>
+          <span class="doc-nav-label">发现响应</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/03_ddos/02_cleaning/" title="流量清洗与分流">
+          <i class="fas fa-bolt"></i>
+          <span class="doc-nav-label">流量清洗</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/03_ddos/03_fallback/" title="业务保底运行">
+          <i class="fas fa-bolt"></i>
+          <span class="doc-nav-label">业务保底</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/03_ddos/04_recovery/" title="恢复与复盘">
+          <i class="fas fa-bolt"></i>
+          <span class="doc-nav-label">恢复复盘</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="04_supply_chain">
+    <button class="doc-nav-group-toggle" data-target="doc-group-04_supply_chain">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>SUPPLY CHAIN</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-04_supply_chain">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/04_supply_chain/00_overview/" title="供应链攻击生产环境被控应急切换与重建">
+          <i class="fas fa-link"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/04_supply_chain/01_discovery/" title="攻击发现与威胁确认">
+          <i class="fas fa-link"></i>
+          <span class="doc-nav-label">发现确认</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/04_supply_chain/02_isolation/" title="紧急隔离与业务切换">
+          <i class="fas fa-link"></i>
+          <span class="doc-nav-label">隔离切换</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/04_supply_chain/03_cleanup/" title="全面排查与清除">
+          <i class="fas fa-link"></i>
+          <span class="doc-nav-label">排查清除</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/04_supply_chain/04_rebuild/" title="环境重建与加固">
+          <i class="fas fa-link"></i>
+          <span class="doc-nav-label">重建加固</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="05_attck_soc">
+    <button class="doc-nav-group-toggle" data-target="doc-group-05_attck_soc">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>ATTCK SOC</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-05_attck_soc">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/05_attck_soc/00_overview/" title="ATT&CK 驱动安全运营技战法">
+          <i class="fas fa-crosshairs"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/05_attck_soc/01_mapping/" title="告警映射与 ATT&CK 分类">
+          <i class="fas fa-crosshairs"></i>
+          <span class="doc-nav-label">映射分类</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/05_attck_soc/02_noise_reduction/" title="告警降噪与规则优化">
+          <i class="fas fa-crosshairs"></i>
+          <span class="doc-nav-label">降噪优化</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/05_attck_soc/03_fallback/" title="业务保底运行">
+          <i class="fas fa-crosshairs"></i>
+          <span class="doc-nav-label">业务保底</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/05_attck_soc/04_recovery/" title="恢复与复盘">
+          <i class="fas fa-crosshairs"></i>
+          <span class="doc-nav-label">恢复复盘</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="06_ueba_hunting">
+    <button class="doc-nav-group-toggle" data-target="doc-group-06_ueba_hunting">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>UEBA HUNTING</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-06_ueba_hunting">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/06_ueba_hunting/00_overview/" title="UEBA 驱动内部威胁狩猎技战法">
+          <i class="fas fa-user-shield"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/06_ueba_hunting/01_baseline/" title="数据采集与行为基线构建">
+          <i class="fas fa-user-shield"></i>
+          <span class="doc-nav-label">基线构建</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/06_ueba_hunting/02_hunting/" title="异常行为检测与狩猎">
+          <i class="fas fa-user-shield"></i>
+          <span class="doc-nav-label">检测狩猎</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/06_ueba_hunting/03_investigation/" title="调查响应与模型迭代">
+          <i class="fas fa-user-shield"></i>
+          <span class="doc-nav-label">调查迭代</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="07_hw_exercise">
+    <button class="doc-nav-group-toggle" data-target="doc-group-07_hw_exercise">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>HW EXERCISE</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-07_hw_exercise">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/07_hw_exercise/00_overview/" title="攻防演练防守方协同作战技战法">
+          <i class="fas fa-chess"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/07_hw_exercise/01_preparation/" title="演练前备战">
+          <i class="fas fa-chess"></i>
+          <span class="doc-nav-label">备战</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/07_hw_exercise/02_battle/" title="演练中实战作战">
+          <i class="fas fa-chess"></i>
+          <span class="doc-nav-label">实战</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/07_hw_exercise/03_review/" title="演练后复盘">
+          <i class="fas fa-chess"></i>
+          <span class="doc-nav-label">复盘</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="08_threat_intelligence">
+    <button class="doc-nav-group-toggle" data-target="doc-group-08_threat_intelligence">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>THREAT INTELLIGENCE</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-08_threat_intelligence">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/08_threat_intelligence/00_overview/" title="威胁情报运营技战法">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/08_threat_intelligence/01_collection/" title="情报采集与标准化处理">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">采集标准化</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/08_threat_intelligence/02_hunting/" title="异常行为检测与狩猎">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">检测狩猎</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/08_threat_intelligence/03_investigation/" title="调查响应与模型迭代">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">调查迭代</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="09_vendor_security">
+    <button class="doc-nav-group-toggle" data-target="doc-group-09_vendor_security">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>VENDOR SECURITY</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-09_vendor_security">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/09_vendor_security/00_overview/" title="第三方供应商安全评估技战法">
+          <i class="fas fa-handshake"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/09_vendor_security/01_threat_model/" title="第三方供应商威胁模型与风险全景">
+          <i class="fas fa-handshake"></i>
+          <span class="doc-nav-label">威胁模型</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/09_vendor_security/02_assessment/" title="供应商安全准入评估">
+          <i class="fas fa-handshake"></i>
+          <span class="doc-nav-label">准入评估</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/09_vendor_security/03_contract/" title="合同约束与安全基线约定">
+          <i class="fas fa-handshake"></i>
+          <span class="doc-nav-label">合同约束</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/09_vendor_security/04_monitoring/" title="持续监控与定期复评">
+          <i class="fas fa-handshake"></i>
+          <span class="doc-nav-label">持续监控</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="10_zero_trust_nac">
+    <button class="doc-nav-group-toggle" data-target="doc-group-10_zero_trust_nac">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>ZERO TRUST NAC</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-10_zero_trust_nac">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/10_zero_trust_nac/00_overview/" title="混合办公终端准入与零信任技战法">
+          <i class="fas fa-shield-alt"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/10_zero_trust_nac/01_asset_baseline/" title="终端资产清查与合规基线">
+          <i class="fas fa-shield-alt"></i>
+          <span class="doc-nav-label">资产清查</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/10_zero_trust_nac/02_nac_deploy/" title="准入控制策略部署与实施">
+          <i class="fas fa-shield-alt"></i>
+          <span class="doc-nav-label">准入部署</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/10_zero_trust_nac/03_zt_deepen/" title="零信任策略深化与持续运营">
+          <i class="fas fa-shield-alt"></i>
+          <span class="doc-nav-label">零信任深化</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="11_vuln_priority">
+    <button class="doc-nav-group-toggle" data-target="doc-group-11_vuln_priority">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>VULN PRIORITY</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-11_vuln_priority">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/11_vuln_priority/00_overview/" title="漏洞修补优先级量化管理技战法">
+          <i class="fas fa-bug"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/11_vuln_priority/01_asset_correlation/" title="漏洞资产关联与信息采集">
+          <i class="fas fa-bug"></i>
+          <span class="doc-nav-label">资产关联</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/11_vuln_priority/02_scoring/" title="漏洞优先级量化评估">
+          <i class="fas fa-bug"></i>
+          <span class="doc-nav-label">量化评估</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/11_vuln_priority/03_patch_loop/" title="修补跟踪与闭环管理">
+          <i class="fas fa-bug"></i>
+          <span class="doc-nav-label">修补闭环</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="12_data_classification">
+    <button class="doc-nav-group-toggle" data-target="doc-group-12_data_classification">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>DATA CLASSIFICATION</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-12_data_classification">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/12_data_classification/00_overview/" title="数据分类分级流转风险监控技战法">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/12_data_classification/01_identification/" title="数据资产识别与分类分级标签化">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">识别标签化</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/12_data_classification/02_flow_monitoring/" title="数据流转路径映射与监控部署">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">流转监控</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/12_data_classification/03_alert_loop/" title="风险预警与处置闭环">
+          <i class="fas fa-database"></i>
+          <span class="doc-nav-label">风险预警</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="13_firewall_policy">
+    <button class="doc-nav-group-toggle" data-target="doc-group-13_firewall_policy">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>FIREWALL POLICY</span>
+      <em class="doc-nav-count">4</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-13_firewall_policy">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/13_firewall_policy/00_overview/" title="防火墙与安全组策略精细化梳理与冗余清理技战法">
+          <i class="fas fa-filter"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/13_firewall_policy/01_discovery/" title="策略规则全量采集与分析">
+          <i class="fas fa-filter"></i>
+          <span class="doc-nav-label">采集分析</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/13_firewall_policy/02_classification/" title="规则分类与优化">
+          <i class="fas fa-filter"></i>
+          <span class="doc-nav-label">分类优化</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/13_firewall_policy/03_cleanup/" title="清理实施与持续治理">
+          <i class="fas fa-filter"></i>
+          <span class="doc-nav-label">清理治理</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="14_linux_baseline">
+    <button class="doc-nav-group-toggle" data-target="doc-group-14_linux_baseline">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>LINUX BASELINE</span>
+      <em class="doc-nav-count">6</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-14_linux_baseline">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/14_linux_baseline/00_overview/" title="Linux服务器安全基线加固技战法">
+          <i class="fas fa-terminal"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/14_linux_baseline/01_baseline_standard/" title="安全基线制定">
+          <i class="fas fa-terminal"></i>
+          <span class="doc-nav-label">基线制定</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/14_linux_baseline/02_hardening/" title="基线配置实施">
+          <i class="fas fa-terminal"></i>
+          <span class="doc-nav-label">安全加固</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/14_linux_baseline/03_compliance/" title="自动化核查与持续合规">
+          <i class="fas fa-terminal"></i>
+          <span class="doc-nav-label">自动化核查</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/14_linux_baseline/04_checklist/" title="基线核查清单速查表">
+          <i class="fas fa-terminal"></i>
+          <span class="doc-nav-label">核查清单</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/14_linux_baseline/05_hardening_script/" title="自动化加固脚本参考">
+          <i class="fas fa-terminal"></i>
+          <span class="doc-nav-label">加固脚本</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="15_k8s_networkpolicy">
+    <button class="doc-nav-group-toggle" data-target="doc-group-15_k8s_networkpolicy">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>K8S NETWORKPOLICY</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-15_k8s_networkpolicy">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/15_k8s_networkpolicy/00_overview/" title="Kubernetes网络策略精细化隔离技战法">
+          <i class="fas fa-cubes"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/15_k8s_networkpolicy/01_discovery/" title="集群网络通信梳理与分析">
+          <i class="fas fa-cubes"></i>
+          <span class="doc-nav-label">通信梳理</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/15_k8s_networkpolicy/02_design/" title="NetworkPolicy策略设计与部署">
+          <i class="fas fa-cubes"></i>
+          <span class="doc-nav-label">策略设计</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/15_k8s_networkpolicy/03_validate/" title="验证测试与持续维护">
+          <i class="fas fa-cubes"></i>
+          <span class="doc-nav-label">验证维护</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/15_k8s_networkpolicy/04_playbook/" title="策略模板与应急处置手册">
+          <i class="fas fa-cubes"></i>
+          <span class="doc-nav-label">策略模板</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="16_ad_hardening">
+    <button class="doc-nav-group-toggle" data-target="doc-group-16_ad_hardening">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>AD HARDENING</span>
+      <em class="doc-nav-count">5</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-16_ad_hardening">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/16_ad_hardening/00_overview/" title="Windows AD域环境安全加固技战法">
+          <i class="fas fa-network-wired"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/16_ad_hardening/01_assessment/" title="域环境安全评估">
+          <i class="fas fa-network-wired"></i>
+          <span class="doc-nav-label">安全评估</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/16_ad_hardening/02_gpo_hardening/" title="组策略安全加固实施">
+          <i class="fas fa-network-wired"></i>
+          <span class="doc-nav-label">组策略加固</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/16_ad_hardening/03_attack_surface/" title="攻击面验证与持续优化">
+          <i class="fas fa-network-wired"></i>
+          <span class="doc-nav-label">攻击验证</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/16_ad_hardening/04_attack_playbook/" title="攻击手法应急与回退手册">
+          <i class="fas fa-network-wired"></i>
+          <span class="doc-nav-label">应急手册</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="17_container_security">
+    <button class="doc-nav-group-toggle" data-target="doc-group-17_container_security">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>CONTAINER SECURITY</span>
+      <em class="doc-nav-count">6</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-17_container_security">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/17_container_security/00_overview/" title="容器安全全生命周期技战法">
+          <i class="fas fa-box"></i>
+          <span class="doc-nav-label">概述</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/17_container_security/01_assessment/" title="容器环境安全评估">
+          <i class="fas fa-magnifying-glass-chart"></i>
+          <span class="doc-nav-label">环境评估</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/17_container_security/02_predeploy_defense/" title="部署前安全防线">
+          <i class="fas fa-shield-halved"></i>
+          <span class="doc-nav-label">部署前防线</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/17_container_security/03_runtime_monitoring/" title="运行时四维行为监控">
+          <i class="fas fa-eye"></i>
+          <span class="doc-nav-label">运行时监控</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/17_container_security/04_incident_response/" title="应急响应处置管线">
+          <i class="fas fa-bolt"></i>
+          <span class="doc-nav-label">应急响应</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/17_container_security/05_lifecycle_defense/" title="容器安全全生命周期防线">
+          <i class="fas fa-layer-group"></i>
+          <span class="doc-nav-label">全生命周期防线</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="18_miniapp_android_pacakge">
+    <button class="doc-nav-group-toggle" data-target="doc-group-18_miniapp_android_pacakge">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>MINIAPP ANDROID PACAKGE</span>
+      <em class="doc-nav-count">1</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-18_miniapp_android_pacakge">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/18_miniapp_android_pacakge/00_tech_overview/" title="微信小程序隐私合规检测技术方法总结">
+          <i class="fas fa-clipboard-check"></i>
+          <span class="doc-nav-label">方法总结</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+
+  <div class="doc-nav-group" data-dir="19_miniapp_privacy_compliance">
+    <button class="doc-nav-group-toggle" data-target="doc-group-19_miniapp_privacy_compliance">
+      <i class="fas fa-folder doc-nav-group-icon"></i>
+      <span>MINIAPP PRIVACY COMPLIANCE</span>
+      <em class="doc-nav-count">24</em>
+      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+    </button>
+
+    <ul class="doc-nav-list" id="doc-group-19_miniapp_privacy_compliance">
+      
+      
+      
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/01_overview_scope/" title="检测对象与检测框架总览">
+          <i class="fas fa-bullseye"></i>
+          <span class="doc-nav-label">对象与框架总览</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/02_overview_three_in_one/" title="三结合方法详解：静态源码审计 + 动态行为采集 + 版本修复对比">
+          <i class="fas fa-layer-group"></i>
+          <span class="doc-nav-label">三结合方法详解</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/03_overview_five_items/" title="五大检测项与工信部信管函的对齐关系">
+          <i class="fas fa-list-check"></i>
+          <span class="doc-nav-label">五大检测项与规范对齐</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/10_tools_unpack_static/" title="使用工具（一）：wxapkg 解包脚本与正则静态分析">
+          <i class="fas fa-box-open"></i>
+          <span class="doc-nav-label">解包与静态工具</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/11_tools_dynamic_report/" title="使用工具（二）：动态行为采集、数据分析与报告生成">
+          <i class="fas fa-gauge-high"></i>
+          <span class="doc-nav-label">动态与报告工具</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/20_input_wxapkg/" title="输入数据（一）：wxapkg 安装包（主包与分包）">
+          <i class="fas fa-box-archive"></i>
+          <span class="doc-nav-label">wxapkg 安装包</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/21_input_version_mapping/" title="输入数据（二）：版本对应关系（原版与整改修复版）">
+          <i class="fas fa-code-branch"></i>
+          <span class="doc-nav-label">版本对应关系</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item is-active">
+        <a href="/document/19_miniapp_privacy_compliance/22_input_dynamic_log/" title="输入数据（三）：动态行为采集数据">
+          <i class="fas fa-file-lines"></i>
+          <span class="doc-nav-label">动态行为日志</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/23_input_report_template/" title="输入数据（四）：原检测报告模板">
+          <i class="fas fa-file-word"></i>
+          <span class="doc-nav-label">报告模板</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/30_flow_unpack/" title="检测流程步骤①：解包 wxapkg，提取全部源码">
+          <i class="fas fa-boxes-packing"></i>
+          <span class="doc-nav-label">步骤①解包 wxapkg</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/31_flow_static/" title="检测流程步骤②：静态源码审计">
+          <i class="fas fa-magnifying-glass-chart"></i>
+          <span class="doc-nav-label">步骤②静态源码审计</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/32_flow_dynamic/" title="检测流程步骤③：动态行为解析">
+          <i class="fas fa-wave-square"></i>
+          <span class="doc-nav-label">步骤③动态行为解析</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/33_flow_cross_report/" title="检测流程步骤④⑤⑥：交叉定级、报告生成与版本修复对比">
+          <i class="fas fa-file-circle-check"></i>
+          <span class="doc-nav-label">步骤④⑤⑥定级与报告</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/40_judge_illegal_collect/" title="判定要点（一）：违规收集个人信息">
+          <i class="fas fa-folder-plus"></i>
+          <span class="doc-nav-label">违规收集判定</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/41_judge_over_collect/" title="判定要点（二）：超范围收集个人信息">
+          <i class="fas fa-layer-group"></i>
+          <span class="doc-nav-label">超范围收集判定</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/42_judge_illegal_use/" title="判定要点（三）：违规使用个人信息">
+          <i class="fas fa-share-nodes"></i>
+          <span class="doc-nav-label">违规使用判定</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/43_judge_force_permission/" title="判定要点（四）：强制频繁索取权限">
+          <i class="fas fa-hand-pointer"></i>
+          <span class="doc-nav-label">强制索取权限判定</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/44_judge_autostart/" title="判定要点（五）：频繁自启动和关联启动">
+          <i class="fas fa-rocket"></i>
+          <span class="doc-nav-label">自启动与关联启动判定</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/50_output_report/" title="输出物（一）：检测报告">
+          <i class="fas fa-file-lines"></i>
+          <span class="doc-nav-label">检测报告</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/51_output_retest/" title="输出物（二）：整改后复测版报告">
+          <i class="fas fa-clipboard-check"></i>
+          <span class="doc-nav-label">整改后复测报告</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/52_output_evidence/" title="输出物（三）：证据核对材料">
+          <i class="fas fa-file-shield"></i>
+          <span class="doc-nav-label">证据核对材料</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/53_output_template_alignment/" title="输出物（四）：报告模板对齐要求">
+          <i class="fas fa-table-columns"></i>
+          <span class="doc-nav-label">模板对齐要求</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/54_output_delivery/" title="输出物（五）：交付清单与使用场景">
+          <i class="fas fa-boxes-stacked"></i>
+          <span class="doc-nav-label">交付清单</span>
+        </a>
+      </li>
+      
+      <li class="doc-nav-item ">
+        <a href="/document/19_miniapp_privacy_compliance/60_conclusion/" title="本次实际结论汇总">
+          <i class="fas fa-flag-checkered"></i>
+          <span class="doc-nav-label">本次实际结论</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  
+</nav>
+<script>
+  (function () {
+    'use strict';
+    function initDocSidebarHandle() {
+      var sidebar = document.querySelector('.doc-sidebar');
+      if (!sidebar) return;
+  
+      var wrapper = document.querySelector('.doc-wrapper');
+      if (!wrapper) return;
+  
+      if (sidebar.querySelector('.doc-nav-handle')) return;
+  
+      // 动态插入把手
+      var handle = document.createElement('div');
+      handle.className = 'doc-nav-handle';
+      handle.id = 'doc-nav-handle';
+      handle.title = '点击折叠 / 展开侧边栏';
+      handle.innerHTML =
+        '<span class="doc-nav-handle-bar"></span>' +
+        '<i class="fas fa-chevron-left doc-nav-handle-icon"></i>';
+      sidebar.appendChild(handle);
+  
+      var originalWidth = sidebar.getBoundingClientRect().width;
+      var collapsed = false;
+  
+      // 鼠标靠近右边缘时高亮 border
+      sidebar.addEventListener('mousemove', function (e) {
+        var rect = sidebar.getBoundingClientRect();
+        var distToRight = rect.right - e.clientX;
+        if (distToRight <= 10) {
+          sidebar.classList.add('is-handle-hot');
+          handle.classList.add('is-hot');
+        } else {
+          sidebar.classList.remove('is-handle-hot');
+          handle.classList.remove('is-hot');
+        }
+      });
+  
+      sidebar.addEventListener('mouseleave', function () {
+        sidebar.classList.remove('is-handle-hot');
+        handle.classList.remove('is-hot');
+      });
+  
+      // 点击把手折叠/展开
+      handle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!collapsed) {
+          sidebar.style.width = originalWidth + 'px';
+          void sidebar.offsetWidth;
+          sidebar.classList.add('is-collapsed');
+          sidebar.style.width = '0px';
+          wrapper.classList.add('is-sidebar-collapsed');
+          collapsed = true;
+        } else {
+          sidebar.classList.remove('is-collapsed');
+          sidebar.style.width = originalWidth + 'px';
+          wrapper.classList.remove('is-sidebar-collapsed');
+          collapsed = false;
+          setTimeout(function () {
+            sidebar.style.width = '';
+          }, 320);
+        }
+        window.dispatchEvent(new CustomEvent('docnav:toggle', {
+          detail: { collapsed: collapsed }
+        }));
+      });
+  
+      // 快捷键 [ 切换
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '[' && !/input|textarea/i.test(e.target.tagName)) {
+          handle.click();
+        }
+      });
+    }
+  
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDocSidebarHandle);
+    } else {
+      initDocSidebarHandle();
+    }
+  })();
+  function collapseDocSidebar() {
+        var sidebarHandle = document.getElementById('doc-nav-handle');
+        var sidebar = document.querySelector('.doc-sidebar');
+        var wrapper = document.querySelector('.doc-wrapper');
+
+        if (!sidebarHandle || !sidebar || !wrapper) return;
+        if (sidebar.classList.contains('is-collapsed')) return;
+
+        sidebarHandle.click();
+    }
+  window.collapseDocSidebar = collapseDocSidebar;
+  </script>
+
+      <div class="doc-sidebar-footer">
+        <a href="/">
+          <i class="fas fa-arrow-left"></i>
+          返回首页
+        </a>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="doc-content-wrap">
+      <!-- Breadcrumb -->
+      <div class="doc-breadcrumb">
+        <a class="is-active">Docs</a>
+        
+        
+          
+        
+          
+            
+            <span class="doc-breadcrumb-sep">/</span>
+            <span>compliance</span>
+          
+        
+          
+        <span class="doc-breadcrumb-sep">|</span>
+        <div role="navigation">
+    <nav class="sentinel-nav">
+        <div class="sentinel-nav-inner">
+          
+          
+          <!-- Mobile toggle -->
+          <button class="sentinel-nav-toggle" id="sentinel-nav-toggle" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <!-- Nav items -->
+          <div class="sentinel-nav-list-wrap" id="sentinel-nav-list-wrap">
+            <ul class="sentinel-nav-list">
+
+              
+
+                <li class="sentinel-nav-item ">
+                  <a href="/">
+                    <i class="fas fa-home"></i> Home
+                  </a>
+                </li>
+                <li class="sentinel-nav-item ">
+                  <a href="/blog/">
+                    <i class="fas fa-pen-nib"></i> Blog
+                  </a>
+                </li>
+                
+                
+                <span class="sentinel-nav-sep"></span>
+
+                <li class="sentinel-nav-item ">
+                  <a href="/categories/">
+                    <i class="fas fa-layer-group"></i> Categories
+                  </a>
+                </li>
+                <li class="sentinel-nav-item ">
+                  <a href="/daily/">
+                    <i class="fas fa-calendar"></i> Daily
+                  </a>
+                </li>
+                <li class="sentinel-nav-item ">
+                  <a href="/newest">
+                    <i class="fas fa-bolt"></i> Newest
+                  </a>
+                </li>
+
+                <span class="sentinel-nav-sep"></span>
+
+                <li class="sentinel-nav-item ">
+                  <a href="/about/">
+                    <i class="fas fa-flask"></i> Research
+                  </a>
+                </li>
+                <li class="sentinel-nav-item">
+                  <a href="/feed.xml">
+                    <i class="fas fa-rss"></i> RSS
+                  </a>
+                </li>
+
+              
+
+            </ul>
+          </div>
+
+          <!-- Right side -->
+          <div class="sentinel-nav-right">
+            <a href="/search" title="搜索"><i class="fas fa-search"></i></a>
+            <a href="/changelog/" title="更新日志"><i class="fas fa-book"></i></a>
+          </div>
+
+        </div>
+    </nav>
+</div>
+<script>
+    (function(){
+      var toggle = document.getElementById('sentinel-nav-toggle');
+      var wrap   = document.getElementById('sentinel-nav-list-wrap');
+      if(toggle && wrap){
+        toggle.addEventListener('click', function(){
+          wrap.classList.toggle('is-open');
+          var icon = this.querySelector('i');
+          icon.classList.toggle('fa-bars-progress');
+          icon.classList.toggle('fa-xmark-circle');
+        });
+      }
+    })();
+</script>
+      </div>
+      
+      <!-- Article Header -->
+      <header class="doc-article-head">
+        <h1 class="doc-article-title">输入数据（三）：动态行为采集数据</h1>
+        <div class="doc-article-meta">
+          
+          
+          <span class="doc-article-meta-item">
+            
+            
+            <img src="https://avatars.githubusercontent.com/u/94035930?s=24&v=4"
+                alt="sentinel, Lab"
+                class="doc-author-avatar" />
+            
+            
+              sentinel, Lab
+            
+          </span>
+          
+          
+          <span class="doc-article-meta-item">
+            <i class="fas fa-code-branch"></i>
+            v1.0
+          </span>
+          
+          
+          
+
+          
+            
+            
+            
+              <em class="doc-nav-badge doc-nav-badge--review" title="REV">
+                <i class="fas fa-magnifying-glass"></i> REV
+              </em>
+            
+          
+            
+            
+            
+              <em class="doc-nav-badge doc-nav-badge--new" title="NEW">
+                <i class="fas fa-star"></i> NEW
+              </em>
+            
+          
+        </div>
+        
+        <div class="doc-tags">
+          
+            <span class="doc-tag">微信小程序</span>
+          
+            <span class="doc-tag">隐私合规</span>
+          
+            <span class="doc-tag">源码审计</span>
+          
+            <span class="doc-tag">动态检测</span>
+          
+            <span class="doc-tag">整改复测</span>
+          
+        </div>
+        
+      </header>
+
+      <!-- Content + TOC side by side -->
+      <div class="doc-content-inner">
+
+        <!-- Article Body -->
+        <article class="doc-main doc-article-body">
+          <blockquote>
+  <p>本篇导读：静态审计只能看到代码”写了什么”，看不到它”实际做了什么”。动态行为采集数据由检测方在小程序运行过程中生成，用来补齐运行时的行为事实。本篇说明这批日志的来源与采集方式，逐项解释敏感 API 调用次数、发生时间、参数、网络请求完整 URL 四个核心字段各自的判定价值，重点说明为什么必须记录完整 URL 才能按域名归因、为什么发生时间是时序分析的关键，并明确单会话的统计口径，最后给出该日志在本系列中支撑的具体结论。读完本篇可以理解运行侧证据是如何被结构化记录并转化为合规判定依据的。</p>
+</blockquote>
+
+<hr />
+
+<h2 id="一动态行为采集数据是什么">一、动态行为采集数据是什么</h2>
+
+<h3 id="11-定义与来源">1.1 定义与来源</h3>
+
+<p>动态行为采集数据，是检测方在运行小程序的过程中主动生成的日志文件。与前两类输入数据不同，安装包由开发方交付，版本对应关系由双方约定，而动态日志由检测方自行生产——它是检测活动的产物，同时也是后续分析的原料。</p>
+
+<p>采集这一数据所使用的工具是<strong>微信开发者工具</strong>（检测方侧）。<a href="/document/18_miniapp_android_pacakge/00_tech_overview/">方法论总纲</a>对其用途的表述为：真机 / 工具运行采集<strong>动态行为</strong>，输出记录 API 调用时序、参数、网络请求 URL 的日志。展开来说，小程序在真机或工具中运行时，检测方对运行过程施加观测，记录下每一次 API 调用及其伴随信息，形成逐条追加的日志。</p>
+
+<p>采集动作在检测流程中位于第三步：③ 动态行为解析。其前置条件是静态审计已经完成，因为动态日志需要与源码中的调用点相互印证——只有先知道代码里存在哪些敏感调用，运行日志中的记录才有对照对象。</p>
+
+<h3 id="12-采集日志与解析日志的区别">1.2 采集日志与解析日志的区别</h3>
+
+<p>需要区分两个环节：采集由微信开发者工具完成，输出原始日志；解析由 Python 数据分析工具完成，方法论总纲记载其职责为：解析动态行为日志，按行为类别分段统计调用次数、网络请求按域名归因、从本地统计缓冲还原上报参数、比对版本差异。</p>
+
+<p>因此，本篇讨论的”输入数据”是采集产生的日志本身，其内容是<strong>原始记录</strong>；从原始记录到结论之间的加工，发生在下一步的动态行为解析环节。</p>
+
+<hr />
+
+<h2 id="二日志包含哪些字段">二、日志包含哪些字段</h2>
+
+<p>方法论总纲在输入数据一节列出的字段为：敏感 API 调用次数、发生时间、参数、网络请求完整 URL。结合工具说明中”API 调用时序、参数、网络请求 URL”的表述，可整理为下表：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>字段</th>
+      <th>记录内容</th>
+      <th>支撑的判定方向</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>敏感 API 调用次数</td>
+      <td>在统计区间内某项敏感 API 被触发的次数</td>
+      <td>超范围收集（单会话敏感 API 调用频次）</td>
+    </tr>
+    <tr>
+      <td>发生时间</td>
+      <td>每一次调用发生的时间点，以及调用之间的先后顺序</td>
+      <td>时序分析（敏感 API 是否先于用户同意触发）</td>
+    </tr>
+    <tr>
+      <td>参数</td>
+      <td>该次调用携带的参数内容</td>
+      <td>违规使用（上报数据字段：设备信息 / 位置）、捆绑采集判定</td>
+    </tr>
+    <tr>
+      <td>网络请求完整 URL</td>
+      <td>请求的完整地址，含协议、域名、路径与查询串</td>
+      <td>违规使用（网络请求去向：是否发第三方统计平台）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>以下逐项说明各字段的作用。</p>
+
+<h3 id="21-调用次数">2.1 调用次数</h3>
+
+<p>调用次数回答的是”做了多少次”。方法论总纲在”超范围收集个人信息”的判定要点中，明确列出<strong>单会话敏感 API 调用频次</strong>作为证据来源。一次定位调用与一次定位调用在合规意义上没有区别，但同一个会话内反复调用十几次，则可能构成超出业务必要的频繁采集。</p>
+
+<p>调用次数本身不带合规判断，只有与”单会话”这一统计口径结合，才能形成可比较的指标。</p>
+
+<h3 id="22-发生时间">2.2 发生时间</h3>
+
+<p>发生时间回答的是”什么时候做的、按什么顺序做的”。方法论总纲在”违规收集个人信息”的判定要点中写明：动态证据是<strong>敏感 API 是否先于用户同意触发</strong>。这一判定完全是顺序问题——如果定位请求出现在隐私协议确认动作之前，则说明小程序在用户尚未表示同意时就已经读取了位置。</p>
+
+<p>时间戳还承担第二项作用：把运行时的行为与代码中的具体调用点关联起来。报告中逐场景检测详情所需的”调用页面”信息，以及证据核对材料中的”发生时间”，都以日志中的时间记录为来源。</p>
+
+<h3 id="23-参数">2.3 参数</h3>
+
+<p>参数记录的是”这次调用带了什么数据”。方法论总纲中”违规使用个人信息”的判定要点包含<strong>上报数据字段（设备信息 / 位置）</strong>，而方法论总纲也提到统计模块存在<strong>捆绑采集</strong>的情形——统计模块在完成埋点上报的同时顺带采集位置。判断这类行为，必须看到参数中实际携带了哪些字段。</p>
+
+<p>当小程序使用本地统计缓冲时，参数不会一次性出现在请求中，需要<strong>从本地统计缓冲还原上报参数</strong>才能还原完整的上报内容，这一步同样由 Python 数据分析工具完成。</p>
+
+<h3 id="24-网络请求完整-url">2.4 网络请求完整 URL</h3>
+
+<p>网络请求完整 URL 记录的是”数据发去了哪里”。这一字段的记录要求需要专门说明，见下一节。</p>
+
+<hr />
+
+<h2 id="三为什么必须记录完整-url">三、为什么必须记录”完整 URL”</h2>
+
+<h3 id="31-完整-url-的构成">3.1 完整 URL 的构成</h3>
+
+<p>完整 URL 包含协议、域名（主机名）、路径与查询串四部分。以下为示意格式，非真实地址：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://&lt;自有服务器域名&gt;/&lt;业务接口路径&gt;?&lt;查询参数&gt;
+https://tongji.dcloud.io/&lt;统计上报路径&gt;
+</code></pre></div></div>
+
+<h3 id="32-按域名归因的前提">3.2 按域名归因的前提</h3>
+
+<p>方法论总纲在检测流程第三步写明：网络请求按域名归因（自有服务器 / 第三方统计 / 微信平台行为）。归因的对象是域名，因此记录必须能够唯一确定域名。</p>
+
+<p>只记录路径是不够的：<code class="language-plaintext highlighter-rouge">/report/collect</code> 这样的路径无法说明数据发往何方，而不同小程序的同名路径可能指向完全不同的接收端。只记录主机名同样不够：域名可确认去向，但丢失了路径与查询串，无法定位到具体接口。</p>
+
+<p>完整 URL 同时满足两个需求：取其主机名部分即可完成域名归属判定，取其路径与查询串部分即可还原具体接口与上报内容。这正是”违规使用个人信息”判定中”网络请求去向”与”上报数据字段”两项证据的共同来源。</p>
+
+<h3 id="33-归因结果如何使用">3.3 归因结果如何使用</h3>
+
+<p>完成归因后，请求去向被划分为三类：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>归因类别</th>
+      <th>在判定中的含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>自有服务器</td>
+      <td>数据发往开发方自有系统，需对照隐私政策披露核验</td>
+    </tr>
+    <tr>
+      <td>第三方统计</td>
+      <td>数据发往第三方统计平台，需判断采集范围与披露一致性</td>
+    </tr>
+    <tr>
+      <td>微信平台行为</td>
+      <td>由微信平台自身发起的请求，区分于小程序主动发起的采集行为</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>方法论总纲记录的 XX充换电小程序原版问题之一，正是<strong>违规使用：DCloud 统计采集位置并外发设备信息</strong>，其中第三方统计域名的识别与上报字段的还原，都依赖完整 URL 所提供的信息。</p>
+
+<hr />
+
+<h2 id="四单会话的概念与统计口径">四、单会话的概念与统计口径</h2>
+
+<h3 id="41-什么是单会话">4.1 什么是单会话</h3>
+
+<p>单会话指小程序<strong>从一次启动到退出</strong>的连续使用过程。用户打开小程序、浏览若干页面、退出，这一整段连续时间构成一个会话。会话结束即重新计数，新的一次启动开始新的会话。</p>
+
+<p>这样划分的理由是：合规判定关注的是”一次使用过程中被采集了多少”，而累计值会随使用时长线性增长，无法反映单次使用强度。</p>
+
+<h3 id="42-统计口径">4.2 统计口径</h3>
+
+<p>统计口径统一为：<strong>同一会话内，同一项敏感 API 的累计调用次数</strong>。</p>
+
+<p>这一口径需要三方共同确认。其一，会话边界需明确到”启动 / 退出”这一级，避免按页面切分导致频次被人为切碎。其二，统计对象是单会话内的累计值，不是多次会话的累加。其三，被计数的对象是敏感 API 的调用次数，而非用户可见的交互次数。</p>
+
+<p>方法论总纲在”超范围收集个人信息”的判定要点中列出的判定依据包含<strong>单会话敏感 API 调用频次</strong>、<strong>是否捆绑采集（如统计模块顺带采位置）</strong>、<strong>是否有缓存 / 节流</strong>三项。第三项”缓存 / 节流”与本系列修复方案中的”定位缓存节流”直接对应——节流措施的效果，同样体现在复测版本的单会话调用次数上。</p>
+
+<h3 id="43-本系列中该口径支撑的具体结论">4.3 本系列中该口径支撑的具体结论</h3>
+
+<p>在 XX充换电小程序 v18 原版中，按上述单会话口径统计得到的定位调用次数为 <strong>12 次</strong>。该数据支撑了原版第 2 项问题的认定：</p>
+
+<blockquote>
+  <p><strong>超范围：单会话频繁定位（12 次）</strong></p>
+</blockquote>
+
+<p>需要说明的是，这 12 次是 XX充换电小程序单会话定位的次数，与本系列另一检测对象 XX商城无关；XX商城 v31 原版发现的问题为 1 项，即<strong>违规收集：登录页 <code class="language-plaintext highlighter-rouge">isAgree</code> 默认同意（手机号采集默认放行）</strong>。</p>
+
+<p>整改侧同样以该口径验证效果。XX充换电小程序 v19 整改版采取的修复措施包括接入 <code class="language-plaintext highlighter-rouge">onNeedPrivacyAuthorization</code> 隐私框架、定位授权弹窗、<code class="language-plaintext highlighter-rouge">requiredPrivateInfos</code> 声明、定位缓存节流，以及 <strong>DCloud 上报链路整体移除</strong>（<code class="language-plaintext highlighter-rouge">trackEvent</code> 置空）。其中缓存节流与上报链路移除两项，正是针对”频次过高”与”第三方外发”两类问题的对症措施，并在复测中逐项验证。</p>
+
+<hr />
+
+<h2 id="五日志在检测链路中的位置">五、日志在检测链路中的位置</h2>
+
+<p>动态行为日志在整体链路中承担三项职能：</p>
+
+<ol>
+  <li><strong>补足运行时事实</strong>：回答静态审计无法回答的”实际是否发生、发生多少次、按什么顺序发生”。</li>
+  <li><strong>交叉验证源码发现</strong>：日志中的调用记录与源码中的敏感调用点一一对应，双方互为印证。</li>
+  <li><strong>支撑对外核对</strong>：方法论总纲列出的证据核对材料包含请求地址、发生时间、请求参数、调用页面四项内容，用于向检测方核对存疑项，这四项内容全部来源于动态行为日志。</li>
+</ol>
+
+<p>完成日志解析与静态审计的交叉后，进入第四步：交叉定级，产出五大检测项结论（存在问题 / 未发现问题 / 不适用）。本系列两个小程序在整改修复版的最终复测结论为<strong>未发现问题 4 项 + 不适用 1 项，无遗留未修复漏洞</strong>。</p>
+
+<p>需要说明的是，本篇讨论的字段清单来自方法论总纲对输入数据的概括记载。日志的具体文件格式、字段的命名规则、采集时是否覆盖全部页面路径、单机运行环境配置等工程细节，内容中未提及相关信息；方法论总纲也未列出日志中各敏感 API 的完整枚举结果。上文列举的字段说明，是对”这些字段为何被记录、记录后用于判定什么”的解释，而非对日志原始格式的复现。</p>
+
+<hr />
+
+<h2 id="小结">小结</h2>
+
+<ul>
+  <li>动态行为采集数据是检测方在真机 / 工具运行小程序过程中生成的日志，是检测方自产的数据。</li>
+  <li>日志核心字段为敏感 API 调用次数、发生时间、参数、网络请求完整 URL，分别支撑频次、时序、字段内容与网络去向四类判定。</li>
+  <li>必须记录完整 URL，只有这样才能按域名完成”自有服务器 / 第三方统计 / 微信平台行为”的归因，并保留路径与查询串用于还原上报内容。</li>
+  <li>发生时间是时序分析的关键，用于判断敏感 API 是否先于协议确认触发。</li>
+  <li>单会话指一次启动到退出的连续使用过程，统计口径为单会话内敏感 API 的累计调用次数。</li>
+  <li>该口径在本系列中支撑了 XX充换电小程序 v18 原版”超范围：单会话频繁定位（12 次）”的认定。</li>
+</ul>
+
+<hr />
+
+<h2 id="与前后篇的衔接">与前后篇的衔接</h2>
+
+<ul>
+  <li>上一篇：<a href="/document/19_miniapp_privacy_compliance/21_input_version_mapping/">输入数据（二）：版本对应关系（原版与整改修复版）</a></li>
+  <li>下一篇：<a href="/document/19_miniapp_privacy_compliance/23_input_report_template/">输入数据（四）：原检测报告模板</a></li>
+</ul>
+
+<hr />
+
+<p><em>运行侧日志与源码侧证据互为印证，两侧结论一致时，方可进入交叉定级。</em></p>
+
+        </article>
+
+        <!-- TOC (desktop right sidebar) -->
+        <aside class="doc-toc" id="doc-toc">
+          <div class="doc-toc-title">目录</div>
+          <ul class="doc-toc-list" id="doc-toc-list"></ul>
+        </aside>
+
+      </div>
+
+      <!-- Prev / Next Pager -->
+      
+      
+
+      
+      
+      
+
+      
+      
+      
+      
+
+      
+      <nav class="doc-pager">
+        
+        <a class="doc-pager-item" href="/document/19_miniapp_privacy_compliance/21_input_version_mapping/">
+          <div class="doc-pager-label"><i class="fas fa-arrow-left"></i> 上一篇</div>
+          <div class="doc-pager-title">输入数据（二）：版本对应关系（原版与整改修复版）</div>
+        </a>
+        
+        
+        <a class="doc-pager-item doc-pager-item--next" href="/document/19_miniapp_privacy_compliance/23_input_report_template/">
+          <div class="doc-pager-label">下一篇 <i class="fas fa-arrow-right"></i></div>
+          <div class="doc-pager-title">输入数据（四）：原检测报告模板</div>
+        </a>
+        
+      </nav>
+      
+      
+
+
+<div class="doc-suggestion">
+    <!-- 1. 申明模块 -->
+    <section class="doc-suggestion-section">
+      <div class="doc-suggestion-heading">申明</div>
+      <div class="doc-suggestion-links">
+        <a class="doc-suggestion-link" href="https://bin4xin.github.io/document/19_miniapp_privacy_compliance/22_input_dynamic_log/" target="_blank">
+          <i class="fas fa-fingerprint"></i>
+          转载请申明本文档链接
+        </a>
+        <a class="doc-suggestion-link" href="https://github.com/sentryCyberSec" target="_blank">
+          <i class="fas fa-hat-wizard"></i>
+          
+          
+            Post by sentinel, Lab.
+          
+        </a>
+      </div>
+    </section>
+  
+    <!-- 2. 贡献开源文档 -->
+    <section class="doc-suggestion-section">
+      <div class="doc-suggestion-heading">贡献开源文档</div>
+      <div class="doc-suggestion-links">
+        <a class="doc-suggestion-link" href="https://github.com/Bin4xin/bin4xin.github.io/tree/main/_document/19_miniapp_privacy_compliance/22_input_dynamic_log.md" target="_blank">
+          <i class="fas fa-code-branch"></i>
+          贡献当前文档
+        </a>
+        <a class="doc-suggestion-link" href="https://github.com/Bin4xin/bin4xin.github.io/wiki/Git操作-Git如何贡献仓库代码" target="_blank">
+          <i class="fas fa-seedling"></i>
+          学习开源贡献
+        </a>
+        <a class="doc-suggestion-link" href="https://github.com/github/docs" target="_blank">
+          <i class="fas fa-globe"></i>
+          Learning about open source contributions
+        </a>
+      </div>
+    </section>
+  
+    <!-- 3. 此文档对您有帮助吗 -->
+    <section class="doc-suggestion-section">
+      <div class="doc-suggestion-heading">此文档对您有帮助吗</div>
+      <div class="doc-suggestion-feedback">
+        <a class="doc-suggestion-feedback-btn"
+           href="https://github.com/Bin4xin/bin4xin.github.io/"
+           target="_blank"
+           title="给文档仓库点个赞!">
+          <i class="fas fa-heart"></i>
+        </a>
+        <a class="doc-suggestion-feedback-btn"
+           href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,research&template=2-bug_report.yaml&title=_document/19_miniapp_privacy_compliance/22_input_dynamic_log.md&nbsp;输入数据（三）：动态行为采集数据 | © 哨兵 | SENTINEL SECURITY, LAB"
+           target="_blank"
+           title="本文档有问题?">
+          <i class="fas fa-bug"></i>
+        </a>
+        <p class="doc-suggestion-feedback-label">感谢您的反馈</p>
+      </div>
+    </section>
+</div>
+    </main>
+  </div>
+
+  
+<!-- Lightbox DOM -->
+<div class="lb-overlay" id="lb-overlay">
+<button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button>
+<button class="lb-arrow lb-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></button>
+<button class="lb-arrow lb-next" id="lb-next"><i class="fas fa-chevron-right"></i></button>
+<img class="lb-img" id="lb-img" src="" alt="" draggable="false">
+<span class="lb-counter" id="lb-counter"></span>
+<div class="lb-zoom">
+    <button class="lb-zoom-btn" id="lb-zoom-out"><i class="fas fa-minus"></i></button>
+    <span class="lb-zoom-level" id="lb-zoom-level">100%</span>
+    <button class="lb-zoom-btn" id="lb-zoom-in"><i class="fas fa-plus"></i></button>
+    <button class="lb-zoom-btn" id="lb-zoom-reset"><i class="fas fa-expand"></i></button>
+</div>
+</div>
+
+<script>
+(function(){
+var overlay   = document.getElementById('lb-overlay');
+var img       = document.getElementById('lb-img');
+var btnClose  = document.getElementById('lb-close');
+var btnPrev   = document.getElementById('lb-prev');
+var btnNext   = document.getElementById('lb-next');
+var counter   = document.getElementById('lb-counter');
+var zoomIn    = document.getElementById('lb-zoom-in');
+var zoomOut   = document.getElementById('lb-zoom-out');
+var zoomReset = document.getElementById('lb-zoom-reset');
+var zoomLevel = document.getElementById('lb-zoom-level');
+
+var images = [];
+var idx    = 0;
+var scale  = 1;
+var posX   = 0;
+var posY   = 0;
+
+// ── Collect all clickable images (with src dedup) ──
+  function collectImages(){
+    var containers = document.querySelectorAll('#help-content, .markdown-body-img, .post-content, .article-content, .ct-card__body, .lb-target');
+    images = [];
+    var seen = {};
+
+    containers.forEach(function(c){
+      c.querySelectorAll('img').forEach(function(im){
+        if(im.getAttribute('data-lb-ignore')) return;
+        if(im.getAttribute('width') && parseInt(im.getAttribute('width')) < 60) return;
+        if(im.getAttribute('height') && parseInt(im.getAttribute('height')) < 60) return;
+        if(images.indexOf(im) !== -1) return;
+
+        var key = im.getAttribute('data-src') || im.src;
+        if(seen[key]) return;
+        seen[key] = true;
+
+        images.push(im);
+        im.addEventListener('click', function(e){
+          e.preventDefault();
+          openAt(im);
+        });
+      });
+    });
+
+    // Also catch any img with class "lb-clickable"
+    document.querySelectorAll('img.lb-clickable').forEach(function(im){
+      if(images.indexOf(im) === -1){
+        images.push(im);
+        im.addEventListener('click', function(e){
+          e.preventDefault();
+          openAt(im);
+        });
+      }
+    });
+  }
+
+// ── Open at specific image ──
+function openAt(targetImg){
+    idx = images.indexOf(targetImg);
+    if(idx === -1) idx = 0;
+    showImage();
+    overlay.classList.add('is-active');
+    document.body.style.overflow = 'hidden';
+}
+
+// ── Show image at current index ──
+function showImage(){
+    if(!images[idx]) return;
+    var src = images[idx].getAttribute('data-src') || images[idx].src;
+    img.src = src;
+    img.alt = images[idx].alt || '';
+    counter.textContent = (idx + 1) + ' / ' + images.length;
+    btnPrev.style.display = images.length > 1 ? '' : 'none';
+    btnNext.style.display = images.length > 1 ? '' : 'none';
+    resetZoom();
+}
+
+// ── Close ──
+function close(){
+    overlay.classList.remove('is-active');
+    document.body.style.overflow = '';
+    resetZoom();
+}
+
+// ── Navigate ──
+function goPrev(){
+    if(images.length <= 1) return;
+    idx = (idx - 1 + images.length) % images.length;
+    showImage();
+}
+function goNext(){
+    if(images.length <= 1) return;
+    idx = (idx + 1) % images.length;
+    showImage();
+}
+
+// ── Zoom ──
+function applyZoom(){
+    img.style.transform = 'scale(' + scale + ') translate(' + posX + 'px, ' + posY + 'px)';
+    zoomLevel.textContent = Math.round(scale * 100) + '%';
+}
+function zoomTo(s){
+    scale = Math.max(0.5, Math.min(5, s));
+    if(scale === 1){ posX = 0; posY = 0; }
+    applyZoom();
+}
+function resetZoom(){
+    scale = 1; posX = 0; posY = 0;
+    applyZoom();
+}
+
+// ── Drag when zoomed ──
+var dragging = false, dragStartX, dragStartY, startPosX, startPosY;
+
+img.addEventListener('mousedown', function(e){
+    if(scale <= 1) return;
+    e.preventDefault();
+    dragging = true;
+    img.classList.add('is-dragging');
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    startPosX  = posX;
+    startPosY  = posY;
+});
+document.addEventListener('mousemove', function(e){
+    if(!dragging) return;
+    posX = startPosX + (e.clientX - dragStartX) / scale;
+    posY = startPosY + (e.clientY - dragStartY) / scale;
+    applyZoom();
+});
+document.addEventListener('mouseup', function(){
+    dragging = false;
+    img.classList.remove('is-dragging');
+});
+
+// Mouse wheel zoom
+overlay.addEventListener('wheel', function(e){
+    if(!overlay.classList.contains('is-active')) return;
+    e.preventDefault();
+    var delta = e.deltaY > 0 ? -0.15 : 0.15;
+    zoomTo(scale + delta);
+}, { passive: false });
+
+// Pinch zoom (touch)
+var lastTouchDist = 0;
+overlay.addEventListener('touchstart', function(e){
+    if(e.touches.length === 2){
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    lastTouchDist = Math.sqrt(dx * dx + dy * dy);
+    }
+}, { passive: true });
+overlay.addEventListener('touchmove', function(e){
+    if(e.touches.length === 2){
+    e.preventDefault();
+    var dx = e.touches[0].clientX - e.touches[1].clientX;
+    var dy = e.touches[0].clientY - e.touches[1].clientY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var delta = (dist - lastTouchDist) * 0.008;
+    lastTouchDist = dist;
+    zoomTo(scale + delta);
+    }
+}, { passive: false });
+
+// Double-click to toggle zoom
+img.addEventListener('dblclick', function(e){
+    e.preventDefault();
+    if(scale > 1){
+    resetZoom();
+    } else {
+    zoomTo(2.5);
+    }
+});
+
+// ── Swipe navigation (touch) ──
+var touchStartX = 0, touchStartY = 0, swiping = false;
+img.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1 || scale > 1) return;
+    swiping = true;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+img.addEventListener('touchend', function(e){
+    if(!swiping) return;
+    swiping = false;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 60){
+    dx > 0 ? goPrev() : goNext();
+    }
+}, { passive: true });
+
+// ── Keyboard ──
+document.addEventListener('keydown', function(e){
+    if(!overlay.classList.contains('is-active')) return;
+    switch(e.key){
+    case 'Escape':  close(); break;
+    case 'ArrowLeft':  goPrev(); break;
+    case 'ArrowRight': goNext(); break;
+    case '+': case '=': zoomTo(scale + 0.2); break;
+    case '-': zoomTo(scale - 0.2); break;
+    case '0': resetZoom(); break;
+    }
+});
+
+// ── Click events ──
+overlay.addEventListener('click', function(e){
+    if(e.target === overlay) close();
+});
+btnClose.addEventListener('click', close);
+btnPrev.addEventListener('click', function(e){ e.stopPropagation(); goPrev(); });
+btnNext.addEventListener('click', function(e){ e.stopPropagation(); goNext(); });
+zoomIn.addEventListener('click', function(e){ e.stopPropagation(); zoomTo(scale + 0.25); });
+zoomOut.addEventListener('click', function(e){ e.stopPropagation(); zoomTo(scale - 0.25); });
+zoomReset.addEventListener('click', function(e){ e.stopPropagation(); resetZoom(); });
+
+// ── Init ──
+if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', collectImages);
+} else {
+    collectImages();
+}
+})();
+</script>
+  
+<link rel="stylesheet" href="/assets/css/components/code-line-highlight.css">
+<script>
+(function(){
+  'use strict';
+  function parseRange(str){
+    var lines = new Set();
+    if(!str) return lines;
+    str.split(',').forEach(function(part){
+      part = part.trim();
+      if(part.indexOf('-') !== -1){
+        var r = part.split('-');
+        var s = parseInt(r[0], 10);
+        var e = parseInt(r[1], 10);
+        if(!isNaN(s) && !isNaN(e)){
+          for(var i = s; i <= e; i++) lines.add(i);
+        }
+      } else {
+        var n = parseInt(part, 10);
+        if(!isNaN(n)) lines.add(n);
+      }
+    });
+    return lines;
+  }
+
+  function stripTags(html){
+    return html.replace(/<[^>]*>/g, '');
+  }
+
+  // Matches one or more directives:  @hl 2-4  @add 5  @del 6-8
+  //   # @hl 2-4,7 @add 9 @del 12-14
+  //   // @add 1,3
+  //   /* @del 2-5 */
+  //   <!-- @hl 1 @del 4 -->
+  var RE = /^\s*(?:#|\/\/|\/\*;?|<!--|--|;)\s*((?:@(?:hl|add|del)\s+[\d,\-]+\s*)+)(?:\*\/|-->)?\s*$/;
+  var DIR_RE = /@(hl|add|del)\s+([\d,\-]+)/g;
+
+  function init(){
+    document.querySelectorAll('pre').forEach(function(pre){
+      if(pre.dataset.hlDone) return;
+
+      var codeEl = pre.querySelector('code');
+      if(!codeEl) return;
+
+      var rawHTML = codeEl.innerHTML;
+      var htmlLines = rawHTML.split('\n');
+
+      // Remove trailing empty line
+      if(htmlLines.length > 1 && htmlLines[htmlLines.length - 1].trim() === ''){
+        htmlLines.pop();
+      }
+      if(htmlLines.length === 0) return;
+
+      // Check first line
+      var firstLineText = stripTags(htmlLines[0]).trim();
+      var match = firstLineText.match(RE);
+      if(!match) return;
+
+      // Parse all directives
+      var hlLines  = new Set();
+      var addLines = new Set();
+      var delLines = new Set();
+      var dirMatch;
+      while((dirMatch = DIR_RE.exec(match[1])) !== null){
+        var type  = dirMatch[1];
+        var range = parseRange(dirMatch[2]);
+        range.forEach(function(n){
+          if(type === 'hl')  hlLines.add(n);
+          if(type === 'add') addLines.add(n);
+          if(type === 'del') delLines.add(n);
+        });
+      }
+
+      if(hlLines.size === 0 && addLines.size === 0 && delLines.size === 0) return;
+
+      pre.dataset.hlDone = '1';
+
+      // Remove magic comment line
+      var codeHTMLLines = htmlLines.slice(1);
+
+      // Wrap lines
+      var result = codeHTMLLines.map(function(lineHTML, i){
+        var lineNum = i + 1;
+        if(delLines.has(lineNum)){
+          return '<span class="del-line">' + lineHTML + '</span>';
+        }
+        if(addLines.has(lineNum)){
+          return '<span class="add-line">' + lineHTML + '</span>';
+        }
+        if(hlLines.has(lineNum)){
+          return '<span class="hl-line">' + lineHTML + '</span>';
+        }
+        return lineHTML;
+      }).join('\n');
+
+      codeEl.innerHTML = result;
+      pre.classList.add('has-hl-lines');
+    });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 50); });
+  } else {
+    setTimeout(init, 50);
+  }
+
+  if(typeof MutationObserver !== 'undefined'){
+    var observer = new MutationObserver(function(){ init(); });
+    var target = document.querySelector('.doc-article-body, .post-content, article');
+    if(target) observer.observe(target, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+
+  <script src="/assets/js/cate-document.js"></script>
+
+</body>
+</html>
