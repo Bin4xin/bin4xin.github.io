@@ -12,7 +12,7 @@ URL: http://alvarez.is
 html {
   height: 100%;
   box-sizing: border-box;
-  filter: grayscale(1); }
+  filter: grayscale(0); }
 
 :root {
   color-scheme: light dark;
@@ -1105,7 +1105,8 @@ body {
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
   transform: scale(1.05); }
 
-.prefers-cs-btn .prefers-cs-label {
+.prefers-cs-btn .prefers-cs-label,
+.prefers-cs .doc-to-top .prefers-cs-label {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
@@ -1125,7 +1126,8 @@ body {
   transition: all .2s ease;
   pointer-events: none; }
 
-.prefers-cs-btn:hover .prefers-cs-label {
+.prefers-cs-btn:hover .prefers-cs-label,
+.prefers-cs .doc-to-top:hover .prefers-cs-label {
   opacity: 1;
   visibility: visible; }
 
