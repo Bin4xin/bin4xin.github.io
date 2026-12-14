@@ -130,7 +130,10 @@ pre.has-hl-lines code {
 /* .highlighter-rouge .highlight, */
 .doc-wrapper .doc-article-body pre,
 .doc-wrapper .doc-article-body pre code {
-    background: #0d1117;
+    /* background-color (not the shorthand) so decorative background-images
+       declared in cate-document.css — e.g. the code-block window dots —
+       are not reset by this later-loaded sheet */
+    background-color: #0d1117;
     color: #c9d1d9;
 }
 
@@ -254,7 +257,7 @@ pre.has-hl-lines code {
 /* [data-theme="light"] .highlighter-rouge .highlight, */
 [data-theme="light"] .doc-wrapper .doc-article-body pre,
 [data-theme="light"] .doc-wrapper .doc-article-body pre code {
-    background: #f6f8fa;
+    background-color: #f6f8fa;
     color: #24292f;
 }
 

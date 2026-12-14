@@ -376,3 +376,18 @@ if(tocMobileBtn && tocMobilePanel && tocMobileOverlay){
   });
   tocMobileOverlay.addEventListener('click', closeMobileToc);
 }
+
+/* ══════════════════════════════════════════
+   Jump to top（配色胶囊里的第 4 个按钮）
+   点击平滑回顶，尊重 reduced-motion
+   ══════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var toTop = document.getElementById('doc-to-top');
+  if(!toTop) return;
+
+  toTop.addEventListener('click', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+})();

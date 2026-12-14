@@ -143,6 +143,14 @@
     sans-serif;
   font-size: 16px;
   line-height: 1.6;
+
+  /* ── Layout tokens (re-declared by the large-screen queries below) ── */
+  --doc-sidebar-w: 300px;
+  --doc-main-max: 740px;
+  --doc-toc-w: 220px;
+  --doc-gap: 40px;
+  /* content column = article + gap + TOC, keeps header/article/TOC edges aligned */
+  --doc-col: calc(var(--doc-main-max) + var(--doc-gap) + var(--doc-toc-w));
   transition:
     background 0.3s ease,
     color 0.3s ease;
@@ -160,7 +168,7 @@
   position: fixed;
   left: 0;
   top: 0;
-  width: 300px;
+  width: var(--doc-sidebar-w);
   height: 100vh;
   background: var(--doc-surface);
   border-right: 1px solid var(--doc-border);
@@ -514,21 +522,37 @@
 
 /* ══════════════════════════════════════════
    Content Area
+   Fills the space right of the sidebar; the content column
+   itself is capped by --doc-col and centered inside it, so
+   wide (4K) screens get balanced gutters instead of one huge
+   empty right side.
    ══════════════════════════════════════════ */
 .doc-content-wrap {
   flex: 1;
-  margin-left: 300px;
+  min-width: 0;
+  margin-left: var(--doc-sidebar-w);
   min-height: 100vh;
-  padding: 48px 56px 80px;
-  max-width: 900px;
+  padding: 48px clamp(20px, 2.5vw, 56px) 80px;
+  max-width: none;
   background: var(--doc-bg);
-  transition: background 0.3s ease, margin-left .3s ease, max-width .3s ease;
+  transition: background 0.3s ease, margin-left 0.3s ease;
+}
+/* every direct child (breadcrumb / header / body / pager / suggestion)
+   shares the same centered column → perfectly aligned edges.
+   (`.doc-wrapper` prefix wins over the `margin: 0 0 Npx` of the
+   individual blocks, which would otherwise pin them to the left.) */
+.doc-wrapper .doc-content-wrap > * {
+  width: 100%;
+  max-width: var(--doc-col);
+  margin-inline: auto;
 }
 
 /* Breadcrumb */
 .doc-breadcrumb {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 6px;
   gap: 6px;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.65rem;
@@ -549,6 +573,34 @@
 .doc-breadcrumb-sep {
   color: var(--doc-border);
   transition: color 0.3s ease;
+}
+/* The site nav embedded in the breadcrumb must be allowed to shrink and
+   scroll internally, otherwise it pushes a horizontal scrollbar onto the
+   page between ~961px and ~1100px viewport width. */
+.doc-breadcrumb > div[role="navigation"],
+.doc-breadcrumb nav {
+  min-width: 0;
+  max-width: 100%;
+}
+.doc-breadcrumb .sentinel-nav,
+.doc-breadcrumb .sentinel-nav-inner {
+  min-width: 0;
+  max-width: 100%;
+}
+.doc-breadcrumb .sentinel-nav-list-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.doc-breadcrumb .sentinel-nav-right {
+  flex-shrink: 0;
+}
+.doc-breadcrumb .sentinel-nav-list {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.doc-breadcrumb .sentinel-nav-list::-webkit-scrollbar {
+  display: none;
 }
 
 /* Article Header */
@@ -788,6 +840,12 @@
   margin: 20px 0;
   font-size: 0.85rem;
   border: none;
+  /* Wide tables scroll inside their own box instead of pushing the whole
+     page sideways (mostly on mobile). width:100% is kept, so normal
+     tables still fill the column. */
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
 }
 .doc-wrapper .doc-article-body th,
 .doc-wrapper .doc-article-body td {
@@ -903,60 +961,18 @@
 }
 
 /* ══════════════════════════════════════════
-   Responsive
-   ══════════════════════════════════════════ */
-@media (max-width: 900px) {
-  .doc-sidebar {
-    transform: translateX(-100%);
-    box-shadow: 4px 0 30px var(--doc-shadow);
-  }
-  .doc-sidebar.is-open {
-    transform: translateX(0);
-  }
-  .doc-content-wrap {
-    margin-left: 0;
-    padding: 32px 20px 60px;
-    max-width: 100%;
-  }
-  .doc-mobile-toggle {
-    display: flex;
-  }
-  .doc-pager {
-    flex-direction: column;
-  }
-  .doc-pager-item--next {
-    text-align: left;
-  }
-}
-
-@media (max-width: 480px) {
-  .doc-content-wrap {
-    padding: 24px 16px 48px;
-  }
-  .doc-wrapper .doc-article-title {
-    font-size: 1.5rem;
-  }
-  .doc-article-meta {
-    gap: 10px;
-  }
-}
-/* ══════════════════════════════════════════
    Content Inner Layout (content + TOC)
    ══════════════════════════════════════════ */
-.doc-content-wrap {
-  padding: 48px 32px 80px 56px;
-  max-width: 1100px;
-}
 .doc-content-inner {
   display: flex;
-  gap: 40px;
+  gap: var(--doc-gap);
   align-items: flex-start;
 }
 .doc-main {
   flex: 1;
   min-width: 0;
-  max-width: 740px;
-  transition: max-width .3s ease;
+  max-width: var(--doc-main-max);
+  transition: max-width 0.3s ease;
 }
 
 /* ══════════════════════════════════════════
@@ -965,7 +981,7 @@
 .doc-toc {
   position: sticky;
   top: 32px;
-  width: 220px;
+  width: var(--doc-toc-w);
   flex-shrink: 0;
   max-height: calc(100vh - 64px);
   overflow-y: auto;
@@ -1120,8 +1136,17 @@
   visibility: visible;
 }
 
-/* Responsive */
-@media (max-width: 1200px) {
+/* ══════════════════════════════════════════
+   Responsive  (single source of truth)
+   ══════════════════════════════════════════ */
+
+/* Desktop TOC only when the column can actually hold it;
+   below that it collapses into the floating bottom-sheet button
+   and the article is allowed to use the full column width. */
+@media (max-width: 1365px) {
+  .doc-wrapper {
+    --doc-col: 100%;
+  }
   .doc-toc {
     display: none;
   }
@@ -1134,28 +1159,175 @@
   .doc-toc-mobile-overlay {
     display: block;
   }
-}
-@media (max-width: 900px) {
-  .doc-content-wrap {
-    padding: 32px 20px 60px;
-    max-width: 100%;
-  }
-  .doc-content-inner {
-    display: block;
-  }
   .doc-main {
     max-width: 100%;
   }
 }
+
+@media (max-width: 900px) {
+  .doc-sidebar {
+    transform: translateX(-100%);
+    box-shadow: 4px 0 30px var(--doc-shadow);
+  }
+  .doc-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .doc-content-wrap {
+    margin-left: 0;
+    padding: 32px 20px 60px;
+  }
+  .doc-content-inner {
+    display: block;
+  }
+  .doc-mobile-toggle {
+    display: flex;
+  }
+  .doc-pager {
+    flex-direction: column;
+  }
+  .doc-pager-item--next {
+    text-align: left;
+  }
+}
+
 @media (max-width: 480px) {
   .doc-content-wrap {
     padding: 24px 16px 48px;
+  }
+  .doc-wrapper .doc-article-title {
+    font-size: 1.5rem;
+  }
+  .doc-article-meta {
+    gap: 10px;
   }
   .doc-toc-mobile-btn {
     bottom: 68px;
     right: 16px;
     width: 36px;
     height: 36px;
+  }
+}
+
+/* ── Large screens: widen the column so the extra room is used,
+      gutters stay balanced on both sides ── */
+@media (min-width: 1500px) {
+  .doc-wrapper {
+    --doc-main-max: 820px;
+    --doc-toc-w: 240px;
+    --doc-gap: 44px;
+  }
+}
+@media (min-width: 1920px) {
+  .doc-wrapper {
+    --doc-main-max: 880px;
+    --doc-toc-w: 264px;
+    --doc-gap: 48px;
+  }
+}
+
+/* ── 2.5K / 4K: wider sidebar + column, and a modest type scale-up
+      so 16px text does not look tiny on a large panel ── */
+@media (min-width: 2560px) {
+  .doc-wrapper {
+    --doc-sidebar-w: 340px;
+    --doc-main-max: 960px;
+    --doc-toc-w: 320px;
+    --doc-gap: 64px;
+  }
+  .doc-content-wrap {
+    padding-top: 64px;
+    padding-bottom: 112px;
+  }
+
+  /* sidebar */
+  .doc-brand-title {
+    font-size: 1.5rem;
+  }
+  .doc-brand-sub {
+    font-size: 0.85rem;
+  }
+  .doc-nav-header {
+    font-size: 12px;
+  }
+  .doc-nav-group-toggle {
+    font-size: 14px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .doc-nav-list a {
+    font-size: 13.5px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  /* header + breadcrumb */
+  .doc-breadcrumb {
+    font-size: 12px;
+  }
+  .doc-article-title {
+    font-size: 2.5rem;
+  }
+  .doc-article-meta {
+    font-size: 12px;
+    gap: 20px;
+  }
+  .doc-tag {
+    font-size: 12px;
+    padding: 3px 12px;
+  }
+
+  /* article body */
+  .doc-wrapper .doc-article-body,
+  .doc-wrapper .doc-article-body p,
+  .doc-wrapper .doc-article-body li,
+  .doc-wrapper .doc-article-body blockquote {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+  .doc-wrapper .doc-article-body h1 {
+    font-size: 1.85rem;
+  }
+  .doc-wrapper .doc-article-body h2 {
+    font-size: 1.5rem;
+  }
+  .doc-wrapper .doc-article-body h3 {
+    font-size: 1.25rem;
+  }
+  .doc-wrapper .doc-article-body h4 {
+    font-size: 1.1rem;
+  }
+  .doc-wrapper .doc-article-body th,
+  .doc-wrapper .doc-article-body td {
+    font-size: 15px;
+    padding: 12px 16px;
+  }
+  .doc-wrapper .doc-article-body pre {
+    font-size: 15px;
+    padding: 22px 26px;
+  }
+
+  /* TOC */
+  .doc-toc-title {
+    font-size: 12px;
+  }
+  .doc-toc-item a {
+    font-size: 13px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .doc-toc-item.toc-h3 a {
+    font-size: 12.5px;
+  }
+  .doc-toc-item.toc-h4 a {
+    font-size: 12px;
+  }
+
+  /* pager */
+  .doc-pager-item {
+    padding: 18px 22px;
+  }
+  .doc-pager-title {
+    font-size: 15px;
   }
 }
 .doc-suggestion {
@@ -1470,6 +1642,425 @@
   font-size: 0.7rem;
 }
 /* ══════════════════════════════════════════
+   Visual pass — 方案 B「面板工作台 / PANEL」
+   (merged from assets/css/cate-document-visual-b.css)
+   Shape / layer / motion only — the palette is untouched.
+   ══════════════════════════════════════════ */
+
+/* ── 通用交互基线（无感，只影响可达性与手感） ── */
+html {
+  scroll-behavior: smooth;
+}
+.doc-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: var(--doc-scrollbar-thumb) transparent;
+}
+/* 点目录 / 锚点跳转时不被内容顶住 */
+.doc-wrapper :where(h1, h2, h3, h4) {
+  scroll-margin-top: 96px;
+}
+/* 键盘导航的焦点环（原本没有） */
+.doc-wrapper a:focus-visible,
+.doc-wrapper button:focus-visible,
+.doc-wrapper input:focus-visible,
+.doc-wrapper summary:focus-visible {
+  outline: 2px solid var(--doc-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* 方案 B 的 hover 位移需要 transform 参与过渡，
+   统一用一条更快的缓动，替代散落的 transition: all */
+.doc-wrapper .doc-pager-item,
+.doc-wrapper .doc-suggestion-link,
+.doc-wrapper .doc-honor-card,
+.doc-wrapper .doc-nav-list a,
+.doc-wrapper .doc-nav-group-toggle,
+.doc-wrapper .doc-toc-item a,
+.doc-wrapper .doc-copy-btn,
+.doc-wrapper .doc-suggestion-feedback-btn,
+.doc-wrapper .doc-sidebar-footer a,
+.doc-wrapper .doc-toc-mobile-btn,
+.doc-wrapper .doc-mobile-toggle {
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.25, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+/* ── 面包屑 → 悬浮胶囊工具条 ── */
+.doc-wrapper .doc-breadcrumb {
+  position: sticky;
+  top: 14px;
+  z-index: 60;
+  margin-bottom: 22px;
+  padding: 11px 20px;
+  gap: 10px;
+  border: 1px solid var(--doc-border);
+  border-radius: 999px;
+  /* fallback first: browsers without color-mix() get a solid pill */
+  background: var(--doc-surface);
+  background: color-mix(in srgb, var(--doc-surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px var(--doc-shadow);
+}
+.doc-wrapper .doc-breadcrumb > div[role="navigation"] {
+  margin-left: auto;
+}
+
+/* ── 每个区块都是一张卡片 ── */
+.doc-wrapper .doc-article-head,
+.doc-wrapper .doc-content-inner,
+.doc-wrapper .doc-pager,
+.doc-wrapper .doc-suggestion {
+  background: var(--doc-surface);
+  border: 1px solid var(--doc-border);
+  border-radius: 16px;
+  padding: 26px 30px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.3s ease;
+}
+.doc-wrapper .doc-article-head {
+  margin-bottom: 20px;
+  padding-bottom: 22px;
+  /* the card border already separates it — drop the extra inner rule */
+  border-bottom: none;
+}
+.doc-wrapper .doc-pager,
+.doc-wrapper .doc-suggestion {
+  margin-top: 18px;
+}
+.doc-wrapper .doc-pager {
+  border-top: 1px solid var(--doc-border);
+}
+.doc-wrapper .doc-pager-item {
+  background: var(--doc-bg);
+}
+.doc-wrapper .doc-pager-item:hover,
+.doc-wrapper .doc-suggestion-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px var(--doc-shadow);
+}
+
+/* 卡片内的正文 + 目录用虚线分栏 */
+.doc-wrapper .doc-content-inner .doc-toc {
+  border-left: 1px dashed var(--doc-border);
+  padding-left: 16px;
+  margin-left: -16px;
+}
+.doc-wrapper .doc-toc-title::before {
+  content: "» ";
+  color: var(--doc-accent);
+}
+
+/* ── 章节编号胶囊 ── */
+.doc-wrapper .doc-article-body {
+  counter-reset: docsec;
+}
+.doc-wrapper .doc-article-body h2 {
+  counter-increment: docsec;
+}
+.doc-wrapper .doc-article-body h2::before {
+  content: counter(docsec, decimal-leading-zero);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--doc-accent);
+  background: var(--doc-accent-dim);
+  border: 1px solid var(--doc-accent-border);
+  border-radius: 6px;
+  padding: 3px 9px;
+  display: inline-block;
+  margin-right: 10px;
+  vertical-align: middle;
+  transform: translateY(-3px);
+}
+.doc-wrapper .doc-article-body h3::before {
+  content: "#";
+  font-family: "JetBrains Mono", monospace;
+  color: var(--doc-accent);
+  opacity: 0.7;
+  margin-right: 8px;
+}
+
+/* ── 代码块：窗口三点 + 顶部条 ── */
+.doc-wrapper .doc-article-body pre {
+  border-radius: 12px;
+  padding-top: 44px;
+  background-color: var(--doc-code-bg);
+  background-image:
+    radial-gradient(circle at 15px 16px, var(--doc-border-hover) 3px, transparent 3.5px),
+    radial-gradient(circle at 27px 16px, var(--doc-border-hover) 3px, transparent 3.5px),
+    radial-gradient(circle at 39px 16px, var(--doc-border-hover) 3px, transparent 3.5px),
+    linear-gradient(var(--doc-border), var(--doc-border));
+  background-repeat: no-repeat;
+  background-size:
+    auto,
+    auto,
+    auto,
+    100% 1px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 34px;
+}
+/* 顶条按真·窗口标题栏做：高 35px（分隔线 34+边框1），圆点中心 17px，
+   按钮 26px 高、中心同样落在 17px —— 与圆点对齐且完整待在条内 */
+.doc-wrapper .doc-copy-btn {
+  top: 3px;
+  right: 8px;
+  height: 26px;
+  padding: 0 10px;
+  line-height: 1;
+}
+
+/* ── 表格圆角化 ── */
+.doc-wrapper .doc-article-body th:first-child {
+  border-top-left-radius: 10px;
+}
+.doc-wrapper .doc-article-body th:last-child {
+  border-top-right-radius: 10px;
+}
+.doc-wrapper .doc-article-body tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+.doc-wrapper .doc-article-body tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+.doc-wrapper .doc-article-body th {
+  background: var(--doc-surface-alt);
+}
+
+/* ── 侧边栏：搜索胶囊化 + 当前项实心块 ── */
+.doc-wrapper .doc-nav-search input {
+  border-radius: 999px;
+  padding: 9px 14px 9px 34px;
+  background: var(--doc-bg);
+}
+.doc-wrapper .doc-nav-item.is-active a {
+  border-radius: 0 10px 10px 0;
+  font-weight: 600;
+  background: var(--doc-accent-dim);
+  box-shadow: inset 3px 0 0 var(--doc-accent);
+}
+.doc-wrapper .doc-nav-group-toggle {
+  border-radius: 8px;
+  margin: 0 10px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.doc-wrapper .doc-nav-count {
+  border-radius: 999px;
+}
+
+/* 移动端底部目录：当前项与桌面同款胶囊 */
+.doc-wrapper .doc-toc-mobile-panel .doc-toc-item.is-active a {
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  background: var(--doc-accent-dim);
+  color: var(--doc-accent);
+}
+
+/* ── 移动端按钮同步 ── */
+.doc-wrapper .doc-mobile-toggle,
+.doc-wrapper .doc-toc-mobile-btn {
+  border-radius: 14px;
+}
+
+/* ══════════════════════════════════════════
+   方案 B · 移动端适配
+   900px 以下：侧栏离场、目录变底部抽屉、内容列满宽，
+   卡片与胶囊要相应“瘦身”，否则内边距会挤占正文。
+   ══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* 面包屑不再吸顶：移动端视口矮，吸顶胶囊会长期遮住正文；
+     退回静态，去掉毛玻璃与投影以省电，站点导航独占一行并内部横滚 */
+  .doc-wrapper .doc-breadcrumb {
+    position: static;
+    top: auto;
+    margin-bottom: 16px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--doc-surface);
+  }
+  .doc-wrapper .doc-breadcrumb > div[role="navigation"] {
+    margin-left: 0;
+    flex: 1 1 auto;
+  }
+
+  /* 卡片瘦身：与 .doc-content-wrap 的左右 padding 叠加后
+     正文两侧仍保留 ≥16px 的呼吸感 */
+  .doc-wrapper .doc-article-head,
+  .doc-wrapper .doc-content-inner,
+  .doc-wrapper .doc-pager,
+  .doc-wrapper .doc-suggestion {
+    padding: 18px 16px;
+    border-radius: 12px;
+  }
+  .doc-wrapper .doc-article-head {
+    margin-bottom: 14px;
+    padding-bottom: 16px;
+  }
+  .doc-wrapper .doc-pager,
+  .doc-wrapper .doc-suggestion {
+    margin-top: 12px;
+  }
+  /* 分页卡里已经是一张张小卡，外层只留薄边距 */
+  .doc-wrapper .doc-pager {
+    padding: 12px;
+    gap: 10px;
+  }
+  .doc-wrapper .doc-pager-item {
+    padding: 14px 16px;
+  }
+  .doc-wrapper .doc-suggestion-section {
+    padding: 16px 0;
+  }
+
+  /* 宽表在窄屏是横滚盒（display:block），圆角会跟着内容滚走 → 关掉 */
+  .doc-wrapper .doc-article-body th:first-child,
+  .doc-wrapper .doc-article-body th:last-child,
+  .doc-wrapper .doc-article-body tr:last-child td:first-child,
+  .doc-wrapper .doc-article-body tr:last-child td:last-child {
+    border-radius: 0;
+  }
+  /* 代码块：顶条 33px（分隔线 32+1），与桌面同构，只是矮一号 */
+  .doc-wrapper .doc-article-body pre {
+    padding-top: 38px;
+    font-size: 0.78rem;
+  }
+  .doc-wrapper .doc-article-body pre {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 32px;
+  }
+  /* Copy 按钮 24px 高、中心 17px，与圆点对齐，完整待在顶条内 */
+  .doc-wrapper .doc-copy-btn {
+    top: 4px;
+    right: 6px;
+    height: 24px;
+    padding: 0 9px;
+    line-height: 1;
+    gap: 4px;
+    font-size: 0.58rem;
+  }
+  .doc-wrapper .doc-copy-btn i {
+    font-size: 0.66rem;
+  }
+}
+
+/* 窄屏：面包屑里的站点导航（自带 640px 断点）在胶囊里会折成 3 行、
+   高达 142px。把它的内边距清零并调序，让「汉堡 + 图标」并成一行，
+   展开的菜单仍独占一行 → 胶囊降到 ~82px，功能不变。 */
+@media (max-width: 640px) {
+  .doc-wrapper .doc-breadcrumb {
+    padding: 8px 12px;
+    row-gap: 4px;
+    gap: 8px;
+  }
+  .doc-breadcrumb .sentinel-nav-inner {
+    padding: 0;
+    gap: 6px;
+  }
+  .doc-breadcrumb .sentinel-nav-toggle {
+    order: 0;
+  }
+  .doc-breadcrumb .sentinel-nav-right {
+    order: 1;
+    margin-left: auto;
+  }
+  .doc-breadcrumb .sentinel-nav-list-wrap {
+    order: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .doc-wrapper .doc-article-head,
+  .doc-wrapper .doc-content-inner,
+  .doc-wrapper .doc-pager,
+  .doc-wrapper .doc-suggestion {
+    padding: 16px 14px;
+    border-radius: 12px;
+  }
+  .doc-wrapper .doc-article-head {
+    margin-bottom: 12px;
+    padding-bottom: 14px;
+  }
+  .doc-wrapper .doc-pager {
+    padding: 10px;
+    gap: 8px;
+  }
+  .doc-wrapper .doc-pager-item {
+    padding: 12px 14px;
+  }
+  .doc-wrapper .doc-breadcrumb {
+    padding: 8px 12px;
+    margin-bottom: 14px;
+  }
+  /* 章节编号胶囊在小屏收一号，避免挤压标题换行 */
+  .doc-wrapper .doc-article-body h2::before {
+    font-size: 0.6rem;
+    padding: 2px 7px;
+    margin-right: 8px;
+    transform: translateY(-2px);
+  }
+  .doc-wrapper .doc-article-body h3::before {
+    margin-right: 6px;
+  }
+}
+
+/* ══════════════════════════════════════════
+   Jump to top —— 作为第 4 个按钮放进配色胶囊（.prefers-cs）
+   尺寸 / 样式与 .prefers-cs-btn 完全一致。
+   注意：不给它 prefers-cs-btn 类，否则 include 里的主题脚本
+   会把它当主题按钮（data-pref 为空 → 主题被写坏）
+   ══════════════════════════════════════════ */
+.prefers-cs .doc-to-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--doc-muted, #7a7a7a);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.prefers-cs .doc-to-top:hover {
+  color: var(--doc-text, #f0f0f0);
+  background: var(--doc-surface-hover, rgba(255, 255, 255, 0.06));
+}
+.prefers-cs .doc-to-top:focus-visible {
+  outline: 2px solid var(--doc-accent);
+  outline-offset: -2px;
+}
+@media (max-width: 900px) {
+  .prefers-cs .doc-to-top {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ══════════════════════════════════════════
    Print Styles
    ══════════════════════════════════════════ */
 @media print {
@@ -1478,6 +2069,7 @@
   .doc-mobile-toggle,
   .doc-theme-toggle,
   .prefers-cs,
+  .doc-to-top,
   .doc-toc,
   .doc-toc-mobile-btn,
   .doc-toc-mobile-panel,
@@ -1507,8 +2099,36 @@
     max-width: 100%;
     background: #fff;
   }
+  .doc-wrapper .doc-content-wrap > * {
+    max-width: 100%;
+  }
   .doc-content-inner {
     display: block;
+  }
+  /* 方案 B 的卡片 / 胶囊在纸上还原成普通排版 */
+  .doc-wrapper .doc-article-head,
+  .doc-wrapper .doc-content-inner,
+  .doc-wrapper .doc-pager,
+  .doc-wrapper .doc-suggestion {
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .doc-wrapper .doc-breadcrumb {
+    position: static;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 0 12pt;
+  }
+  .doc-wrapper .doc-breadcrumb > div[role="navigation"] {
+    display: none;
   }
   .doc-main {
     max-width: 100%;
@@ -1606,6 +2226,10 @@
   .doc-wrapper .doc-article-body table {
     font-size: 9pt;
     page-break-inside: avoid;
+    /* undo the on-screen scroll box so the whole table prints */
+    display: table;
+    overflow: visible;
+    max-width: none;
   }
   .doc-wrapper .doc-article-body th,
   .doc-wrapper .doc-article-body td {
@@ -1963,15 +2587,9 @@ csmall a {
   transform: rotate(180deg);
 }
 
+/* 折叠后：内容列在整屏内重新居中，宽度由 --doc-col 决定 */
 .doc-wrapper.is-sidebar-collapsed .doc-content-wrap {
   margin-left: 0;
-  max-width: 1400px;
-  transition: margin-left .3s ease, max-width .3s ease;
-}
-/* 折叠后：文章区域变宽，TOC 不受影响 */
-.doc-wrapper.is-sidebar-collapsed .doc-main {
-  max-width: 1040px;
-  transition: max-width .3s ease;
 }
 
 /* ══════════════════════════════════════════
