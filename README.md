@@ -236,6 +236,6 @@ bin4xin.github.io/
 
 <sub>Palette: <code>Macintosh</code> · rosepink · peach · sapphire · lavender · yellow · green</sub>
 <br>
-<sub>© 2020-2026 ver3.2.0 · Power by Bin4xin · Jekyll · GitHub Actions</sub>
+<sub>© 2020-2026 ver4.0.0 · Power by Bin4xin · Jekyll · GitHub Actions</sub>
 
 </div>
