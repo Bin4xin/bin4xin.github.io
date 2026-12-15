@@ -80,6 +80,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v2
 
+      - name: Generate CHANGELOG.md from _data/changelog.yml
+        # 从 _data/changelog.yml 重新生成 _includes/CHANGELOG.md（runner 自带 node + ruby）。
+        # 失败只告警，不阻断下面 README 的版本同步。
+        run: node scripts/gen-changelog-md.js || echo "::warning::gen-changelog-md.js 执行失败，跳过 CHANGELOG.md 同步"
+
       - name: Check for changes
         id: check_changes
         run: |
@@ -88,6 +93,6 @@ jobs:
         run: |
           if git diff --exit-code; then exit 0; else git config user.name github-actions
           git config user.email github-actions@github.com
-          git add README.md
+          git add README.md _includes/CHANGELOG.md
           git commit -m "<Actions>:🚀 Push file while $web_version changed"
           git push; fi

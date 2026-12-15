@@ -1,50 +1,56 @@
 <!-- notice style & markup start -->
 <script>
-  function dismissNotice(id) {
-    const el = document.getElementById(id);
+  // target 可以是元素 id（单张卡片），也可以直接传元素
+  function dismissNotice(target) {
+    const el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
     el.classList.add('ntc-dismissing');
     el.addEventListener('animationend', () => el.remove(), { once: true });
   }
 </script>
 
-<!-- Notice Cards 循环列表 -->
-{% for notes in site.data.notes %}
-  {% assign note_node = notes.note_node %}
-  {% assign display_note = notes.display_note %}
-  {% assign display_link = notes.display_link %}
-  {% assign display_bg_link = notes.display_bg_link %}
-  {% assign svg_link = notes.svg_link %}
-  {% assign node_id = note_node | replace: ' ', '-' | replace: '.', '-' %}
+<!-- Notice Cards：整组当作一张海报卡（外层 .ntc-group，royal 配色），
+     内部仍然逐条渲染并保留原有玻璃质感；样式见 assets/css/style.scss 的 “Notice Group” -->
+<div class="ntc-group">
+  {% for notes in site.data.notes %}
+    {% assign note_node = notes.note_node %}
+    {% assign display_note = notes.display_note %}
+    {% assign display_link = notes.display_link %}
+    {% assign display_bg_link = notes.display_bg_link %}
+    {% assign svg_link = notes.svg_link %}
+    {% assign node_id = note_node | replace: ' ', '-' | replace: '.', '-' %}
 
-  <div id="note-card-{{ node_id }}" class="js-notice">
-    <div class="ntc-card">
-      {% if display_bg_link != blank %}
-        <img src="{{ display_bg_link }}" alt="" class="ntc-bg-img" aria-hidden="true" />
-      {% endif %}
+    <div id="note-card-{{ node_id }}" class="js-notice">
+      <div class="ntc-card">
+        {% if display_bg_link and display_bg_link != blank %}
+          <img src="{{ display_bg_link }}" alt="" class="ntc-bg-img" aria-hidden="true" />
+        {% endif %}
 
-      <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice('note-card-{{ node_id }}')">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
-        </svg>
-      </button>
-
-      {% if svg_link != blank %}
-        <img src="{{ svg_link }}" alt="" class="ntc-icon" />
-      {% endif %}
-
-      <p class="ntc-text">
-        {{ display_note }}
-      </p>
-
-      <div class="ntc-actions">
-        <a href="{{ display_link }}" class="ntc-btn" target="_blank" rel="noopener noreferrer">
-          {{ notes.btn_text | default: "查看详情" }}
-          <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+        <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice(this.closest('.js-notice'))">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
           </svg>
-        </a>
+        </button>
+
+        {% if svg_link and svg_link != blank %}
+          <img src="{{ svg_link }}" alt="" class="ntc-icon" />
+        {% endif %}
+
+        <p class="ntc-text">
+          {{ display_note }}
+        </p>
+
+        <div class="ntc-actions">
+          <a href="{{ display_link }}" class="ntc-btn" target="_blank" rel="noopener noreferrer">
+            {{ notes.btn_text | default: "查看详情" }}
+            <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-{% endfor %}
+  {% endfor %}
+</div>
+
+<hr>

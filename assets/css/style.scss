@@ -927,9 +927,9 @@ body {
     --ntc-accent: #58a6ff;
     --ntc-close-bg: rgba(22, 27, 34, 0.6);
     --ntc-close-hover: rgba(22, 27, 34, 0.9);
-    --ntc-btn-bg: #238636;
-    --ntc-btn-text: #ffffff;
-    --ntc-btn-hover: #2ea043;
+    --ntc-btn-bg: #FFD400;
+    --ntc-btn-text: #2a0b2e;
+    --ntc-btn-hover: #FFE45C;
     --ntc-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     --ntc-shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.4);
     --ntc-meta-bg: rgba(22, 27, 34, 0.5);
@@ -947,9 +947,9 @@ body {
   --ntc-accent: #58a6ff;
   --ntc-close-bg: rgba(22, 27, 34, 0.6);
   --ntc-close-hover: rgba(22, 27, 34, 0.9);
-  --ntc-btn-bg: #238636;
-  --ntc-btn-text: #ffffff;
-  --ntc-btn-hover: #2ea043;
+  --ntc-btn-bg: #FFD400;
+  --ntc-btn-text: #2a0b2e;
+  --ntc-btn-hover: #FFE45C;
   --ntc-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   --ntc-shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.4);
   --ntc-meta-bg: rgba(22, 27, 34, 0.5);
@@ -1196,6 +1196,98 @@ body {
     margin-bottom: 0;
     border-width: 0;
   }
+}
+
+/* ==========================================================================
+   Notice Group · 把整组通知当作一张海报卡（与 .categories-help-card 同一套语言）
+   外层固定用 royal 配色（金色顶带 + 紫底），不跟随所在页面的调色板；
+   内部仍逐条渲染，保留原有玻璃质感与背景图，逐条可关闭。
+   令牌取值与 /blog/、/categories/ 的 royal 配色一致。
+   ========================================================================== */
+.ntc-group {
+  --ntc-g-band: #FFD400;
+  --ntc-g-body: #82318E;
+  --ntc-g-edge: #2a0b2e;
+  --ntc-g-shadow: #2a0b2e;
+
+  position: relative;
+  padding: 18px 14px 2px;
+  background: linear-gradient(180deg, var(--ntc-g-band) 0 10px, var(--ntc-g-body) 10px 100%);
+  border: 3px solid var(--ntc-g-edge);
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 var(--ntc-g-shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ntc-group {
+    --ntc-g-band: #C353D3;
+    --ntc-g-body: #3a1245;
+    --ntc-g-edge: #C353D3;
+    --ntc-g-shadow: #15071a;
+  }
+}
+
+[data-theme="dark"] .ntc-group {
+  --ntc-g-band: #C353D3;
+  --ntc-g-body: #3a1245;
+  --ntc-g-edge: #C353D3;
+  --ntc-g-shadow: #15071a;
+}
+
+/* ==========================================================================
+   Sidebar Palette · 侧栏整列固定用 royal 配色，和上面的通知组保持一致
+   .bl-side = /blog/ 侧栏，.categories-sidebar = /categories/ 侧栏
+   令牌直接写在侧栏元素上，所以不受页面 data-palette 影响；
+   取值与各页面的 royal 配色（data-palette="royal"）一致。
+   ========================================================================== */
+.bl-side,
+.categories-sidebar {
+  --c-fg: #fff4e0;
+  --c-title: #ffffff;
+  --c-muted: rgba(255, 244, 224, .78);
+  --c-hair: rgba(255, 255, 255, .28);
+  --c-hover: rgba(20, 6, 24, .24);
+  --c-accent: #FFD400;
+  --c-hot-bg: #FFD400;
+  --c-hot-fg: #2a0b2e;
+  --c-band: #FFD400;
+  --c-body: #82318E;
+  --c-edge: #2a0b2e;
+  --c-shadow: #2a0b2e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bl-side,
+  :root:not([data-theme="light"]) .categories-sidebar {
+    --c-fg: #f3e9f5;
+    --c-title: #ffffff;
+    --c-muted: rgba(243, 233, 245, .68);
+    --c-hair: rgba(255, 255, 255, .24);
+    --c-hover: rgba(255, 255, 255, .10);
+    --c-accent: #FFD400;
+    --c-hot-bg: #FFD400;
+    --c-hot-fg: #2a0b2e;
+    --c-band: #C353D3;
+    --c-body: #3a1245;
+    --c-edge: #C353D3;
+    --c-shadow: #15071a;
+  }
+}
+
+[data-theme="dark"] .bl-side,
+[data-theme="dark"] .categories-sidebar {
+  --c-fg: #f3e9f5;
+  --c-title: #ffffff;
+  --c-muted: rgba(243, 233, 245, .68);
+  --c-hair: rgba(255, 255, 255, .24);
+  --c-hover: rgba(255, 255, 255, .10);
+  --c-accent: #FFD400;
+  --c-hot-bg: #FFD400;
+  --c-hot-fg: #2a0b2e;
+  --c-band: #C353D3;
+  --c-body: #3a1245;
+  --c-edge: #C353D3;
+  --c-shadow: #15071a;
 }
 
 @media print {
@@ -3332,6 +3424,11 @@ body, .post-content, .article-content {
     background: #f5f5f5;
     border-color: #ddd;
   }
+}
+/* 导航吸顶（sticky，53px）之后，锚点跳转（目录、年份、#daily 等）要让开它；
+   文档页的导航嵌在 .doc-breadcrumb 里、不占页面顶部，所以排除在外。 */
+html:not(:has(.doc-wrapper)) {
+  scroll-padding-top: 64px;
 }
 /* ══════════════════════════════════════════
    Sentinel Navbar

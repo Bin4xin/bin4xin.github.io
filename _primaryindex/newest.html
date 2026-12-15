@@ -1,83 +1,801 @@
 ---
 layout: default
-title: NEWEST
+title: NEWEST · DAILY
 permalink: /newest/
 ---
 <!-- 代码引用申明/code reference declaration:
   author-avatar capture from github. visit https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L34
   source code from:
     - author display:
-      - {@link https://xuexi.erealmsoft.com/2014/11/17/others/jekyll-in-github/#5-%E4%BD%9C%E8%80%85%E5%90%8D%E5%8F%8A%E5%A4%B4%E5%83%8F%E5%8A%A0%E8%BD%BD}
+      - {@link https://xuexi.erealmsoft.com/2014/11/17/others/jekyll-in-github/#5-%E4%BD%9C%E8%80%85%E5%90%8D%E7%A7%B0%E5%8F%8A%E5%A4%B4%E5%83%8F%E5%8A%A0%E8%BD%BD}
     - post content sort by variables:
       - {@link https://talk.jekyllrb.com/t/sort-posts-by-updated-and-published-date/6789/3}
     - card display style:
       - {@link }
+    - timeline layout (复用 /categories/ 的 .categories-timeline + .tl-* 结构):
+      - {@link https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/_structure.scss}
 -->
-<link rel="stylesheet" type="text/css" href="/assets/css/card.css">
-<div>
-  <section class="card-list card-font">
-  {% assign abouts = site.categories['about'] | sort: 'wrench' |reverse %}
-    <article class="card">
-      <div style="font-family:STFangsong">
-        <div style="writing-mode: vertical-rl;">
-          <p class="Poetry-text">竹杖芒鞋轻胜马，谁怕？</p>
-          <p class="Poetry-text">一蓑烟雨任平生。</p>
-          <p class="Poetry-text">————苏轼 · 《定风波》</p>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px"></h3>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px;">最新/更新的「研究」</h3>
+<style>
+/* ==========================================================================
+   NEWEST · 复用站点 timeline 布局（.categories-timeline / .tl-*）
+   卡片内容区（.tl-card）：大字报撞色 + 诗句背景墙
+   「最新/更新」（研究 · 博客）与「日常」合并在同一个时间轴里。
+
+   配色：以站点主色 --color-primary: #82318E 为核心的 4 套组合（data-palette），
+   挂在 .newest-wrap 上（自定义属性可继承），抬头 / 分组标签 / 卡片共用同一套变量；
+   每套都有 白天 / 夜间 两版，跟随系统 prefers-color-scheme。
+   ========================================================================== */
+
+/* 注意：站点定制版 bootstrap.css 在 >=768px 时把 .container 设成了 display:flex，
+   所以这里用独立容器，避免内容被拆成左右两栏 */
+.newest-wrap {
+    display: block;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+}
+
+.newest-timeline { gap: 28px; }
+
+/* ==========================================================================
+   卡片骨架（颜色全部走变量，具体值见下方各套配色）
+   ========================================================================== */
+.newest-timeline .tl-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* 诗句墙浓度：--nw-poem-k 窄屏整体调淡；
+       --nw-poem-hover 悬停时整面墙 opacity 从 .77 提到 1（≈1.3× 提亮），
+       这样过渡只发生在合成层上，不会触发大面积重绘 */
+    --nw-poem-k: 1;
+    --nw-poem-hover: .77;
+
+    color: var(--nw-fg);
+    background: linear-gradient(180deg, var(--nw-band) 0 12px, var(--nw-body) 12px 100%);
+    border: 3px solid var(--nw-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--nw-shadow);
+}
+
+.newest-timeline .tl-card:hover { --nw-poem-hover: 1; }
+
+/* 变量含义：
+   --nw-fg 正文 / --nw-title 卡片大标题 / --nw-muted 次要文字
+   --nw-hair 分隔线·标签描边 / --nw-hover 行悬停底色 / --nw-accent 行悬停标题色
+   --nw-hot-bg·fg 「最新」徽标·按钮 / --nw-band 顶部色条 / --nw-body 卡片底色
+   --nw-edge 粗描边 / --nw-shadow 偏移硬阴影 / --nw-stripe 斜纹
+   --nw-poem 诗句主层 / --nw-poem-echo 诗句回声层 / --nw-poem-o 诗句浓度 */
+
+/* ==========================================================================
+   配色 1 · 紫 × 明黄（默认）—— 紫条 + 黄底 + 墨紫字
+   ========================================================================== */
+.newest-wrap[data-palette="gold"] {
+    --nw-fg: #1e0a22;
+    --nw-title: #1e0a22;
+    --nw-muted: rgba(30, 10, 34, .75);
+    --nw-hair: rgba(30, 10, 34, .30);
+    --nw-hover: rgba(30, 10, 34, .10);
+    --nw-accent: #6b1f76;                    /* 黄底上悬停标题：主色压深一档，对比度 ≥4.5 */
+    --nw-hot-bg: #82318E;
+    --nw-hot-fg: #FFD400;
+    --nw-band: #82318E;
+    --nw-body: #FFD400;
+    --nw-edge: #1e0a22;
+    --nw-shadow: #82318E;
+    --nw-stripe: rgba(30, 10, 34, .10);
+    --nw-poem: #1e0a22;
+    --nw-poem-echo: #82318E;
+    --nw-poem-o: .17;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="gold"] {
+        --nw-fg: #f3e9f5;
+        --nw-title: #FFD400;
+        --nw-muted: rgba(243, 233, 245, .62);
+        --nw-hair: rgba(195, 83, 211, .30);
+        --nw-hover: rgba(195, 83, 211, .12);
+        --nw-accent: #e9a8f5;
+        --nw-hot-bg: #FFD400;
+        --nw-hot-fg: #17091c;
+        --nw-band: #C353D3;
+        --nw-body: #17091c;
+        --nw-edge: #C353D3;
+        --nw-shadow: #82318E;
+        --nw-stripe: rgba(195, 83, 211, .07);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #FFD400;
+        --nw-poem-o: .15;
+    }
+}
+
+/* ==========================================================================
+   配色 2 · 紫 × 米白 —— 纸质海报：紫条 + 米白底 + 紫标题
+   ========================================================================== */
+.newest-wrap[data-palette="paper"] {
+    --nw-fg: #24102a;
+    --nw-title: #82318E;
+    --nw-muted: rgba(36, 16, 42, .70);
+    --nw-hair: rgba(36, 16, 42, .26);
+    --nw-hover: rgba(130, 49, 142, .10);
+    --nw-accent: #82318E;
+    --nw-hot-bg: #82318E;
+    --nw-hot-fg: #fff8ec;
+    --nw-band: #82318E;
+    --nw-body: #F7F0E4;
+    --nw-edge: #24102a;
+    --nw-shadow: #82318E;
+    --nw-stripe: rgba(130, 49, 142, .10);
+    --nw-poem: #82318E;
+    --nw-poem-echo: #C353D3;
+    --nw-poem-o: .18;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="paper"] {
+        --nw-fg: #f1e9f3;
+        --nw-title: #e3a6ee;
+        --nw-muted: rgba(241, 233, 243, .62);
+        --nw-hair: rgba(195, 83, 211, .28);
+        --nw-hover: rgba(195, 83, 211, .12);
+        --nw-accent: #e9a8f5;
+        --nw-hot-bg: #C353D3;
+        --nw-hot-fg: #150a19;
+        --nw-band: #C353D3;
+        --nw-body: #150a19;
+        --nw-edge: #82318E;
+        --nw-shadow: #82318E;
+        --nw-stripe: rgba(195, 83, 211, .07);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #82318E;
+        --nw-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   配色 3 · 紫 × 白 —— 最干净：紫条 + 白底 + 紫描边
+   ========================================================================== */
+.newest-wrap[data-palette="white"] {
+    --nw-fg: #24102a;
+    --nw-title: #82318E;
+    --nw-muted: rgba(36, 16, 42, .68);
+    --nw-hair: rgba(36, 16, 42, .22);
+    --nw-hover: rgba(130, 49, 142, .08);
+    --nw-accent: #82318E;
+    --nw-hot-bg: #82318E;
+    --nw-hot-fg: #ffffff;
+    --nw-band: #82318E;
+    --nw-body: #ffffff;
+    --nw-edge: #82318E;
+    --nw-shadow: #24102a;
+    --nw-stripe: rgba(130, 49, 142, .09);
+    --nw-poem: #82318E;
+    --nw-poem-echo: #C353D3;
+    --nw-poem-o: .16;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="white"] {
+        --nw-fg: #efe6f2;
+        --nw-title: #d58be6;
+        --nw-muted: rgba(239, 230, 242, .62);
+        --nw-hair: rgba(195, 83, 211, .26);
+        --nw-hover: rgba(195, 83, 211, .12);
+        --nw-accent: #e9a8f5;
+        --nw-hot-bg: #C353D3;
+        --nw-hot-fg: #140917;
+        --nw-band: #82318E;
+        --nw-body: #140917;
+        --nw-edge: #82318E;
+        --nw-shadow: #C353D3;
+        --nw-stripe: rgba(195, 83, 211, .06);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #82318E;
+        --nw-poem-o: .15;
+    }
+}
+
+/* ==========================================================================
+   配色 4 · 紫底 × 黄条 —— 主色做底：紫底 + 米白字 + 黄条/黄徽标
+   ========================================================================== */
+.newest-wrap[data-palette="royal"] {
+    --nw-fg: #fff4e0;
+    --nw-title: #ffffff;
+    --nw-muted: rgba(255, 244, 224, .78);
+    --nw-hair: rgba(255, 255, 255, .28);
+    --nw-hover: rgba(20, 6, 24, .24);         /* 压暗而不是提亮，黄字悬停才有足够对比 */
+    --nw-accent: #FFD400;
+    --nw-hot-bg: #FFD400;
+    --nw-hot-fg: #2a0b2e;
+    --nw-band: #FFD400;
+    --nw-body: #82318E;
+    --nw-edge: #2a0b2e;
+    --nw-shadow: #2a0b2e;
+    --nw-stripe: rgba(255, 255, 255, .09);
+    --nw-poem: #ffffff;
+    --nw-poem-echo: #FFD400;
+    --nw-poem-o: .16;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="royal"] {
+        --nw-fg: #f3e9f5;
+        --nw-title: #ffffff;
+        --nw-muted: rgba(243, 233, 245, .68);
+        --nw-hair: rgba(255, 255, 255, .24);
+        --nw-hover: rgba(255, 255, 255, .10);
+        --nw-accent: #FFD400;
+        --nw-hot-bg: #FFD400;
+        --nw-hot-fg: #2a0b2e;
+        --nw-band: #C353D3;
+        --nw-body: #3a1245;
+        --nw-edge: #C353D3;
+        --nw-shadow: #15071a;
+        --nw-stripe: rgba(255, 255, 255, .06);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #FFD400;
+        --nw-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   抬头：页面标题 + 计数
+   ========================================================================== */
+.newest-masthead {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 22px 20px;
+    margin-bottom: 30px;
+    color: var(--nw-fg);
+    background: linear-gradient(180deg, var(--nw-band) 0 12px, var(--nw-body) 12px 100%);
+    border: 3px solid var(--nw-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--nw-shadow);
+}
+
+.newest-masthead-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--nw-title);
+}
+
+.newest-masthead-sub {
+    margin: 8px 0 0;
+    font-size: .8125rem;
+    color: var(--nw-muted);
+}
+
+/* ---------- 分组标签（和卡片左缘对齐：badge 32 + gap 16 = 48px） ---------- */
+.newest-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 6px 0 -12px 48px;
+}
+
+.newest-group-name {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: .9375rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--nw-hot-fg);
+    background: var(--nw-hot-bg);
+    border: 2px solid var(--nw-edge);
+    border-radius: 2px;
+}
+
+.newest-group-sub {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--nw-muted);
+}
+
+/* ---------- 时间轴圆点：图标 + 下方小字 ----------
+   站点原样式是「紫色圆点 + 一个字/两位数字」，看不出 22 到底是年份还是编号；
+   这里圆点里换成类型图标（研究 / 博客 / 日常），类型名或年份写在圆点下面的小字里。
+   小字压在页面底色上（不是卡片底色），所以单独给了 --nw-cap / --nw-rail 两个变量。 */
+.newest-wrap {
+    --nw-cap: #82318E;
+    --nw-rail: rgba(130, 49, 142, .30);
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap {
+        --nw-cap: #e3a6ee;                 /* 深色底上 #C353D3 只有 4.2:1，提亮一档到 8.3:1 */
+        --nw-rail: rgba(227, 166, 238, .26);
+    }
+}
+
+.newest-timeline .tl-badge {
+    position: relative;
+    font-size: 14px;                        /* 图标大小 */
+    line-height: 1;
+}
+
+/* 圆点下面的小字：研究 / 博客 / 2022 */
+.newest-timeline .tl-badge::after {
+    content: attr(data-cap);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    color: var(--nw-cap);
+}
+
+/* 竖线从「圆点 + 小字」下面开始，避免压住小字；颜色跟着主色走 */
+.newest-timeline .tl-item:not(:last-child)::after {
+    top: 54px;
+    left: 15px;
+    background: var(--nw-rail);
+}
+
+/* 斜纹底（放在内容下面） */
+.newest-timeline .tl-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(-45deg, var(--nw-stripe) 0 12px, transparent 12px 26px);
+}
+
+/* ---------- 卡片内文字/线条跟随变量 ---------- */
+.newest-timeline .tl-title {
+    color: var(--nw-title);
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+    /* 站点全局给 h2 加了 1px 下边框 + padding-bottom，海报卡片里不需要 */
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.newest-timeline .tl-title a { color: inherit; text-decoration: none; }
+.newest-timeline .tl-title a:hover { color: var(--nw-accent); text-decoration: none; }
+
+.newest-timeline .tl-header { flex-wrap: wrap; }
+
+.newest-timeline .tl-token { border-color: var(--nw-hair); color: var(--nw-fg); background: transparent; }
+.newest-timeline .tl-articles { border-top-color: var(--nw-hair); }
+.newest-timeline .tl-articles li:not(:last-child) { border-bottom-color: var(--nw-hair); }
+.newest-timeline .tl-article-link { color: var(--nw-fg); padding: 12px 22px; }
+.newest-timeline .tl-article-link:hover { background: var(--nw-hover); }
+.newest-timeline .tl-article-title { color: var(--nw-fg); }
+.newest-timeline .tl-article-link:hover .tl-article-title { color: var(--nw-accent); }
+.newest-timeline .tl-article-date { color: var(--nw-muted); }
+
+.newest-timeline .nw-hot {
+    background: var(--nw-hot-bg);
+    border-color: transparent;
+    color: var(--nw-hot-fg);
+    font-weight: 700;
+}
+
+/* ---------- 头部：标题 + 诗句出处 ---------- */
+.newest-head { padding: 22px 22px 16px; }
+
+.newest-head-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 62%;
+}
+
+.newest-timeline .newest-caption {
+    margin: 0;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: .95rem;
+    line-height: 1.75;
+    color: var(--nw-fg);
+    opacity: .9;
+}
+
+.newest-caption-src {
+    margin-left: .4em;
+    font-size: .875rem;
+    opacity: .72;
+    white-space: nowrap;
+}
+
+.newest-timeline .newest-sub {
+    margin: 0;
+    font-size: .8125rem;
+    color: var(--nw-muted);
+}
+
+.newest-timeline .newest-meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--nw-muted);
+}
+
+/* ==========================================================================
+   日常卡片：头部下面接的是「摘要 + 配图」网格，不是文章列表
+   ========================================================================== */
+.newest-card--daily .newest-head { padding-bottom: 0; }
+
+.newest-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 22px;
+    align-items: start;
+    margin-top: 16px;
+    padding: 18px 22px 22px;
+    border-top: 1px solid var(--nw-hair);
+}
+
+.newest-text { min-width: 0; }
+
+.newest-timeline .newest-excerpt {
+    margin: 0 0 16px;
+    font-size: .9375rem;
+    line-height: 1.8;
+    color: var(--nw-muted);
+}
+
+.newest-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-decoration: none;
+    color: var(--nw-hot-fg);
+    background: var(--nw-hot-bg);
+    border: 2px solid var(--nw-edge);
+    border-radius: 2px;
+}
+
+.newest-more:hover {
+    color: var(--nw-fg);
+    background: var(--nw-body);
+    text-decoration: none;
+}
+
+.newest-poster {
+    margin: 0;
+    overflow: hidden;
+    background: var(--nw-edge);
+    border: 3px solid var(--nw-edge);
+}
+
+.newest-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ==========================================================================
+   诗句背景墙：整首诗放大竖排铺满卡片右侧，层层向左渐隐（三层用 flex 排开，互不重叠）
+
+   性能要点（实测）：
+   - 整面墙提升为独立合成层（will-change: opacity），卡片内任何重绘（行悬停、标题变色、
+     配图解码）都不会再把 3 层大字 + 描边重新光栅化一遍；
+   - 悬停提亮只动墙自身的 opacity（合成器动画，零重绘），子层 opacity 保持静态；
+   - 遮罩只用单层斜向渐变，每帧少画一层。
+   ========================================================================== */
+.newest-poem-wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: row-reverse;   /* 第一层贴右边缘，往左依次排开 */
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: .45em;
+    padding-right: .15em;
+    font-size: clamp(2.8rem, 5.6vw, 4.6rem);
+    pointer-events: none;
+    user-select: none;
+    /* 单层斜向遮罩：右上最浓，向左下渐隐（头部文字区最淡，列表区次之） */
+    -webkit-mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+            mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+    opacity: calc(var(--nw-poem-k) * var(--nw-poem-hover));
+    transition: opacity .35s ease;
+    will-change: opacity;
+}
+
+/* 日常卡片更高、诗更长，字号降一档避免被卡片裁掉 */
+.newest-card--daily .newest-poem-wall { font-size: clamp(2.4rem, 4.8vw, 4rem); }
+
+.newest-poem {
+    flex: 0 0 auto;
+    writing-mode: vertical-rl;
+    white-space: pre-wrap;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    line-height: 1.12;
+    letter-spacing: .05em;
+    color: var(--nw-poem);
+    /* 1.3 = 悬停提亮系数，已经折算进基础浓度（墙的 opacity 只能 ≤ 1） */
+    opacity: calc(var(--nw-poem-o) * 1.3);
+}
+
+/* 回声层：描边 / 套色 */
+.newest-poem--ghost1 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--nw-poem);
+    opacity: calc(var(--nw-poem-o) * 2.6);
+}
+
+.newest-poem--ghost2 {
+    color: var(--nw-poem-echo);
+    opacity: calc(var(--nw-poem-o) * 1.04);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+    .newest-masthead {
+        padding: 20px 18px 16px;
+        margin-bottom: 24px;
+        box-shadow: 6px 6px 0 var(--nw-shadow);
+    }
+    .newest-masthead-title { font-size: 1.8rem; }
+    .newest-group { margin-left: 40px; }
+    .newest-head { padding: 18px 18px 14px; }
+    .newest-card--daily .newest-head { padding-bottom: 0; }
+    .newest-head-main { max-width: none; }
+    .newest-body {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 14px 18px 18px;
+    }
+    /* 窄屏：诗句缩小 + 整体调淡，避免压住列表文字 */
+    .newest-poem-wall { font-size: 2.6rem; }
+    .newest-card--daily .newest-poem-wall { font-size: 2.4rem; }
+    .newest-timeline .tl-card { --nw-poem-k: .6; box-shadow: 6px 6px 0 var(--nw-shadow); }
+    .newest-timeline .tl-article-link { flex-wrap: wrap; padding: 12px 18px; }
+    .newest-timeline .tl-article-title { white-space: normal; }
+}
+
+/* 站点在 <=480px 把圆点缩到 28px、间距缩到 12px，这里跟着调小图标和小字 */
+@media (max-width: 480px) {
+    .newest-timeline .tl-badge { font-size: 12px; }
+    .newest-timeline .tl-badge::after { font-size: 9px; margin-top: 5px; }
+    .newest-timeline .tl-item:not(:last-child)::after { top: 48px; left: 13px; }
+}
+</style>
+
+<!-- 配色开关：gold（默认）/ paper / white / royal，见上方 <style> -->
+<div class="newest-wrap" data-palette="gold">
+
+    {% comment %} 先把三组的数量算出来，抬头要用 {% endcomment %}
+    {% assign abouts = site.categories['about'] | sort: 'wrench' | reverse %}
+    {% assign about_count = 0 %}
+    {% for p in abouts limit:5 %}{% if p.wrench %}{% assign about_count = about_count | plus: 1 %}{% endif %}{% endfor %}
+
+    {% assign blogs = site.categories['blog'] | sort: 'wrench' | reverse %}
+    {% assign blog_newest = site.categories['blog'] | first %}
+    {% assign blog_count = 0 %}
+    {% capture blog_seen %}{% endcapture %}
+    {% if blog_newest %}
+        {% assign blog_count = 1 %}
+        {% capture blog_seen %}|{{ blog_newest.url }}|{% endcapture %}
+    {% endif %}
+    {% for p in blogs limit:10 %}
+        {% if p.wrench and blog_count < 5 %}
+            {% assign guard = "|" | append: p.url | append: "|" %}
+            {% unless blog_seen contains guard %}
+                {% capture blog_seen %}{{ blog_seen }}{{ guard }}{% endcapture %}
+                {% assign blog_count = blog_count | plus: 1 %}
+            {% endunless %}
+        {% endif %}
+    {% endfor %}
+
+    {% assign dailies = site.categories['daily'] | sort: 'date' | reverse %}
+    {% assign daily_count = dailies | size %}
+    {% assign total_count = about_count | plus: blog_count | plus: daily_count %}
+
+    <header class="newest-masthead">
+        <h1 class="newest-masthead-title">最新 · 日常</h1>
+        <p class="newest-masthead-sub">共 {{ total_count }} 篇 · 研究 {{ about_count }} · 博客 {{ blog_count }} · 日常 {{ daily_count }}</p>
+    </header>
+
+    <div class="categories-timeline newest-timeline">
+
+        <div class="newest-group">
+            <span class="newest-group-name">最新 / 更新</span>
+            <span class="newest-group-sub">按最后更新时间排序 · 各取最近 {{ about_count }} / {{ blog_count }} 篇</span>
         </div>
-      </div>
-    </article>
-    {% for page in abouts limit:5 %}
-      {% if page.wrench %}{% include card/card.html %}{% endif %}
-    {% endfor %}
-  </section>
-</div>
-<div>
-  <section class="card-list card-font">
-    {% assign blogs = site.categories['blog'] | sort: 'wrench' |reverse %}
-    <article class="card">
-      <div style="font-family:STFangsong">
-        <div style="writing-mode: vertical-rl;">
-          <p class="Poetry-text"><strong>天意似将颁大任，</strong></p>
-          <p class="Poetry-text"><strong>微躯何厌忍饥寒。</strong></p>
-          <p class="Poetry-text">长歌正气重来读，</p>
-          <p class="Poetry-text">我比前贤路已宽。</p>
-          <p class="Poetry-text">————郁达夫·《乱离杂诗》</p>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px"></h3>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px;">最新/更新的「博客」</h3>
+
+        <!-- ===================== 最新/更新的「研究」 ===================== -->
+        {% capture poem_research %}竹杖芒鞋轻胜马，谁怕？
+一蓑烟雨任平生。{% endcapture %}
+
+        <div class="tl-item">
+            <div class="tl-badge" data-cap="研究" title="研究"><i class="fas fa-flask" aria-hidden="true"></i></div>
+            <div class="tl-body">
+                <section class="tl-card">
+                    <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                    <div class="newest-poem-wall" aria-hidden="true">
+                        <div class="newest-poem">{{ poem_research | strip }}</div>
+                        <div class="newest-poem newest-poem--ghost1">{{ poem_research | strip }}</div>
+                        <div class="newest-poem newest-poem--ghost2">{{ poem_research | strip }}</div>
+                    </div>
+                    <header class="newest-head">
+                        <div class="newest-head-main">
+                            <div class="tl-header">
+                                <h2 class="tl-title">最新/更新的「研究」</h2>
+                                <span class="tl-token">{{ about_count }} 篇</span>
+                            </div>
+                            <p class="newest-caption">「竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。」<span class="newest-caption-src">—— 苏轼 ·《定风波》</span></p>
+                            <p class="newest-sub">按最后更新时间排序 · 取最近 {{ about_count }} 篇</p>
+                        </div>
+                    </header>
+                    <ol class="tl-articles">
+                        {% assign about_i = 0 %}
+                        {% for p in abouts limit:5 %}
+                            {% if p.wrench %}
+                                {% assign about_i = about_i | plus: 1 %}
+                                <li>
+                                    <a class="tl-article-link" href="{{ p.url | prepend: site.baseurl }}">
+                                        <span class="tl-article-title">{% if p.Researchname %}{{ p.Researchname }}{% else %}{{ p.title }}{% endif %}</span>
+                                        {% if about_i == 1 %}<span class="tl-token nw-hot">最新</span>{% endif %}
+                                        {% if p.desc %}<span class="tl-token">{{ p.desc | replace: "「", "" | replace: "」", "" }}</span>{% endif %}
+                                        <span class="tl-article-date" title="最后更新">↻ {{ p.wrench | date: "%Y/%m/%-d" }}</span>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ol>
+                </section>
+            </div>
         </div>
-      </div>
-    </article>
-    {% for page in site.categories['blog'] limit:1 %}
-      {% include card/card.html %}
-    {% endfor %}
-    {% for page in blogs limit:4 %}
-      {% if page.wrench %}{% include card/card.html %}{% endif %}
-    {% endfor %}
-  </section>
+
+        <!-- ===================== 最新/更新的「博客」 ===================== -->
+        {% capture poem_blog %}天意似将颁大任，
+微躯何厌忍饥寒。
+长歌正气重来读，
+我比前贤路已宽。{% endcapture %}
+
+        <div class="tl-item">
+            <div class="tl-badge" data-cap="博客" title="博客"><i class="fas fa-pen-nib" aria-hidden="true"></i></div>
+            <div class="tl-body">
+                <section class="tl-card">
+                    <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                    <div class="newest-poem-wall" aria-hidden="true">
+                        <div class="newest-poem">{{ poem_blog | strip }}</div>
+                        <div class="newest-poem newest-poem--ghost1">{{ poem_blog | strip }}</div>
+                        <div class="newest-poem newest-poem--ghost2">{{ poem_blog | strip }}</div>
+                    </div>
+                    <header class="newest-head">
+                        <div class="newest-head-main">
+                            <div class="tl-header">
+                                <h2 class="tl-title">最新/更新的「博客」</h2>
+                                <span class="tl-token">{{ blog_count }} 篇</span>
+                            </div>
+                            <p class="newest-caption">「天意似将颁大任，微躯何厌忍饥寒。长歌正气重来读，我比前贤路已宽。」<span class="newest-caption-src">—— 郁达夫 ·《乱离杂诗》</span></p>
+                            <p class="newest-sub">最新发布 1 篇 + 最近更新补足 · 共 {{ blog_count }} 篇</p>
+                        </div>
+                    </header>
+                    <ol class="tl-articles">
+                        {% assign blog_i = 0 %}
+                        {% if blog_newest %}
+                            {% assign blog_i = 1 %}
+                            <li>
+                                <a class="tl-article-link" href="{{ blog_newest.url | prepend: site.baseurl }}">
+                                    <span class="tl-article-title">{% if blog_newest.Researchname %}{{ blog_newest.Researchname }}{% else %}{{ blog_newest.title }}{% endif %}</span>
+                                    <span class="tl-token nw-hot">最新</span>
+                                    {% if blog_newest.desc %}<span class="tl-token">{{ blog_newest.desc | replace: "「", "" | replace: "」", "" }}</span>{% endif %}
+                                    <span class="tl-article-date" title="发布日期">{{ blog_newest.date | date: "%Y/%m/%-d" }}</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                        {% capture blog_seen %}{% endcapture %}
+                        {% if blog_newest %}{% capture blog_seen %}|{{ blog_newest.url }}|{% endcapture %}{% endif %}
+                        {% for p in blogs limit:10 %}
+                            {% if p.wrench and blog_i < 5 %}
+                                {% assign guard = "|" | append: p.url | append: "|" %}
+                                {% unless blog_seen contains guard %}
+                                    {% capture blog_seen %}{{ blog_seen }}{{ guard }}{% endcapture %}
+                                    {% assign blog_i = blog_i | plus: 1 %}
+                                    <li>
+                                        <a class="tl-article-link" href="{{ p.url | prepend: site.baseurl }}">
+                                            <span class="tl-article-title">{% if p.Researchname %}{{ p.Researchname }}{% else %}{{ p.title }}{% endif %}</span>
+                                            {% if p.desc %}<span class="tl-token">{{ p.desc | replace: "「", "" | replace: "」", "" }}</span>{% endif %}
+                                            <span class="tl-article-date" title="最后更新">↻ {{ p.wrench | date: "%Y/%m/%-d" }}</span>
+                                        </a>
+                                    </li>
+                                {% endunless %}
+                            {% endif %}
+                        {% endfor %}
+                    </ol>
+                </section>
+            </div>
+        </div>
+
+        <div class="newest-group" id="daily">
+            <span class="newest-group-name">日常</span>
+            <span class="newest-group-sub">按时间倒序 · {{ daily_count }} 篇</span>
+        </div>
+
+        <!-- ===================== 日常 ===================== -->
+        {% for daily in dailies %}
+
+            {% comment %} 诗句：front matter 里写了 poem / poem_src 就用文章自己的，否则按顺序轮换 4 首 {% endcomment %}
+            {% if daily.poem %}
+                {% assign poem = daily.poem %}
+                {% assign poem_src = daily.poem_src %}
+            {% else %}
+                {% assign poem_src = nil %}
+                {% case forloop.index0 %}
+                    {% when 0 %}
+                        {% capture poem %}众里寻他千百度，蓦然回首，
+那人却在，灯火阑珊处。{% endcapture %}
+                        {% assign poem_src = "辛弃疾 ·《青玉案·元夕》" %}
+                    {% when 1 %}
+                        {% capture poem %}绿蚁新醅酒，红泥小火炉。
+晚来天欲雪，能饮一杯无？{% endcapture %}
+                        {% assign poem_src = "白居易 ·《问刘十九》" %}
+                    {% when 2 %}
+                        {% capture poem %}采菊东篱下，悠然见南山。
+山气日夕佳，飞鸟相与还。{% endcapture %}
+                        {% assign poem_src = "陶渊明 ·《饮酒·其五》" %}
+                    {% else %}
+                        {% capture poem %}空山新雨后，天气晚来秋。
+明月松间照，清泉石上流。{% endcapture %}
+                        {% assign poem_src = "王维 ·《山居秋暝》" %}
+                {% endcase %}
+            {% endif %}
+
+            <div class="tl-item">
+                <div class="tl-badge" data-cap="{{ daily.date | date: '%Y' }}" title="日常 · {{ daily.date | date: '%Y' }}"><i class="fas fa-calendar-alt" aria-hidden="true"></i></div>
+                <div class="tl-body">
+                    <article class="tl-card newest-card--daily">
+                        <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                        <div class="newest-poem-wall" aria-hidden="true">
+                            <div class="newest-poem">{{ poem | strip }}</div>
+                            <div class="newest-poem newest-poem--ghost1">{{ poem | strip }}</div>
+                            <div class="newest-poem newest-poem--ghost2">{{ poem | strip }}</div>
+                        </div>
+
+                        <header class="newest-head">
+                            <div class="newest-head-main">
+                                <div class="tl-header">
+                                    <h2 class="tl-title"><a href="{{ daily.url | prepend: site.baseurl }}">{{ daily.title }}</a></h2>
+                                    {% if forloop.first %}<span class="tl-token nw-hot">最新</span>{% endif %}
+                                    {% if daily.wrench %}<span class="tl-token" title="最后更新">↻ {{ daily.wrench | date: "%Y/%m/%-d" }}</span>{% endif %}
+                                </div>
+                                <p class="newest-caption">「{{ poem | strip | newline_to_br }}」{% if poem_src %}<span class="newest-caption-src">—— {{ poem_src }}</span>{% endif %}</p>
+                                <p class="newest-meta">{{ daily.date | date: "%b %-d, %Y" }}. | By: {{ daily.author }}</p>
+                            </div>
+                        </header>
+
+                        <div class="newest-body">
+                            <div class="newest-text">
+                                <p class="newest-excerpt">{{ daily.excerpt | strip_html | truncate: 120, '...' }}</p>
+                                <a class="newest-more" href="{{ daily.url | prepend: site.baseurl }}">Read More →</a>
+                            </div>
+                            {% if daily.poster %}
+                            <figure class="newest-poster">
+                                <img loading="lazy" decoding="async" alt="{{ daily.title }}"
+                                     src="{% if daily.poster contains 'http:' or daily.poster contains 'https:' %}{{ daily.poster }}{% else %}{{ '/assets/img/daily/' | prepend: site.baseurl }}{{ daily.poster }}{% endif %}" />
+                            </figure>
+                            {% endif %}
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
 </div>
 <!--
 vim: ts=2 sts=2 sw=2 expandtab
 -->
-
-<!--/* - <javascript - 编辑 "prefers-color-scheme"值以强制暗模式>:-->
-<!-- * - 无法手动设置`window.matchMedia`中`prefers-color-scheme`的属性或者`matches`值；-->
-<!-- *   Accourding to Ref:-->
-<!-- *       - { @link https://stackoverflow.com/questions/63144602/edit-prefers-color-scheme-value-to-force-dark-mode }-->
-<!-- *       - { @link https://www.coder.work/article/7163465 }-->
-<!-- *-->
-<!-- * 1. prefers-color-schemegithub https://github.com/settings/appearance -> set data-color-mode="light/dark/auto"-->
-<!-- *-->
-<!-- * 2. `_includes/auto_page_mode.html` -> Ref: https://developer.apple.com/-->
-<!-- * - [x] 观察Ref WEB可实现针对黑暗模式的：-->
-<!-- *       - [x] < black/light > 亮、暗模式调整；-->
-<!-- *       - [x] < Auto > 根据系统模式来调整。-->
-<!-- */-->
-<!-- *```console-->
-<!-- *color-scheme-toggle.js:9 false-->
-<!-- *color-scheme-toggle.js:10 现在是浅色模式-->
-<!-- *```-->
-<!-- * * /-->
-<!-- *-->
-<!-- */-->

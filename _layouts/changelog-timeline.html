@@ -2,8 +2,26 @@
 layout: index
 ---
 
+{% comment %}
+  起止时间不写死：从 _data/changelog.yml 的「年份 + 条目月份」推导，形如 2020/11。
+  年份和月份都是零填充字符串，按字典序 sort 后取首尾就是最早 / 最晚的一条。
+  往 changelog.yml 里加条目，这里的区间自动跟着变。
+{% endcomment %}
+{% assign cl_marks = "" | split: "" %}
+{% for y in site.data.changelog.years %}
+  {% for e in y.entries %}
+    {% assign cl_month = e.date | split: "/" | first %}
+    {% assign cl_ym = y.year | append: "/" | append: cl_month %}
+    {% assign cl_marks = cl_marks | push: cl_ym %}
+  {% endfor %}
+{% endfor %}
+{% assign cl_sorted = cl_marks | sort %}
+{% assign cl_start = cl_sorted | first %}
+{% assign cl_end = cl_sorted | last %}
+{% assign cl_start_year = cl_start | split: "/" | first %}
+{% assign cl_end_year = cl_end | split: "/" | first %}
+
 <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
-<link rel="stylesheet" href="/assets/css/all.min.css">
 <link rel="stylesheet" href="/assets/css/card-theater.css">
 
 
@@ -17,7 +35,7 @@ layout: index
         <i class="fa-solid fa-clock-rotate-left"></i>
         构建历程 · Changelog
     </div>
-    <p class="cl-hero-sub">哨兵博客 (bin4xin.github.io) 完整构建与维护记录 · 2020 – 2026</p>
+    <p class="cl-hero-sub">哨兵博客 (bin4xin.github.io) 完整构建与维护记录 · {{ cl_start_year }} – {{ cl_end_year }}</p>
     <div class="cl-hero-stats">
       <div class="cl-stat">
         <span class="cl-stat-num">{{ site.data.changelog.years.size }}</span>
@@ -66,7 +84,7 @@ layout: index
 
   <!-- Footer -->
   <footer class="cl-footer">
-    <p>&copy; 哨兵博客 · 500+ commits · 2020/11 – 2026/07</p>
+    <p>&copy; 哨兵博客 · 500+ commits · {{ cl_start }} – {{ cl_end }}</p>
   </footer>
 </div>
 
@@ -84,7 +102,7 @@ layout: index
       highlight:{{ y.highlight_zh | jsonify }},
       entries:  [
         {% for e in y.entries %}
-        { date:{{ e.date | jsonify }}, text:{{ e.text | jsonify }}{% if e.link %}, link:{{ e.link | jsonify }}, linkLabel:{{ e.link_label | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+        { date:{{ e.date | jsonify }}, text:{{ e.text | jsonify }}{% if e.link %}, link:{{ e.link | jsonify }}, linkLabel:{{ e.link_label | jsonify }}{% endif %}{% if e.strike %}, strike:{{ e.strike | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
         {% endfor %}
       ]
     }{% unless forloop.last %},{% endunless %}
@@ -176,8 +194,9 @@ layout: index
         html += '<div class="cl-entry" style="animation-delay:' + delay + 's">';
         html += '<span class="cl-entry-dot"></span>';
         html += '<span class="cl-entry-date">' + m + '/' + day + '</span>';
-        html += '<span class="cl-entry-text">' + escHtml(e.text) + '</span>';
-        if(e.link){
+        /* strike: true = 该变更已作废（文件已删），用删除线显示且不再渲染链接 */
+        html += '<span class="cl-entry-text' + (e.strike ? ' is-struck' : '') + '">' + escHtml(e.text) + '</span>';
+        if(e.link && !e.strike){
           html += '<a class="cl-entry-link" href="' + escHtml(e.link) + '" target="_blank" rel="noopener">' + escHtml(e.linkLabel || 'Link') + '</a>';
         }
         html += '</div>';

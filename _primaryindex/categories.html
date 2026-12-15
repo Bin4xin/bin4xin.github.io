@@ -3,71 +3,960 @@ layout: common
 permalink: /categories/
 title: 文章分类
 ---
+<!-- 代码引用申明/code reference declaration:
+  分类索引页：抬头 → 4 个主栏目（海报卡片，2 列）→ 细分标签（可展开的紧凑网格）
+  海报配色 + 诗句背景墙，与 /newest/ 同一套思路（data-palette 切换）：
+    - {@link https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/newest.html}
+  分类去重：site.categories 的 key 区分大小写（vulnhub / Vulnhub、python / Python 会各出一条），
+  这里统一按 upcase 归并，文章列表用 site.posts 反查（|KEY| 精确匹配），
+  保证同名标签只出现一次，且每个标签下的文章按时间倒序。
+-->
+<style>
+/* ==========================================================================
+   CATEGORIES · 分类索引
+   结构：抬头 → 主栏目海报卡片（2 列）→ 细分标签网格（点击展开文章列表）
+   配色：以站点主色 #82318E 为核心的 4 套大字报撞色（data-palette），
+   每套都有 白天 / 夜间 两版，跟随系统 prefers-color-scheme。
 
-<div class="container categories-layout">
+   变量含义：
+   --c-fg 正文 / --c-title 大标题 / --c-muted 次要文字 / --c-hair 分隔线·描边
+   --c-hover 行悬停底色 / --c-accent 行悬停标题色
+   --c-hot-bg·fg 徽标·按钮 / --c-band 顶部色条 / --c-body 卡片底色
+   --c-edge 粗描边 / --c-shadow 偏移硬阴影 / --c-stripe 斜纹
+   --c-poem 诗句主层 / --c-poem-echo 回声层 / --c-poem-o 诗句浓度
+   --c-page-fg·muted 压在页面底色上的文字（分组说明、侧栏） / --c-cap 徽标小字
+   ========================================================================== */
+
+/* 页面底色上的文字（卡片外面的分组说明、侧栏），不跟随配色 */
+.cat-wrap {
+    --c-page-fg: #24102a;
+    --c-page-muted: #6b5c72;
+    --c-cap: #82318E;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cat-wrap {
+        --c-page-fg: #efe6f2;
+        --c-page-muted: #a497ad;
+        --c-cap: #e3a6ee;             /* 深色底上 #C353D3 只有 4.2:1，提亮一档 */
+    }
+}
+
+/* ==========================================================================
+   配色 1 · 紫 × 明黄 —— 紫条 + 黄底 + 墨紫字
+   ========================================================================== */
+.cat-wrap[data-palette="gold"] {
+    --c-fg: #1e0a22;
+    --c-title: #1e0a22;
+    --c-muted: rgba(30, 10, 34, .75);
+    --c-hair: rgba(30, 10, 34, .30);
+    --c-hover: rgba(30, 10, 34, .10);
+    --c-accent: #6b1f76;
+    --c-hot-bg: #82318E;
+    --c-hot-fg: #FFD400;
+    --c-band: #82318E;
+    --c-body: #FFD400;
+    --c-edge: #1e0a22;
+    --c-shadow: #82318E;
+    --c-stripe: rgba(30, 10, 34, .10);
+    --c-poem: #1e0a22;
+    --c-poem-echo: #82318E;
+    --c-poem-o: .17;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cat-wrap[data-palette="gold"] {
+        --c-fg: #f3e9f5;
+        --c-title: #FFD400;
+        --c-muted: rgba(243, 233, 245, .62);
+        --c-hair: rgba(195, 83, 211, .30);
+        --c-hover: rgba(195, 83, 211, .12);
+        --c-accent: #e9a8f5;
+        --c-hot-bg: #FFD400;
+        --c-hot-fg: #17091c;
+        --c-band: #C353D3;
+        --c-body: #17091c;
+        --c-edge: #C353D3;
+        --c-shadow: #82318E;
+        --c-stripe: rgba(195, 83, 211, .07);
+        --c-poem: #C353D3;
+        --c-poem-echo: #FFD400;
+        --c-poem-o: .15;
+    }
+}
+
+/* ==========================================================================
+   配色 2 · 紫 × 米白（默认）—— 纸质海报：紫条 + 米白底 + 紫标题
+   ========================================================================== */
+.cat-wrap[data-palette="paper"] {
+    --c-fg: #24102a;
+    --c-title: #82318E;
+    --c-muted: rgba(36, 16, 42, .70);
+    --c-hair: rgba(36, 16, 42, .26);
+    --c-hover: rgba(130, 49, 142, .10);
+    --c-accent: #82318E;
+    --c-hot-bg: #82318E;
+    --c-hot-fg: #fff8ec;
+    --c-band: #82318E;
+    --c-body: #F7F0E4;
+    --c-edge: #24102a;
+    --c-shadow: #82318E;
+    --c-stripe: rgba(130, 49, 142, .10);
+    --c-poem: #82318E;
+    --c-poem-echo: #C353D3;
+    --c-poem-o: .18;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cat-wrap[data-palette="paper"] {
+        --c-fg: #f1e9f3;
+        --c-title: #e3a6ee;
+        --c-muted: rgba(241, 233, 243, .62);
+        --c-hair: rgba(195, 83, 211, .28);
+        --c-hover: rgba(195, 83, 211, .12);
+        --c-accent: #e9a8f5;
+        --c-hot-bg: #C353D3;
+        --c-hot-fg: #150a19;
+        --c-band: #C353D3;
+        --c-body: #150a19;
+        --c-edge: #82318E;
+        --c-shadow: #82318E;
+        --c-stripe: rgba(195, 83, 211, .07);
+        --c-poem: #C353D3;
+        --c-poem-echo: #82318E;
+        --c-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   配色 3 · 紫 × 白 —— 最干净：紫条 + 白底 + 紫描边
+   ========================================================================== */
+.cat-wrap[data-palette="white"] {
+    --c-fg: #24102a;
+    --c-title: #82318E;
+    --c-muted: rgba(36, 16, 42, .68);
+    --c-hair: rgba(36, 16, 42, .22);
+    --c-hover: rgba(130, 49, 142, .08);
+    --c-accent: #82318E;
+    --c-hot-bg: #82318E;
+    --c-hot-fg: #ffffff;
+    --c-band: #82318E;
+    --c-body: #ffffff;
+    --c-edge: #82318E;
+    --c-shadow: #24102a;
+    --c-stripe: rgba(130, 49, 142, .09);
+    --c-poem: #82318E;
+    --c-poem-echo: #C353D3;
+    --c-poem-o: .16;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cat-wrap[data-palette="white"] {
+        --c-fg: #efe6f2;
+        --c-title: #d58be6;
+        --c-muted: rgba(239, 230, 242, .62);
+        --c-hair: rgba(195, 83, 211, .26);
+        --c-hover: rgba(195, 83, 211, .12);
+        --c-accent: #e9a8f5;
+        --c-hot-bg: #C353D3;
+        --c-hot-fg: #140917;
+        --c-band: #82318E;
+        --c-body: #140917;
+        --c-edge: #82318E;
+        --c-shadow: #C353D3;
+        --c-stripe: rgba(195, 83, 211, .06);
+        --c-poem: #C353D3;
+        --c-poem-echo: #82318E;
+        --c-poem-o: .15;
+    }
+}
+
+/* ==========================================================================
+   配色 4 · 紫底 × 黄条 —— 主色做底：紫底 + 米白字 + 黄条/黄徽标
+   ========================================================================== */
+.cat-wrap[data-palette="royal"] {
+    --c-fg: #fff4e0;
+    --c-title: #ffffff;
+    --c-muted: rgba(255, 244, 224, .78);
+    --c-hair: rgba(255, 255, 255, .28);
+    --c-hover: rgba(20, 6, 24, .24);
+    --c-accent: #FFD400;
+    --c-hot-bg: #FFD400;
+    --c-hot-fg: #2a0b2e;
+    --c-band: #FFD400;
+    --c-body: #82318E;
+    --c-edge: #2a0b2e;
+    --c-shadow: #2a0b2e;
+    --c-stripe: rgba(255, 255, 255, .09);
+    --c-poem: #ffffff;
+    --c-poem-echo: #FFD400;
+    --c-poem-o: .16;
+}
+
+@media (prefers-color-scheme: dark) {
+    .cat-wrap[data-palette="royal"] {
+        --c-fg: #f3e9f5;
+        --c-title: #ffffff;
+        --c-muted: rgba(243, 233, 245, .68);
+        --c-hair: rgba(255, 255, 255, .24);
+        --c-hover: rgba(255, 255, 255, .10);
+        --c-accent: #FFD400;
+        --c-hot-bg: #FFD400;
+        --c-hot-fg: #2a0b2e;
+        --c-band: #C353D3;
+        --c-body: #3a1245;
+        --c-edge: #C353D3;
+        --c-shadow: #15071a;
+        --c-stripe: rgba(255, 255, 255, .06);
+        --c-poem: #C353D3;
+        --c-poem-echo: #FFD400;
+        --c-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   版面：主栏 + 侧栏（站点原样式是 auto 两列，这里给侧栏固定 320px，主栏更宽）
+   ========================================================================== */
+
+/* 站点 bootstrap 给 .container 加了 clearfix 伪元素（content:" " + display:table），
+   在 grid 里它们会各自占掉一列，把主栏挤成 320px —— 这里直接去掉这两个伪元素 */
+.cat-wrap.categories-layout::before,
+.cat-wrap.categories-layout::after {
+    content: none;
+}
+
+@media (min-width: 992px) {
+    .cat-wrap.categories-layout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+    }
+}
+
+/* ==========================================================================
+   抬头
+   ========================================================================== */
+.cat-masthead {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 22px 20px;
+    margin-bottom: 26px;
+    color: var(--c-fg);
+    background: linear-gradient(180deg, var(--c-band) 0 12px, var(--c-body) 12px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--c-shadow);
+}
+
+.cat-masthead-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--c-title);
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.cat-masthead-sub {
+    margin: 8px 0 0;
+    font-size: .8125rem;
+    color: var(--c-muted);
+}
+
+/* ==========================================================================
+   分组标签：主栏目 / 细分标签
+   ========================================================================== */
+.cat-sec {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 16px;
+}
+
+.cat-sec-name {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: .9375rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--c-hot-fg);
+    background: var(--c-hot-bg);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+}
+
+.cat-sec-sub {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--c-page-muted);
+}
+
+/* ==========================================================================
+   主栏目卡片
+   ========================================================================== */
+.cat-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cat-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* 诗句墙浓度：--c-poem-k 整体调淡（卡片比 /newest/ 窄，文字区更小）；--c-poem-hover 悬停时整面墙 .77 → 1 */
+    --c-poem-k: .8;
+    --c-poem-hover: .77;
+
+    display: flex;
+    flex-direction: column;
+    color: var(--c-fg);
+    background: linear-gradient(180deg, var(--c-band) 0 12px, var(--c-body) 12px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--c-shadow);
+}
+
+.cat-card:hover { --c-poem-hover: 1; }
+
+/* 斜纹底（放在内容下面） */
+.cat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(-45deg, var(--c-stripe) 0 12px, transparent 12px 26px);
+}
+
+/* ---------- 头部：图标 + 标题 + 篇数 + 简介 + 诗句出处 ---------- */
+.cat-card-head {
+    position: relative;
+    padding: 20px 20px 12px;
+}
+
+.cat-card-head-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: var(--c-hot-fg);
+    background: var(--c-hot-bg);
+    border: 2px solid var(--c-edge);
+    box-sizing: border-box;
+}
+
+.cat-card-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: .03em;
+    line-height: 1.3;
+    color: var(--c-title);
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.cat-token {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 10px;
+    font-size: .75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--c-fg);
+    background: transparent;
+    border: 1px solid var(--c-hair);
+    border-radius: 16px;
+}
+
+.cat-token--hot {
+    color: var(--c-hot-fg);
+    background: var(--c-hot-bg);
+    border-color: transparent;
+    font-weight: 700;
+}
+
+.cat-card-desc {
+    margin: 10px 0 0;
+    max-width: 74%;
+    font-size: .8125rem;
+    line-height: 1.6;
+    color: var(--c-muted);
+}
+
+.cat-card-caption {
+    margin: 6px 0 0;
+    max-width: 74%;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: .875rem;
+    line-height: 1.7;
+    color: var(--c-fg);
+    opacity: .88;
+}
+
+.cat-caption-src {
+    margin-left: .4em;
+    font-size: .8125rem;
+    opacity: .72;
+    white-space: nowrap;
+}
+
+/* ---------- 文章列表 ---------- */
+.cat-list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 4px 10px 8px;
+}
+
+.cat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 10px;
+    text-decoration: none;
+    color: var(--c-fg);
+}
+
+.cat-row + .cat-row { border-top: 1px solid var(--c-hair); }
+.cat-row:hover { background: var(--c-hover); text-decoration: none; }
+
+.cat-row-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--c-fg);
+}
+
+.cat-row:hover .cat-row-title { color: var(--c-accent); }
+
+.cat-row-date {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--c-muted);
+}
+
+/* ---------- 「展开其余 N 篇」 ---------- */
+.cat-more { border-top: 1px solid var(--c-hair); }
+
+.cat-more > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    color: var(--c-accent);
+    cursor: pointer;
+    list-style: none;
+}
+
+.cat-more > summary::-webkit-details-marker { display: none; }
+.cat-more > summary::marker { content: ''; }
+
+/* 站点 bootstrap.css 里有全局 summary:after { content: url(chevron-down.svg) }，
+   展开态还会换成 chevron-up.svg —— 这里关掉，指示器只用下面这个 ▸ */
+.cat-more > summary::after,
+.cat-more[open] > summary::after { content: none; }
+
+.cat-more > summary::before {
+    content: "▸";
+    font-size: .75rem;
+    transition: transform .15s ease;
+}
+
+.cat-more[open] > summary::before { transform: rotate(90deg); }
+.cat-more > summary:hover { background: var(--c-hover); }
+
+.cat-more-list {
+    max-height: 340px;
+    overflow-y: auto;
+    border-top: 1px solid var(--c-hair);
+}
+
+/* ---------- 卡片底部：进入栏目 ---------- */
+.cat-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 20px 18px;
+    padding: 6px 14px;
+    align-self: flex-start;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-decoration: none;
+    color: var(--c-hot-fg);
+    background: var(--c-hot-bg);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+}
+
+.cat-go:hover {
+    color: var(--c-fg);
+    background: var(--c-body);
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   细分标签：紧凑网格，点开看文章
+   ========================================================================== */
+.cat-tag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+    /* 展开某个标签时不把同排其它标签一起撑高 */
+    align-items: start;
+}
+
+.cat-tag {
+    color: var(--c-fg);
+    background: var(--c-body);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 var(--c-shadow);
+}
+
+.cat-tag-sum {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.cat-tag-sum::-webkit-details-marker { display: none; }
+.cat-tag-sum::marker { content: ''; }
+
+.cat-tag-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    /* 长标签（ANDROID REVERSE / COBALT STRIKE）直接换行，不截断成「AN...」 */
+    overflow-wrap: anywhere;
+    font-size: .9375rem;
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: .02em;
+    color: var(--c-title);
+}
+
+.cat-tag-date {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    white-space: nowrap;
+    color: var(--c-muted);
+}
+
+.cat-tag-sum::after {
+    content: "▸";
+    flex-shrink: 0;
+    font-size: .75rem;
+    color: var(--c-accent);
+    transition: transform .15s ease;
+}
+
+.cat-tag[open] .cat-tag-sum::after { content: "▸"; transform: rotate(90deg); }
+.cat-tag[open] .cat-tag-sum { border-bottom: 1px solid var(--c-hair); }
+
+.cat-tag-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 4px 4px 8px;
+}
+
+.cat-tag-note {
+    margin: 14px 0 0;
+    font-size: .75rem;
+    color: var(--c-page-muted);
+}
+
+/* ==========================================================================
+   诗句背景墙：整首诗放大竖排铺满卡片右侧，层层向左渐隐（三层用 flex 排开）
+   性能要点：整面墙是独立合成层（will-change: opacity），悬停提亮只动墙自身 opacity
+   ========================================================================== */
+.cat-poem-wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: .45em;
+    padding-right: .15em;
+    font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+            mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+    opacity: calc(var(--c-poem-k) * var(--c-poem-hover));
+    transition: opacity .35s ease;
+    will-change: opacity;
+}
+
+.cat-poem {
+    flex: 0 0 auto;
+    writing-mode: vertical-rl;
+    white-space: pre-wrap;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    line-height: 1.12;
+    letter-spacing: .05em;
+    color: var(--c-poem);
+    opacity: calc(var(--c-poem-o) * 1.3);
+}
+
+.cat-poem--ghost1 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--c-poem);
+    opacity: calc(var(--c-poem-o) * 2.6);
+}
+
+.cat-poem--ghost2 {
+    color: var(--c-poem-echo);
+    opacity: calc(var(--c-poem-o) * 1.04);
+}
+
+/* ==========================================================================
+   侧栏「帮助我们完善」跟随海报配色
+   ========================================================================== */
+.cat-wrap .categories-help-card {
+    padding: 22px 18px 18px;
+    background: linear-gradient(180deg, var(--c-band) 0 10px, var(--c-body) 10px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 var(--c-shadow);
+}
+
+.cat-wrap .categories-help-title {
+    font-weight: 900;
+    color: var(--c-title);
+}
+
+.cat-wrap .categories-help-desc { color: var(--c-muted); }
+
+.cat-wrap .categories-help-link {
+    color: var(--c-fg);
+    background: transparent;
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+    font-weight: 700;
+}
+
+.cat-wrap .categories-help-link:hover {
+    color: var(--c-hot-fg);
+    background: var(--c-hot-bg);
+    border-color: var(--c-edge);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+    .cat-columns { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 640px) {
+    .cat-masthead {
+        padding: 20px 18px 16px;
+        margin-bottom: 22px;
+        box-shadow: 6px 6px 0 var(--c-shadow);
+    }
+    .cat-masthead-title { font-size: 1.8rem; }
+    .cat-card { box-shadow: 6px 6px 0 var(--c-shadow); }
+    .cat-card-head { padding: 18px 16px 10px; }
+    .cat-card-title { font-size: 1.2rem; }
+    .cat-icon { width: 34px; height: 34px; font-size: 14px; }
+    .cat-list { padding: 4px 6px 8px; }
+    .cat-more > summary { padding: 11px 16px; }
+    .cat-go { margin: 4px 16px 16px; }
+    .cat-tag { box-shadow: 4px 4px 0 var(--c-shadow); }
+    /* 窄屏：诗句缩小 + 整体调淡，避免压住列表文字 */
+    .cat-poem-wall { font-size: 1.9rem; }
+    .cat-card { --c-poem-k: .5; }
+}
+</style>
+
+<!-- 配色开关：paper（默认）/ gold / white / royal，见上方 <style> -->
+<div class="container categories-layout cat-wrap" data-palette="paper">
+
     <!-- Main content column -->
     <div class="categories-main">
-        <div class="categories-timeline">
-            {% assign category_index = 0 %}
-            <!-- Featured article -->
-            <div class="tl-item">
-                {% include card-banner.html %}
-            </div>
-            {% for category in site.categories %}
-                {% assign category_index = category_index | plus: 1 %}
-                {% capture category_name %}{{ category | first }}{% endcapture %}
-                {% capture category_upper %}{{ category_name | upcase }}{% endcapture %}
-                {% assign all_posts_size = site.categories[category_name] | size %}
 
-                {% if category_upper == "BLOG" %}
-                    {% assign display_name = "博客" %}
-                    {% assign display_desc = "安全工具实战、CTF 靶场演练、Android 逆向与技术探索笔记" %}
-                {% elsif category_upper == "DAILY" %}
-                    {% assign display_name = "「老（jiǎng）」的日记" %}
-                    {% assign display_desc = "日常生活随笔、旅行记录与个人感悟" %}
-                {% elsif category_upper == "TOP" %}
-                    {% assign display_name = "置顶文章" %}
-                    {% assign display_desc = "精选教程、开发经验与实用工具指南" %}
-                {% elsif category_upper == "ABOUT" %}
-                    {% assign display_name = "研究相关" %}
-                    {% assign display_desc = "漏洞研究、渗透测试、代码审计与红队攻防技术" %}
-                {% elsif category_upper == "笔记" %} 
-                    {% assign display_name = "笔记" %}
-                    {% assign display_desc = "学习随记" %} 
+        {% comment %} ============ 数据准备 ============ {% endcomment %}
+        {% assign all_posts = site.posts | sort: "date" | reverse %}
+        {% assign total_posts = all_posts | size %}
+        {% assign main_set = "|BLOG|ABOUT|DAILY|TOP|" %}
+
+        {% comment %}
+          遍历 site.categories，按 upcase 去重归并，统计每个分类的文章数 + 最新一篇日期。
+          key_rows 每行：KEY::两位数篇数::篇数::最新日期@@
+        {% endcomment %}
+        {% assign seen = "" %}
+        {% assign tag_keys = "" %}
+        {% assign tag_count = 0 %}
+        {% assign blog_cnt = 0 %}
+        {% assign about_cnt = 0 %}
+        {% assign daily_cnt = 0 %}
+        {% assign top_cnt = 0 %}
+        {% capture key_rows %}{% endcapture %}
+
+        {% for category in site.categories %}
+            {% assign key = category | first | upcase %}
+            {% assign guard = "|" | append: key | append: "|" %}
+            {% unless seen contains guard %}
+                {% capture seen %}{{ seen }}{{ guard }}{% endcapture %}
+
+                {% assign cnt = 0 %}
+                {% assign latest = "" %}
+                {% for item in all_posts %}
+                    {% assign cats_up = item.categories | join: "|" %}
+                    {% assign cats_up = "|" | append: cats_up | append: "|" | upcase %}
+                    {% if cats_up contains guard %}
+                        {% if latest == "" %}{% assign latest = item.date | date: "%Y/%m/%-d" %}{% endif %}
+                        {% assign cnt = cnt | plus: 1 %}
+                    {% endif %}
+                {% endfor %}
+
+                {% assign pad = cnt %}
+                {% if cnt < 10 %}{% assign pad = "0" | append: cnt %}{% endif %}
+                {% capture key_rows %}{{ key_rows }}{{ key }}::{{ pad }}::{{ cnt }}::{{ latest }}@@{% endcapture %}
+
+                {% if key == "BLOG" %}{% assign blog_cnt = cnt %}
+                {% elsif key == "ABOUT" %}{% assign about_cnt = cnt %}
+                {% elsif key == "DAILY" %}{% assign daily_cnt = cnt %}
+                {% elsif key == "TOP" %}{% assign top_cnt = cnt %}
                 {% else %}
-                    {% assign display_name = category_upper %}
-                    {% assign display_desc = "一些和" | append: category_upper | append: "相关的文章" %}
+                    {% capture tag_keys %}{{ tag_keys }}{{ guard }}{% endcapture %}
+                    {% assign tag_count = tag_count | plus: 1 %}
                 {% endif %}
+            {% endunless %}
+        {% endfor %}
 
-                <div class="tl-item">
-                    <div class="tl-badge">{{ category_index }}</div>
-                    <div class="tl-body">
-                        <details class="tl-card">
-                            <summary class="tl-summary">
-                                <div class="tl-header">
-                                    <h2 class="tl-title">{{ display_name }}</h2>
-                                    <span class="tl-token">{{ all_posts_size }} 篇文章</span>
-                                </div>
-                                {% if display_desc != "" %}
-                                    <div class="tl-desc">{{ display_desc }}</div>
-                                {% endif %}
-                            </summary>
-                            <ol class="tl-articles">
-                                {% for item in site.categories[category_name] limit:20 %}
+        {% assign key_list = key_rows | split: "@@" | sort %}
+
+        {% comment %} 有多少篇文章带细分标签 {% endcomment %}
+        {% assign tagged_posts = 0 %}
+        {% for item in all_posts %}
+            {% assign cats_up = item.categories | join: "|" %}
+            {% assign cats_up = "|" | append: cats_up | append: "|" | upcase %}
+            {% assign hit = false %}
+            {% assign tmp = cats_up | split: "|" %}
+            {% for c in tmp %}
+                {% if c != "" %}
+                    {% assign g = "|" | append: c | append: "|" %}
+                    {% if tag_keys contains g %}{% assign hit = true %}{% endif %}
+                {% endif %}
+            {% endfor %}
+            {% if hit %}{% assign tagged_posts = tagged_posts | plus: 1 %}{% endif %}
+        {% endfor %}
+
+        {% comment %} ============ 抬头 ============ {% endcomment %}
+        <header class="cat-masthead">
+            <h1 class="cat-masthead-title">文章分类</h1>
+            <p class="cat-masthead-sub">共 {{ total_posts }} 篇 · 博客 {{ blog_cnt }} · 研究 {{ about_cnt }} · 日常 {{ daily_cnt }} · 置顶 {{ top_cnt }} · 细分标签 {{ tag_count }} 个</p>
+        </header>
+
+        {% comment %} ============ 主栏目 ============ {% endcomment %}
+        <div class="cat-sec">
+            <span class="cat-sec-name">主栏目</span>
+            <span class="cat-sec-sub">4 个栏目 · 默认显示最近 5 篇，可展开全部</span>
+        </div>
+
+        <div class="cat-columns">
+            {% assign main_keys = "blog|about|daily|top" | split: "|" %}
+            {% for mkey in main_keys %}
+                {% assign KEY = mkey | upcase %}
+                {% assign guard = "|" | append: KEY | append: "|" %}
+
+                {% case mkey %}
+                    {% when "blog" %}
+                        {% assign m_name = "博客" %}
+                        {% assign m_icon = "fa-pen-nib" %}
+                        {% assign m_desc = "安全工具实战、CTF 靶场演练、Android 逆向与技术探索笔记" %}
+                        {% assign m_cnt = blog_cnt %}
+                        {% assign m_go = "/blog/" %}
+                        {% assign m_go_label = "进入博客栏目" %}
+                        {% capture m_poem %}博观而约取，
+厚积而薄发。{% endcapture %}
+                        {% assign m_src = "苏轼 ·《稼说送张琥》" %}
+                    {% when "about" %}
+                        {% assign m_name = "研究相关" %}
+                        {% assign m_icon = "fa-flask" %}
+                        {% assign m_desc = "漏洞研究、渗透测试、代码审计与红队攻防技术" %}
+                        {% assign m_cnt = about_cnt %}
+                        {% assign m_go = "/about/" %}
+                        {% assign m_go_label = "进入研究栏目" %}
+                        {% capture m_poem %}路漫漫其修远兮，
+吾将上下而求索。{% endcapture %}
+                        {% assign m_src = "屈原 ·《离骚》" %}
+                    {% when "daily" %}
+                        {% assign m_name = "「老（jiǎng）」的日记" %}
+                        {% assign m_icon = "fa-calendar-alt" %}
+                        {% assign m_desc = "日常生活随笔、旅行记录与个人感悟" %}
+                        {% assign m_cnt = daily_cnt %}
+                        {% assign m_go = "/newest/" %}
+                        {% assign m_go_label = "前往「最新 · 日常」" %}
+                        {% capture m_poem %}晚来天欲雪，
+能饮一杯无？{% endcapture %}
+                        {% assign m_src = "白居易 ·《问刘十九》" %}
+                    {% else %}
+                        {% assign m_name = "置顶文章" %}
+                        {% assign m_icon = "fa-thumbtack" %}
+                        {% assign m_desc = "精选教程、开发经验与实用工具指南" %}
+                        {% assign m_cnt = top_cnt %}
+                        {% assign m_go = "/top/" %}
+                        {% assign m_go_label = "进入置顶栏目" %}
+                        {% capture m_poem %}不畏浮云遮望眼，
+只缘身在最高层。{% endcapture %}
+                        {% assign m_src = "王安石 ·《登飞来峰》" %}
+                {% endcase %}
+
+                <article class="cat-card">
+                    <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                    <div class="cat-poem-wall" aria-hidden="true">
+                        <div class="cat-poem">{{ m_poem | strip }}</div>
+                        <div class="cat-poem cat-poem--ghost1">{{ m_poem | strip }}</div>
+                        <div class="cat-poem cat-poem--ghost2">{{ m_poem | strip }}</div>
+                    </div>
+
+                    <header class="cat-card-head">
+                        <div class="cat-card-head-top">
+                            <span class="cat-icon"><i class="fas {{ m_icon }}" aria-hidden="true"></i></span>
+                            <h2 class="cat-card-title">{{ m_name }}</h2>
+                            <span class="cat-token">{{ m_cnt }} 篇</span>
+                        </div>
+                        <p class="cat-card-desc">{{ m_desc }}</p>
+                        <p class="cat-card-caption">「{{ m_poem | strip | newline_to_br }}」<span class="cat-caption-src">—— {{ m_src }}</span></p>
+                    </header>
+
+                    <ol class="cat-list">
+                        {% assign idx = 0 %}
+                        {% for item in all_posts %}
+                            {% assign cats_up = item.categories | join: "|" %}
+                            {% assign cats_up = "|" | append: cats_up | append: "|" | upcase %}
+                            {% if cats_up contains guard %}
+                                {% if idx < 5 %}
                                     <li>
-                                        <a class="tl-article-link" href="{{ site.baseurl }}{{ item.url }}">
-                                            <span class="tl-article-title">{% if item.Researchname %}{{ item.Researchname }}{% else %}{{ item.title }}{% endif %}</span>
-                                            <span class="tl-article-date">{{ item.date | date: "%Y/%m/%-d" }}</span>
+                                        <a class="cat-row" href="{{ item.url | prepend: site.baseurl }}">
+                                            <span class="cat-row-title">{% if item.Researchname %}{{ item.Researchname }}{% else %}{{ item.title }}{% endif %}</span>
+                                            {% if idx == 0 %}<span class="cat-token cat-token--hot">最新</span>{% endif %}
+                                            <span class="cat-row-date">{{ item.date | date: "%Y/%m/%-d" }}</span>
                                         </a>
                                     </li>
+                                {% endif %}
+                                {% assign idx = idx | plus: 1 %}
+                            {% endif %}
+                        {% endfor %}
+                    </ol>
+
+                    {% if m_cnt > 5 %}
+                        <details class="cat-more">
+                            <summary>展开其余 {{ m_cnt | minus: 5 }} 篇</summary>
+                            <ol class="cat-list cat-more-list">
+                                {% assign idx = 0 %}
+                                {% for item in all_posts %}
+                                    {% assign cats_up = item.categories | join: "|" %}
+                                    {% assign cats_up = "|" | append: cats_up | append: "|" | upcase %}
+                                    {% if cats_up contains guard %}
+                                        {% if idx >= 5 %}
+                                            <li>
+                                                <a class="cat-row" href="{{ item.url | prepend: site.baseurl }}">
+                                                    <span class="cat-row-title">{% if item.Researchname %}{{ item.Researchname }}{% else %}{{ item.title }}{% endif %}</span>
+                                                    <span class="cat-row-date">{{ item.date | date: "%Y/%m/%-d" }}</span>
+                                                </a>
+                                            </li>
+                                        {% endif %}
+                                        {% assign idx = idx | plus: 1 %}
+                                    {% endif %}
                                 {% endfor %}
                             </ol>
                         </details>
-                    </div>
-                </div>
+                    {% endif %}
+
+                    <a class="cat-go" href="{{ m_go | relative_url }}">{{ m_go_label }} →</a>
+                </article>
             {% endfor %}
         </div>
+
+        {% comment %} ============ 细分标签 ============ {% endcomment %}
+        <div class="cat-sec">
+            <span class="cat-sec-name">细分标签</span>
+            <span class="cat-sec-sub">{{ tag_count }} 个标签 · 覆盖 {{ tagged_posts }} 篇文章 · 按文章数排序，点击展开</span>
+        </div>
+
+        {% comment %} 先把「篇数」去重并从多到少排好，再在每个篇数档位里按名字升序输出 {% endcomment %}
+        {% assign seen_cnt = "" %}
+        {% capture cnt_rows %}{% endcapture %}
+        {% for row in key_list %}
+            {% assign parts = row | split: "::" %}
+            {% assign guard_cnt = "|" | append: parts[1] | append: "|" %}
+            {% unless seen_cnt contains guard_cnt %}
+                {% capture seen_cnt %}{{ seen_cnt }}{{ guard_cnt }}{% endcapture %}
+                {% capture cnt_rows %}{{ cnt_rows }}{{ parts[1] }}@@{% endcapture %}
+            {% endunless %}
+        {% endfor %}
+        {% assign cnt_list = cnt_rows | split: "@@" | sort | reverse %}
+
+        <div class="cat-tag-grid">
+            {% for pad in cnt_list %}
+                {% for row in key_list %}
+                    {% assign parts = row | split: "::" %}
+                    {% assign t_key = parts[0] %}
+                    {% assign t_pad = parts[1] %}
+                    {% assign t_cnt = parts[2] %}
+                    {% assign t_latest = parts[3] %}
+                    {% assign t_guard = "|" | append: t_key | append: "|" %}
+                    {% if t_pad == pad and tag_keys contains t_guard %}
+                        <details class="cat-tag">
+                            <summary class="cat-tag-sum">
+                                <span class="cat-tag-name">{{ t_key }}</span>
+                                <span class="cat-token">{{ t_cnt }} 篇</span>
+                                <span class="cat-tag-date">最新 {{ t_latest }}</span>
+                            </summary>
+                            <ol class="cat-list cat-tag-list">
+                                {% for item in all_posts %}
+                                    {% assign cats_up = item.categories | join: "|" %}
+                                    {% assign cats_up = "|" | append: cats_up | append: "|" | upcase %}
+                                    {% if cats_up contains t_guard %}
+                                        <li>
+                                            <a class="cat-row" href="{{ item.url | prepend: site.baseurl }}">
+                                                <span class="cat-row-title">{% if item.Researchname %}{{ item.Researchname }}{% else %}{{ item.title }}{% endif %}</span>
+                                                <span class="cat-row-date">{{ item.date | date: "%Y/%m/%-d" }}</span>
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ol>
+                        </details>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <!-- <p class="cat-tag-note">注：同名但大小写不同的标签（如 <code>vulnhub</code> / <code>Vulnhub</code>）已自动合并。</p> -->
     </div>
+
     <!-- Sticky help sidebar -->
     <div class="categories-sidebar">
         {% include search-provider/notice.html %}
@@ -80,7 +969,7 @@ title: 文章分类
             </a>
             <a class="categories-help-link" href="{{site.githubAccess}}/{{site.githubRepos}}/issues/new?labels=Service+Issue,categories&template=2-bug_report.yaml&title={{page.path}}&nbsp;{% if page.Researchname %}{{ page.Researchname }} |{% elsif page.title %} {{ page.title }} |{% endif %}{% if include.cattitle %} {{ include.cattitle }} |{% endif %}{% if page.title or include.cattitle %}{{" "}}{% endif %}{{ site.title }}{% if site.brand %} | {{ site.brand }}{% endif %}" target="_blank" rel="noopener noreferrer">
                 提交反馈
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0a6.5 6.5 0 0 0-13 0Z"/></svg>
             </a>
         </div>
     </div>

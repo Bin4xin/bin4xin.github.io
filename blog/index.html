@@ -2,38 +2,719 @@
 layout: default
 title: 哨兵安全博客
 permalink: /blog/
-pagination:
-  enabled: true
-  category: blog
 ---
-
-<div class="container mtb">
-    <div class="row">
-        <div class="col-lg-9">
-            {% if paginator.posts %}
-                {% for post in paginator.posts %}
-                    {% assign page = post %}
-                    {% include paginator-blog.html %}
-                {% endfor %}
-                <nav class="pagination">
-                    {% if paginator.previous_page %}
-                        <a href="{{ paginator.previous_page_path }}" class="btn btn-primary">上一页</a>
-                    {% endif %}
-                    <span>第 {{ paginator.page }} 页 / 共 {{ paginator.total_pages }} 页</span>
-                    {% if paginator.next_page %}
-                        <a href="{{ paginator.next_page_path }}" class="btn btn-primary">下一页</a>
-                    {% endif %}
-                </nav>
-            {% else %}
-                <p>暂无文章。</p>
-            {% endif %}
-        </div><!--/col-lg-9 -->
-        <div class="sticky limit-sticky flex flex-column">{% include search-provider/notice.html %}</div>
-    </div><!--/row -->
-</div><!--/container -->
 <!-- 代码引用申明/code reference declaration:
-    article['categories'] show style capture from GitHub.
-    source code from:
-    - {@link https://github.com/orgs/github-community/discussions/categories/github-education}
-    - {@link https://github.githubassets.com/assets/github-4b5f4883df19.css}
+  /blog/ 索引页：抬头海报 → 标签筛选 + 年份跳转 + 视图切换 → 按年分组的文章列表 → 侧栏
+  配色 / 诗句背景墙与 /newest/、/categories/ 同一套思路（data-palette）。
+  视图两种：data-view="list" 列表（标题 + 标签 + 日期）/ data-view="cards" 海报卡片（多 3 行摘要）。
+  标签保持文章原样，只显示篇数前 16 个，点「更多标签」展开全部。
 -->
+<style>
+/* ==========================================================================
+   BLOG · 博客索引
+   变量含义与 /categories/ 相同：
+   --c-fg 正文 / --c-title 大标题 / --c-muted 次要文字 / --c-hair 分隔线
+   --c-hover 行悬停底色 / --c-accent 行悬停标题色
+   --c-hot-bg·fg 徽标·按钮 / --c-band 顶部色条 / --c-body 卡片底色
+   --c-edge 粗描边 / --c-shadow 偏移硬阴影 / --c-stripe 斜纹
+   --c-poem 诗句主层 / --c-poem-echo 回声层 / --c-poem-o 诗句浓度
+   --c-page-fg·muted 压在页面底色上的文字 / --c-cap 徽标小字
+   ========================================================================== */
+
+.bl-wrap {
+    --c-page-fg: #24102a;
+    --c-page-muted: #6b5c72;
+    --c-cap: #82318E;
+}
+
+@media (prefers-color-scheme: dark) {
+    .bl-wrap {
+        --c-page-fg: #efe6f2;
+        --c-page-muted: #a497ad;
+        --c-cap: #e3a6ee;
+    }
+}
+
+/* ---------- 配色 1 · 紫 × 明黄 ---------- */
+.bl-wrap[data-palette="gold"] {
+    --c-fg: #1e0a22; --c-title: #1e0a22; --c-muted: rgba(30, 10, 34, .75);
+    --c-hair: rgba(30, 10, 34, .30); --c-hover: rgba(30, 10, 34, .10); --c-accent: #6b1f76;
+    --c-hot-bg: #82318E; --c-hot-fg: #FFD400; --c-band: #82318E; --c-body: #FFD400;
+    --c-edge: #1e0a22; --c-shadow: #82318E; --c-stripe: rgba(30, 10, 34, .10);
+    --c-poem: #1e0a22; --c-poem-echo: #82318E; --c-poem-o: .17;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="gold"] {
+        --c-fg: #f3e9f5; --c-title: #FFD400; --c-muted: rgba(243, 233, 245, .62);
+        --c-hair: rgba(195, 83, 211, .30); --c-hover: rgba(195, 83, 211, .12); --c-accent: #e9a8f5;
+        --c-hot-bg: #FFD400; --c-hot-fg: #17091c; --c-band: #C353D3; --c-body: #17091c;
+        --c-edge: #C353D3; --c-shadow: #82318E; --c-stripe: rgba(195, 83, 211, .07);
+        --c-poem: #C353D3; --c-poem-echo: #FFD400; --c-poem-o: .15;
+    }
+}
+
+/* ---------- 配色 2 · 紫 × 米白（默认） ---------- */
+.bl-wrap[data-palette="paper"] {
+    --c-fg: #24102a; --c-title: #82318E; --c-muted: rgba(36, 16, 42, .70);
+    --c-hair: rgba(36, 16, 42, .26); --c-hover: rgba(130, 49, 142, .10); --c-accent: #82318E;
+    --c-hot-bg: #82318E; --c-hot-fg: #fff8ec; --c-band: #82318E; --c-body: #F7F0E4;
+    --c-edge: #24102a; --c-shadow: #82318E; --c-stripe: rgba(130, 49, 142, .10);
+    --c-poem: #82318E; --c-poem-echo: #C353D3; --c-poem-o: .18;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="paper"] {
+        --c-fg: #f1e9f3; --c-title: #e3a6ee; --c-muted: rgba(241, 233, 243, .62);
+        --c-hair: rgba(195, 83, 211, .28); --c-hover: rgba(195, 83, 211, .12); --c-accent: #e9a8f5;
+        --c-hot-bg: #C353D3; --c-hot-fg: #150a19; --c-band: #C353D3; --c-body: #150a19;
+        --c-edge: #82318E; --c-shadow: #82318E; --c-stripe: rgba(195, 83, 211, .07);
+        --c-poem: #C353D3; --c-poem-echo: #82318E; --c-poem-o: .16;
+    }
+}
+
+/* ---------- 配色 3 · 紫 × 白 ---------- */
+.bl-wrap[data-palette="white"] {
+    --c-fg: #24102a; --c-title: #82318E; --c-muted: rgba(36, 16, 42, .68);
+    --c-hair: rgba(36, 16, 42, .22); --c-hover: rgba(130, 49, 142, .08); --c-accent: #82318E;
+    --c-hot-bg: #82318E; --c-hot-fg: #ffffff; --c-band: #82318E; --c-body: #ffffff;
+    --c-edge: #82318E; --c-shadow: #24102a; --c-stripe: rgba(130, 49, 142, .09);
+    --c-poem: #82318E; --c-poem-echo: #C353D3; --c-poem-o: .16;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="white"] {
+        --c-fg: #efe6f2; --c-title: #d58be6; --c-muted: rgba(239, 230, 242, .62);
+        --c-hair: rgba(195, 83, 211, .26); --c-hover: rgba(195, 83, 211, .12); --c-accent: #e9a8f5;
+        --c-hot-bg: #C353D3; --c-hot-fg: #140917; --c-band: #82318E; --c-body: #140917;
+        --c-edge: #82318E; --c-shadow: #C353D3; --c-stripe: rgba(195, 83, 211, .06);
+        --c-poem: #C353D3; --c-poem-echo: #82318E; --c-poem-o: .15;
+    }
+}
+
+/* ---------- 配色 4 · 紫底 × 黄条 ---------- */
+.bl-wrap[data-palette="royal"] {
+    --c-fg: #fff4e0; --c-title: #ffffff; --c-muted: rgba(255, 244, 224, .78);
+    --c-hair: rgba(255, 255, 255, .28); --c-hover: rgba(20, 6, 24, .24); --c-accent: #FFD400;
+    --c-hot-bg: #FFD400; --c-hot-fg: #2a0b2e; --c-band: #FFD400; --c-body: #82318E;
+    --c-edge: #2a0b2e; --c-shadow: #2a0b2e; --c-stripe: rgba(255, 255, 255, .09);
+    --c-poem: #ffffff; --c-poem-echo: #FFD400; --c-poem-o: .16;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="royal"] {
+        --c-fg: #f3e9f5; --c-title: #ffffff; --c-muted: rgba(243, 233, 245, .68);
+        --c-hair: rgba(255, 255, 255, .24); --c-hover: rgba(255, 255, 255, .10); --c-accent: #FFD400;
+        --c-hot-bg: #FFD400; --c-hot-fg: #2a0b2e; --c-band: #C353D3; --c-body: #3a1245;
+        --c-edge: #C353D3; --c-shadow: #15071a; --c-stripe: rgba(255, 255, 255, .06);
+        --c-poem: #C353D3; --c-poem-echo: #FFD400; --c-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   版面
+   ========================================================================== */
+.bl-wrap {
+    max-width: 1170px;
+    margin: 26px auto 90px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    align-items: start;
+}
+
+.bl-main { min-width: 0; }
+
+.bl-side {
+    position: sticky;
+    top: 76px;            /* 让开吸顶导航 53px + 24px */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (max-width: 991px) {
+    .bl-wrap { grid-template-columns: 1fr; }
+    .bl-side { position: static; }
+}
+
+[hidden] { display: none !important; }
+
+/* ==========================================================================
+   抬头（海报）
+   ========================================================================== */
+.bl-masthead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 26px 22px 20px;
+    color: var(--c-fg);
+    background: linear-gradient(180deg, var(--c-band) 0 12px, var(--c-body) 12px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--c-shadow);
+}
+
+.bl-masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(-45deg, var(--c-stripe) 0 12px, transparent 12px 26px);
+}
+
+.bl-masthead-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--c-title);
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.bl-masthead-sub {
+    margin: 8px 0 0;
+    font-size: .8125rem;
+    color: var(--c-muted);
+}
+
+.bl-masthead-caption {
+    margin: 8px 0 0;
+    max-width: 70%;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: .875rem;
+    line-height: 1.7;
+    color: var(--c-fg);
+    opacity: .88;
+}
+
+.bl-caption-src { margin-left: .4em; font-size: .8125rem; opacity: .72; white-space: nowrap; }
+
+/* ---------- 诗句背景墙 ---------- */
+.bl-poem-wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: .45em;
+    padding-right: .15em;
+    font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+            mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+    opacity: .8;
+}
+
+.bl-poem {
+    flex: 0 0 auto;
+    writing-mode: vertical-rl;
+    white-space: pre-wrap;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    line-height: 1.12;
+    letter-spacing: .05em;
+    color: var(--c-poem);
+    opacity: calc(var(--c-poem-o) * 1.3);
+}
+
+.bl-poem--ghost1 { color: transparent; -webkit-text-stroke: 1.5px var(--c-poem); opacity: calc(var(--c-poem-o) * 2.6); }
+.bl-poem--ghost2 { color: var(--c-poem-echo); opacity: calc(var(--c-poem-o) * 1.04); }
+
+/* ==========================================================================
+   工具条：标签筛选 + 年份跳转 + 视图切换
+   ========================================================================== */
+.bl-tools { margin: 22px 0 6px; }
+
+.bl-tools-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.bl-tools-label {
+    flex-shrink: 0;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--c-page-muted);
+}
+
+.bl-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: var(--c-fg);
+    background: var(--c-body);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.bl-chip:hover { background: var(--c-hover); }
+.bl-chip.is-on { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+.bl-chip-n { font-family: var(--font-mono); font-size: .6875rem; opacity: .75; }
+
+/* 第 17 个之后的标签默认收起 */
+.bl-chip.is-extra { display: none; }
+.bl-wrap.is-tags-open .bl-chip.is-extra { display: inline-flex; }
+
+.bl-tags-more {
+    padding: 4px 10px;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: var(--c-page-fg);
+    background: transparent;
+    border: 2px dashed var(--c-page-muted);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.bl-tags-more:hover { color: var(--c-accent); border-color: var(--c-cap); }
+
+.bl-year-link {
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--c-page-fg);
+    text-decoration: none;
+    border-bottom: 2px solid var(--c-cap);
+}
+.bl-year-link:hover { color: var(--c-accent); text-decoration: none; }
+
+.bl-filter-count { margin-left: auto; font-size: .75rem; color: var(--c-page-muted); }
+
+/* 视图切换（列表 / 卡片） */
+.bl-view-switch {
+    display: inline-flex;
+    margin-left: auto;
+    background: var(--c-body);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+}
+
+.bl-view-switch button {
+    padding: 3px 12px;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--c-fg);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.bl-view-switch button + button { border-left: 2px solid var(--c-edge); }
+.bl-view-switch button:hover { background: var(--c-hover); }
+.bl-view-switch button.is-on { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+
+/* ==========================================================================
+   年份分组 + 文章行
+   ========================================================================== */
+/* 锚点偏移由全局 html { scroll-padding-top: 64px } 统一让开吸顶导航 */
+.bl-year { margin: 26px 0 0; }
+
+.bl-year-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.bl-year-num {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--c-cap);
+}
+
+.bl-year-count { font-family: var(--font-mono); font-size: .75rem; color: var(--c-page-muted); }
+
+.bl-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--c-body);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 var(--c-shadow);
+}
+
+/* min-width:0 —— 否则卡片视图里长 URL 会把 grid 列撑破视口 */
+.bl-item { min-width: 0; }
+
+.bl-item + .bl-item { border-top: 1px solid var(--c-hair); }
+
+.bl-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--c-fg);
+}
+.bl-row:hover { background: var(--c-hover); text-decoration: none; }
+
+.bl-row-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--c-fg);
+}
+.bl-row:hover .bl-row-title { color: var(--c-accent); }
+
+.bl-row-tags { display: flex; gap: 6px; flex-shrink: 0; }
+
+.bl-token {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    font-size: .6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--c-fg);
+    border: 1px solid var(--c-hair);
+    border-radius: 12px;
+}
+
+.bl-token--upd { border-color: transparent; color: var(--c-muted); padding: 0 2px; }
+
+.bl-row-date {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--c-muted);
+}
+
+/* 摘要只在卡片视图里出现 */
+.bl-row-excerpt {
+    display: none;
+    margin: 0 14px 12px;
+    font-size: .8125rem;
+    line-height: 1.65;
+    color: var(--c-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- 折叠：每年默认 8 篇 ---------- */
+.bl-year.is-collapsed .bl-item:nth-child(n+9) { display: none; }
+
+.bl-more {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px 14px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    text-align: center;
+    color: var(--c-accent);
+    background: transparent;
+    border: 2px dashed var(--c-hair);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.bl-more:hover { background: var(--c-hover); }
+
+/* 筛选中：忽略折叠，全部展开 */
+.bl-wrap.is-filtering .bl-year.is-collapsed .bl-item { display: block; }
+.bl-wrap.is-filtering .bl-more { display: none; }
+
+/* ==========================================================================
+   视图 B · 海报卡片（data-view="cards"）
+   ========================================================================== */
+.bl-wrap[data-view="cards"] .bl-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.bl-wrap[data-view="cards"] .bl-item {
+    background: var(--c-body);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 var(--c-shadow);
+}
+
+.bl-wrap[data-view="cards"] .bl-item + .bl-item { border-top: 3px solid var(--c-edge); }
+
+.bl-wrap[data-view="cards"] .bl-row { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
+
+.bl-wrap[data-view="cards"] .bl-row-title {
+    flex: 1 1 100%;
+    white-space: normal;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.bl-wrap[data-view="cards"] .bl-row-excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.bl-wrap[data-view="cards"] .bl-row-date { margin-left: auto; }
+
+/* ==========================================================================
+   侧栏「帮助我们完善」跟随海报配色
+   ========================================================================== */
+.bl-wrap .categories-help-card {
+    padding: 22px 18px 18px;
+    background: linear-gradient(180deg, var(--c-band) 0 10px, var(--c-body) 10px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 var(--c-shadow);
+}
+.bl-wrap .categories-help-title { font-weight: 900; color: var(--c-title); }
+.bl-wrap .categories-help-desc { color: var(--c-muted); }
+.bl-wrap .categories-help-link {
+    color: var(--c-fg);
+    background: transparent;
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+    font-weight: 700;
+}
+.bl-wrap .categories-help-link:hover { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+    .bl-wrap { padding: 0 12px; margin-top: 18px; }
+    .bl-masthead { padding: 20px 18px 16px; box-shadow: 6px 6px 0 var(--c-shadow); }
+    .bl-masthead-title { font-size: 1.8rem; }
+    .bl-masthead-caption { max-width: 100%; }
+    .bl-list { box-shadow: 5px 5px 0 var(--c-shadow); }
+    .bl-row { padding: 9px 10px; gap: 8px; }
+    .bl-row-tags { display: none; }
+    .bl-year-num { font-size: 1.6rem; }
+    .bl-poem-wall { font-size: 1.9rem; opacity: .5; }
+    .bl-wrap[data-view="cards"] .bl-list { grid-template-columns: 1fr; }
+    .bl-filter-count { margin-left: 0; }
+    .bl-view-switch { margin-left: 0; }
+}
+</style>
+
+{% comment %} ============ 数据准备 ============ {% endcomment %}
+{% assign blog_posts = site.posts | sort: "date" | reverse | where_exp: "p", "p.categories contains 'blog'" %}
+{% assign total = blog_posts | size %}
+
+{% comment %} 年份（倒序） {% endcomment %}
+{% assign seen_years = "" %}
+{% capture year_rows %}{% endcapture %}
+{% for p in blog_posts %}
+    {% assign y = p.date | date: "%Y" %}
+    {% assign guard = "|" | append: y | append: "|" %}
+    {% unless seen_years contains guard %}
+        {% capture seen_years %}{{ seen_years }}{{ guard }}{% endcapture %}
+        {% capture year_rows %}{{ year_rows }}{{ y }}@@{% endcapture %}
+    {% endunless %}
+{% endfor %}
+{% assign years = year_rows | split: "@@" | sort | reverse %}
+
+{% comment %} 标签（按 upcase 归并，统计篇数；行格式：两位数篇数::篇数::大写名::原名） {% endcomment %}
+{% assign seen_tags = "" %}
+{% capture tag_rows %}{% endcapture %}
+{% for p in blog_posts %}
+    {% for t in p.tags %}
+        {% assign tu = t | upcase %}
+        {% assign guard = "|" | append: tu | append: "|" %}
+        {% unless seen_tags contains guard %}
+            {% capture seen_tags %}{{ seen_tags }}{{ guard }}{% endcapture %}
+            {% assign cnt = 0 %}
+            {% for q in blog_posts %}
+                {% assign qt = q.tags | join: "|" | upcase %}
+                {% assign qt = "|" | append: qt | append: "|" %}
+                {% if qt contains guard %}{% assign cnt = cnt | plus: 1 %}{% endif %}
+            {% endfor %}
+            {% assign pad = cnt %}
+            {% if cnt < 10 %}{% assign pad = "0" | append: cnt %}{% endif %}
+            {% capture tag_rows %}{{ tag_rows }}{{ pad }}::{{ cnt }}::{{ tu }}::{{ t }}@@{% endcapture %}
+        {% endunless %}
+    {% endfor %}
+{% endfor %}
+{% assign tag_list = tag_rows | split: "@@" | sort | reverse %}
+{% assign tag_count = tag_list | size %}
+
+{% capture masthead_poem %}学而不思则罔，
+思而不学则殆。{% endcapture %}
+
+<div class="bl-wrap" data-palette="paper" data-view="list">
+
+    <div class="bl-main">
+
+        <!-- ============ 抬头 ============ -->
+        <header class="bl-masthead">
+            <div class="bl-poem-wall" aria-hidden="true">
+                <div class="bl-poem">{{ masthead_poem | strip }}</div>
+                <div class="bl-poem bl-poem--ghost1">{{ masthead_poem | strip }}</div>
+                <div class="bl-poem bl-poem--ghost2">{{ masthead_poem | strip }}</div>
+            </div>
+            <h1 class="bl-masthead-title">博客</h1>
+            <p class="bl-masthead-sub">共 {{ total }} 篇 · {{ years | last }}–{{ years | first }} · {{ tag_count }} 个标签 · 按年分组</p>
+            <p class="bl-masthead-caption">「{{ masthead_poem | strip | newline_to_br }}」<span class="bl-caption-src">—— 《论语 · 为政》</span></p>
+        </header>
+
+        <!-- ============ 工具条 ============ -->
+        <div class="bl-tools">
+            <div class="bl-tools-row">
+                <span class="bl-tools-label">标签</span>
+                <button class="bl-chip is-on" type="button" data-tag="*">全部<span class="bl-chip-n">{{ total }}</span></button>
+                {% for row in tag_list %}
+                    {% assign parts = row | split: "::" %}
+                    <button class="bl-chip{% if forloop.index > 16 %} is-extra{% endif %}" type="button" data-tag="{{ parts[2] }}">{{ parts[3] }}<span class="bl-chip-n">{{ parts[1] }}</span></button>
+                {% endfor %}
+                {% if tag_count > 16 %}
+                    <button class="bl-tags-more" type="button" data-label="更多标签 +{{ tag_count | minus: 16 }}">更多标签 +{{ tag_count | minus: 16 }}</button>
+                {% endif %}
+                <span class="bl-filter-count">显示全部 {{ total }} 篇</span>
+            </div>
+            <div class="bl-tools-row">
+                <span class="bl-tools-label">年份</span>
+                {% for y in years %}<a class="bl-year-link" href="#y{{ y }}">{{ y }}</a>{% endfor %}
+                <span class="bl-view-switch" role="group" aria-label="列表视图切换">
+                    <button type="button" data-view-btn="list" class="is-on" aria-pressed="true">列表</button>
+                    <button type="button" data-view-btn="cards" aria-pressed="false">卡片</button>
+                </span>
+            </div>
+        </div>
+
+        <!-- ============ 按年分组 ============ -->
+        {% for y in years %}
+            {% assign y_count = 0 %}
+            {% for p in blog_posts %}
+                {% assign py = p.date | date: "%Y" %}
+                {% if py == y %}{% assign y_count = y_count | plus: 1 %}{% endif %}
+            {% endfor %}
+
+            <section class="bl-year{% if y_count > 8 %} is-collapsed{% endif %}" id="y{{ y }}" data-rest="{{ y_count | minus: 8 }}">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">{{ y }}</span>
+                    <span class="bl-year-count">{{ y_count }} 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    {% for p in blog_posts %}
+                        {% assign py = p.date | date: "%Y" %}
+                        {% if py == y %}
+                            {% assign tag_up = p.tags | join: "|" | upcase %}
+                            {% assign tag_guard = "|" | append: tag_up | append: "|" %}
+                            <li class="bl-item" data-tags="{{ tag_guard }}">
+                                <a class="bl-row" href="{{ p.url | prepend: site.baseurl }}">
+                                    <span class="bl-row-title">{% if p.Researchname %}{{ p.Researchname }}{% elsif p.title %}{{ p.title }}{% else %}{{ p.slug }}{% endif %}</span>
+                                    <span class="bl-row-tags">
+                                        {% for t in p.tags limit: 2 %}<span class="bl-token">{{ t }}</span>{% endfor %}
+                                        {% if p.wrench %}<span class="bl-token bl-token--upd" title="最后更新 {{ p.wrench | date: '%Y/%m/%-d' }}">↻</span>{% endif %}
+                                    </span>
+                                    <span class="bl-row-date">{{ p.date | date: "%Y/%m/%-d" }}</span>
+                                </a>
+                                <p class="bl-row-excerpt">{{ p.excerpt | strip_html | normalize_whitespace | truncate: 120, '…' }}</p>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ol>
+
+                {% if y_count > 8 %}
+                    <button class="bl-more" type="button">展开其余 {{ y_count | minus: 8 }} 篇</button>
+                {% endif %}
+            </section>
+        {% endfor %}
+    </div>
+
+    <!-- ============ 侧栏 ============ -->
+    <div class="bl-side">
+        {% include search-provider/notice.html %}
+        <div class="categories-help-card">
+            <h3 class="categories-help-title">帮助我们完善</h3>
+            <p class="categories-help-desc">内容由社区维护，欢迎提交反馈与贡献</p>
+            <a class="categories-help-link" href="{{ site.githubAccess }}/{{ site.githubRepos }}/edit/{{ site.githubRepos-Branch }}/{{ page.path }}" target="_blank">
+                编辑此页
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var wrap = document.querySelector('.bl-wrap');
+    if (!wrap) return;
+
+    var items    = [].slice.call(wrap.querySelectorAll('.bl-item'));
+    var sections = [].slice.call(wrap.querySelectorAll('.bl-year'));
+    var countEl  = wrap.querySelector('.bl-filter-count');
+
+    /* ---- 视图切换：列表 / 卡片 ---- */
+    var viewBtns = [].slice.call(wrap.querySelectorAll('[data-view-btn]'));
+    viewBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+            wrap.setAttribute('data-view', b.dataset.viewBtn);
+            viewBtns.forEach(function (x) {
+                var on = x === b;
+                x.classList.toggle('is-on', on);
+                x.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        });
+    });
+
+    /* ---- 标签：前 16 个 + 展开全部 ---- */
+    var moreTags = wrap.querySelector('.bl-tags-more');
+    if (moreTags) {
+        moreTags.addEventListener('click', function () {
+            var open = wrap.classList.toggle('is-tags-open');
+            moreTags.textContent = open ? '收起标签' : moreTags.dataset.label;
+        });
+    }
+
+    /* ---- 展开 / 收起 + 标签筛选 ---- */
+    wrap.addEventListener('click', function (e) {
+        var more = e.target.closest('.bl-more');
+        if (more) {
+            var sec = more.closest('.bl-year');
+            var collapsed = sec.classList.toggle('is-collapsed');
+            more.textContent = collapsed ? '展开其余 ' + sec.dataset.rest + ' 篇' : '收起';
+            return;
+        }
+
+        var chip = e.target.closest('.bl-chip');
+        if (!chip) return;
+        var tag = chip.dataset.tag;
+        wrap.querySelectorAll('.bl-chip').forEach(function (c) { c.classList.toggle('is-on', c === chip); });
+
+        if (tag === '*') {
+            wrap.classList.remove('is-filtering');
+            items.forEach(function (li) { li.hidden = false; });
+        } else {
+            wrap.classList.add('is-filtering');
+            var needle = '|' + tag + '|';
+            items.forEach(function (li) { li.hidden = li.dataset.tags.indexOf(needle) === -1; });
+        }
+
+        sections.forEach(function (sec) {
+            var n = sec.querySelectorAll('.bl-item:not([hidden])').length;
+            sec.hidden = n === 0;
+            var c = sec.querySelector('.bl-year-count');
+            if (c) c.textContent = n + ' 篇';
+        });
+
+        var shown = wrap.querySelectorAll('.bl-item:not([hidden])').length;
+        if (countEl) {
+            countEl.textContent = tag === '*'
+                ? '显示全部 ' + shown + ' 篇'
+                : '「' + chip.firstChild.textContent.trim() + '」共 ' + shown + ' 篇';
+        }
+    });
+})();
+</script>

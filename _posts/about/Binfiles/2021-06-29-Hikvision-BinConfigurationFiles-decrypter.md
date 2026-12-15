@@ -88,7 +88,7 @@ configurationFile: PGP Secret Key -
 |Desc | Link |
 | :----: | :----: |
 ---- | --- 
-Download Hikvision exec |  [<i class="fa fa-link"></i> hikvision-decrypter.exe](https://github.com/Bin4xin/bigger-than-bigger/tree/master/CoVV/Hikvision%20Unauth/hikvision-decrypter.exe){:target="_blank"} and here is: [<i class="fa fa-github"></i> Repos](https://github.com/WormChickenWizard/hikvision-decrypter){:target="_blank"}
+Download Hikvision exec |  [<i class="fa fa-link"></i> hikvision-decrypter.exe](https://github.com/Bin4xin/bigger-than-bigger/tree/master/CoVV/Hikvision%20Unauth/hikvision-decrypter.exe){:target="_blank"} and here is: [<i class="fab fa-github"></i> Repos](https://github.com/WormChickenWizard/hikvision-decrypter){:target="_blank"}
 Download configurationFile Sample | [<i class="fa fa-link"></i> configurationFile](https://github.com/Bin4xin/bigger-than-bigger/tree/master/CoVV/Hikvision%20Unauth/configurationFile-fofa){:target="_blank"}
 Download configurationFile decry-Sample	| [<i class="fa fa-link"></i> configurationFile-decry](https://github.com/Bin4xin/bigger-than-bigger/tree/master/CoVV/Hikvision%20Unauth/DE-configurationFile-fofa){:target="_blank"}
 

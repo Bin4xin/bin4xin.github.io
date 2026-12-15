@@ -1,4 +1,9 @@
-<div role="navigation">
+{% comment %}
+  这层 div[role="navigation"] 只有导航那么高，会把 .sentinel-nav 的 position: sticky
+  限死在 53px 里（导航吸不住、跟着页面滚走）。文档页的导航嵌在 .doc-breadcrumb 里，
+  cate-document.css 依赖这个选择器，所以只在文档页保留包裹层，其余页面直接去掉。
+{% endcomment %}
+{% if page.url contains '/document/' %}<div role="navigation">{% endif %}
     <nav class="sentinel-nav">
         <div class="sentinel-nav-inner">
           {% if page.url contains '/document/' %}
@@ -84,13 +89,8 @@
                     <i class="fas fa-layer-group"></i> Categories
                   </a>
                 </li>
-                <li class="sentinel-nav-item {% if page.permalink == '/daily/' or page.categories contains 'daily' %}active{% endif %}">
-                  <a href="{{ '/daily/' | relative_url }}">
-                    <i class="fas fa-calendar"></i> Daily
-                  </a>
-                </li>
-                <li class="sentinel-nav-item {% if page.permalink == '/newest/' %}active{% endif %}">
-                  <a href="{{ '/newest' | relative_url }}">
+                <li class="sentinel-nav-item {% if page.permalink == '/newest/' or page.categories contains 'daily' %}active{% endif %}">
+                  <a href="{{ '/newest/' | relative_url }}">
                     <i class="fas fa-bolt"></i> Newest
                   </a>
                 </li>
@@ -121,7 +121,7 @@
 
         </div>
     </nav>
-</div>
+{% if page.url contains '/document/' %}</div>{% endif %}
 <script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');

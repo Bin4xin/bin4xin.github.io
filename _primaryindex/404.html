@@ -4,6 +4,15 @@ permalink: /404.html
 <html>
   {% include head.html cattitle="404" %}
   <body>
+    <script>
+      // 旧的博客分页地址 /blog/page/N/ 已并入单页 /blog/，直接跳回索引
+      (function () {
+        var base = '{{ site.baseurl }}';
+        var p = location.pathname;
+        if (base && p.indexOf(base) === 0) p = p.slice(base.length);
+        if (/^\/blog\/page\/\d+(\/index\.html)?\/?$/.test(p)) location.replace(base + '/blog/');
+      })();
+    </script>
     {% include nav.html %}
     <div id="mirrors">
       <div class="spacing hidden-xs"></div>

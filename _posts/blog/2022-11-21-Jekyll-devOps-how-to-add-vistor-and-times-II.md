@@ -30,7 +30,7 @@ tags:
 
 ### FlipClock
 
-首先我们需要获得一个展示数据的样式，我们这里选择的是翻页钟的样式，这里是[<i class="fa fa-github"></i> objectivehtml / FlipClock仓库](https://github.com/objectivehtml/FlipClock){:target="_blank"}
+首先我们需要获得一个展示数据的样式，我们这里选择的是翻页钟的样式，这里是[<i class="fab fa-github"></i> objectivehtml / FlipClock仓库](https://github.com/objectivehtml/FlipClock){:target="_blank"}
 
 选一个您喜欢的样式把源码获取过来（别忘了给个Star）：
 

@@ -9,8 +9,6 @@ wrench: 2026-09-03
 permalink: /usage/
 ---
 
-<link rel="stylesheet" href="/assets/css/all.min.css">
-
 > Jekyll 博客维护与远程开发技能手册。覆盖文章编写规范、栏目路由、组件使用、远程开发环境、Git 工作流、GitHub Actions 部署与常见问题排查。
 
 ## 适用场景
@@ -114,7 +112,7 @@ GitHub Pages 会自动触发构建，通常 1-3 分钟后生效。
 |------|------|------|
 | [BLOG](/blog/) | [`_posts/blog`](https://github.com/Bin4xin/bin4xin.github.io/tree/main/_posts/blog) | 技术博客 |
 | [TOPS](/top/) | `_posts/top` | 置顶文章 |
-| [DAILY](/daily/) | `_posts/daily` | 日常闲谈 |
+| [DAILY](/newest/) | `_posts/daily` | 日常闲谈（已并入「最新 · 日常」页） |
 | [ABOUT](/about/) | `_posts/about` | 个人研究 |
 
 {% include common-index/index-preset.html level="warn" msg="文件必须放在对应栏目的子目录下，不要直接放在 <code>_posts/</code> 根目录。放错目录会导致文章出现在错误的栏目列表中。" %}

@@ -1,11 +1,77 @@
 
+<style>
+  /* dual-player · 视频源切换条（JS 钩子仍是 .youtube / .bilibili） */
+  .dp-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dp-switch-icon {
+    margin-right: 12px;
+    font-size: 15px;
+    color: var(--color-text, #384452);
+    opacity: .7;
+  }
+  .dp-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--color-text, #384452);
+    background: transparent;
+    border: 2px solid var(--color-primary, #82318E);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color .2s ease, background-color .2s ease;
+  }
+  .dp-switch-btn i,
+  .dp-switch-btn .ico-bilibili {
+    font-size: 15px;
+    line-height: 1;
+  }
+  /* 悬停 / 聚焦：浅紫底，不抢当前源的高亮 */
+  .dp-switch-btn:hover,
+  .dp-switch-btn:focus-visible {
+    background: color-mix(in srgb, var(--color-primary, #82318E) 14%, transparent);
+  }
+  .dp-switch-btn:focus-visible {
+    outline: 2px solid var(--color-primary, #82318E);
+    outline-offset: 2px;
+  }
+  /* 当前视频源：整块填主色 */
+  .dp-switch-btn.is-active,
+  .dp-switch-btn.is-active:hover,
+  .dp-switch-btn.is-active:focus-visible {
+    color: #fff8ec;
+    background: var(--color-primary, #82318E);
+  }
+  @media (prefers-color-scheme: dark) {
+    .dp-switch-btn.is-active,
+    .dp-switch-btn.is-active:hover,
+    .dp-switch-btn.is-active:focus-visible { color: #150a19; }
+  }
+  [data-theme="dark"] .dp-switch-btn.is-active,
+  [data-theme="dark"] .dp-switch-btn.is-active:hover,
+  [data-theme="dark"] .dp-switch-btn.is-active:focus-visible { color: #150a19; }
+</style>
+
 <div id="dual_player" class="row col-md-9-5">
     <div class="blog-bar-display d-flex flex-column">
         <div class="Box-header">
-            <div id="dual_player_exchange" class="d-flex justify-center items-center">
-                <div class="fa fa-video-camera" style="padding-right: 20px;"></div>
-                <a class="no-underline btn mr-1 color-border-accent-emphasis youtube"><span class="fa fa-youtube-play"></span> YouTube</a>
-                <a class="no-underline btn mr-1 color-border-accent-emphasis bilibili"><span class="ico-bilibili"></span> BiliBili</a>
+            <div id="dual_player_exchange" class="dp-switch" role="group" aria-label="视频源切换">
+                <i class="fa fa-video-camera dp-switch-icon" aria-hidden="true"></i>
+                <button type="button" class="dp-switch-btn youtube">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>YouTube
+                </button>
+                <button type="button" class="dp-switch-btn bilibili">
+                    <span class="ico-bilibili" aria-hidden="true"></span>BiliBili
+                </button>
             </div>
         </div>
         <div class="Box-row">
@@ -43,24 +109,38 @@
 
             let src_url = src_b; // use bilibili as default
             const language = navigator.language;
-
-            if ( language !== "zh-CN" ) {
+            // if ( language !== "zh-CN" ) {
                 // use YouTube if the language is not zh-CN
-                src_url = src_y;
-            }
+                // src_url = src_y;
+            // }
             document.getElementById(unique_id).querySelector("iframe").src = src_url;
 
             // bind two buttons with bilibili and YouTube links, respectively
+            const btn_b = document.getElementById(unique_id).querySelector(".bilibili");
+            const btn_y = document.getElementById(unique_id).querySelector(".youtube");
+
+            // 当前视频源高亮（默认 BiliBili）
+            function setActive(btn) {
+                [btn_b, btn_y].forEach(function (el) {
+                    const on = el === btn;
+                    el.classList.toggle("is-active", on);
+                    el.setAttribute("aria-pressed", on ? "true" : "false");
+                });
+            }
+            setActive(btn_b);
+
             // document.getElementById(unique_id).querySelector(".bilibili").addEventListener("click", function () {
             //     this.parentElement.querySelector("iframe").src = src_b;
             // });
-            document.getElementById(unique_id).querySelector(".bilibili").addEventListener("click", function () {
+            btn_b.addEventListener("click", function () {
                 document.querySelector("iframe").src = src_b;
                 // this.parentElement.querySelector("iframe").src = src_b;
+                setActive(this);
             });
-            document.getElementById(unique_id).querySelector(".youtube").addEventListener("click", function () {
+            btn_y.addEventListener("click", function () {
                 document.querySelector("iframe").src = src_y;
                 //this.parentElement.querySelector("iframe").src = src_y;
+                setActive(this);
             });
 
         })();
