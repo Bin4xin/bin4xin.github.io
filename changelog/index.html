@@ -33,8 +33,9 @@
 
     <!-- Custom styles for this template -->
 <link href="/assets/css/style.css" rel="stylesheet">
-<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
-<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
+<link href="/assets/css/all.min.css" rel="stylesheet">
+<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
 <script src="/assets/js/jquery.min.js"></script>
@@ -50,8 +51,16 @@
 </head>
 
     <body>
-      <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
-<link rel="stylesheet" href="/assets/css/all.min.css">
+      
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="/assets/css/card-theater.css">
 
 
@@ -78,7 +87,7 @@
       <div class="cl-stat">
         
         
-        <span class="cl-stat-num">148+</span>
+        <span class="cl-stat-num">162+</span>
         <span class="cl-stat-label">Changes</span>
       </div>
     </div>
@@ -162,7 +171,7 @@
   <div class="cl-year-card">
     <i class="fa-solid fa-bolt cl-year-icon" style="color: #30D158; --icon-glow: #30D15880;"></i>
     <div class="cl-year-num">2026</div>
-    <p class="cl-year-count">43 条变更</p>
+    <p class="cl-year-count">57 条变更</p>
     <div class="cl-year-highlight" style="color: #30D158; border-color: #30D15840; background: #30D15810;">活跃开发</div>
   </div>
 </div>
@@ -187,7 +196,7 @@
 
   <!-- Footer -->
   <footer class="cl-footer">
-    <p>&copy; 哨兵博客 · 500+ commits · 2020/11 – 2026/07</p>
+    <p>&copy; 哨兵博客 · 500+ commits · 2020/11 – 2026/12</p>
   </footer>
 </div>
 
@@ -475,6 +484,34 @@
       highlight:"活跃开发",
       entries:  [
         
+        { date:"12/15", text:"feat: 新增站点设计基线页：主色 #82318E、四套大字报撞色、海报卡 / 时间线 / 诗句墙 / 图标规范", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/sentinel-design.md", linkLabel:"sentinel-design.md" },
+        
+        { date:"12/15", text:"通知组新增「Sentinel Design」卡片指向设计基线页；修正 svg_link / display_bg_link 缺省时渲染空 img 的问题", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_data/notes.yml", linkLabel:"notes.yml" },
+        
+        { date:"12/15", text:"dual-player 视频源切换条重做：链接改为 button、主色描边、当前源 is-active 高亮并支持键盘操作；修复 fab fa-youtube-play 图标不显示", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/extensions/dual-player.html", linkLabel:"dual-player.html" },
+        
+        { date:"12/15", text:"通知组整组改为 royal 海报卡（色带 + 3px 描边 + 硬阴影），内部保留玻璃卡并可逐条关闭", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/search-provider/notice.html", linkLabel:"notice.html" },
+        
+        { date:"12/15", text:"侧栏（.bl-side / .categories-sidebar）切换为 royal 配色；暗色模式下通知按钮由绿改金 #FFD400", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss", linkLabel:"style.scss" },
+        
+        { date:"12/15", text:"feat: /blog/ 重写为单页索引：列表 / 卡片双视图、按年分组（超 8 篇默认折叠）、标签前 16 个 + 展开全部，默认 paper 配色", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/blog/index.html", linkLabel:"blog/index.html" },
+        
+        { date:"12/15", text:"旧分页地址 /blog/page/N/ 统一跳回 /blog/；删除 paginator-blog.html 与 .blog-card 样式（214 行）", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/404.html", linkLabel:"404.html" },
+        
+        { date:"12/15", text:"changelog 新增 strike 字段：已作废的变更用删除线显示且不再渲染链接", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_layouts/changelog-timeline.html", linkLabel:"changelog-timeline.html" },
+        
+        { date:"12/15", text:"feat: /categories/ 改用时间线布局 + 大字报撞色 + 诗句背景墙，分类按 upcase 归并去重", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/categories.html", linkLabel:"categories.html" },
+        
+        { date:"12/15", text:"feat: /newest/ 改用时间线布局 + gold 配色 + 诗句背景墙，日常（daily）并入该页", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/newest.html", linkLabel:"newest.html" },
+        
+        { date:"12/15", text:"/daily/ 改为跳转桩（sitemap: false）；导航与首页入口合并到 /newest/#daily", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/daily.html", linkLabel:"daily.html" },
+        
+        { date:"12/15", text:"修复导航吸顶失效：非文档页去掉 div[role=navigation] 包裹层，并新增 scroll-padding-top: 64px 让锚点避开导航", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/nav.html", linkLabel:"nav.html" },
+        
+        { date:"12/15", text:"Font Awesome 升级到 6.7.2（all.min.css + v4-shims.min.css），清理重复引入，品牌图标统一 fab 前缀", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/head.html", linkLabel:"head.html" },
+        
+        { date:"12/15", text:"copy.js 移动端逻辑增加 #post-content 空值保护，避免在 /newest/、/categories/ 抛错", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/js/copy.js", linkLabel:"copy.js" },
+        
         { date:"09/09", text:"feat: 新增代码高亮组件，代码预览区域显示高亮/新增/删除，优化文档布局和样式", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/components/code-line-highlight.html", linkLabel:"_includes/components/code-line-highlight.html" },
         
         { date:"09/04", text:"feat: 更新 DDoS 和数据泄露文档状态为稳定，工作文档版本至 3.0；新增 repo-sources-*.yml 配置；", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_data/repo-sources.yml", linkLabel:"repo-sources-*.yml" },
@@ -517,7 +554,7 @@
         
         { date:"07/29", text:"侧边栏折叠按钮跟随 border-right 贴合；保留折叠后 1px 分割线" },
         
-        { date:"07/29", text:"博客列表 paginator-blog.html 重构为 .blog-card 卡片布局", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/paginator-blog.html", linkLabel:"paginator-blog.html" },
+        { date:"07/29", text:"博客列表 paginator-blog.html 重构为 .blog-card 卡片布局", strike:true },
         
         { date:"07/29", text:"修复 blog-card-footer 中 ymh-* 样式在白色背景下的兼容性" },
         
@@ -651,8 +688,9 @@
         html += '<div class="cl-entry" style="animation-delay:' + delay + 's">';
         html += '<span class="cl-entry-dot"></span>';
         html += '<span class="cl-entry-date">' + m + '/' + day + '</span>';
-        html += '<span class="cl-entry-text">' + escHtml(e.text) + '</span>';
-        if(e.link){
+        /* strike: true = 该变更已作废（文件已删），用删除线显示且不再渲染链接 */
+        html += '<span class="cl-entry-text' + (e.strike ? ' is-struck' : '') + '">' + escHtml(e.text) + '</span>';
+        if(e.link && !e.strike){
           html += '<a class="cl-entry-link" href="' + escHtml(e.link) + '" target="_blank" rel="noopener">' + escHtml(e.linkLabel || 'Link') + '</a>';
         }
         html += '</div>';

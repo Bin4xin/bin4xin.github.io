@@ -34,8 +34,9 @@
 
     <!-- Custom styles for this template -->
 <link href="/assets/css/style.css" rel="stylesheet">
-<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
-<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
+<link href="/assets/css/all.min.css" rel="stylesheet">
+<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
 <script src="/assets/js/jquery.min.js"></script>
@@ -52,7 +53,8 @@
 
     <body>
 
-                <div role="navigation">
+                
+
     <nav class="sentinel-nav">
         <div class="sentinel-nav-inner">
           
@@ -98,12 +100,7 @@
                   </a>
                 </li>
                 <li class="sentinel-nav-item ">
-                  <a href="/daily/">
-                    <i class="fas fa-calendar"></i> Daily
-                  </a>
-                </li>
-                <li class="sentinel-nav-item ">
-                  <a href="/newest">
+                  <a href="/newest/">
                     <i class="fas fa-bolt"></i> Newest
                   </a>
                 </li>
@@ -134,7 +131,7 @@
 
         </div>
     </nav>
-</div>
+
 <script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');
@@ -227,9 +224,7 @@
     </div>
 </section>
 
-                <link rel="stylesheet" href="/assets/css/all.min.css" />
-
-<blockquote>
+                <blockquote>
   <p>Jekyll 博客维护与远程开发技能手册。覆盖文章编写规范、栏目路由、组件使用、远程开发环境、Git 工作流、GitHub Actions 部署与常见问题排查。</p>
 </blockquote>
 
@@ -401,9 +396,9 @@ git push origin main
       <td>置顶文章</td>
     </tr>
     <tr>
-      <td><a href="/daily/">DAILY</a></td>
+      <td><a href="/newest/">DAILY</a></td>
       <td><code class="language-plaintext highlighter-rouge">_posts/daily</code></td>
-      <td>日常闲谈</td>
+      <td>日常闲谈（已并入「最新 · 日常」页）</td>
     </tr>
     <tr>
       <td><a href="/about/">ABOUT</a></td>

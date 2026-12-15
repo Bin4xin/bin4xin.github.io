@@ -23,7 +23,7 @@
 <meta property="og:title" content="哨兵安全博客 | © 哨兵" />
 <meta property="og:description" content="本站由哨兵安全实验室支持创办" />
 <meta property="og:image" content="https://bin4xin.github.io/assets/img/logo-share.png" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
-<meta property="og:url" content="https://bin4xin.github.io/blog/index.html" />
+<meta property="og:url" content="https://bin4xin.github.io/blog/" />
 <title> 哨兵安全博客 | © 哨兵 | SENTINEL SECURITY, LAB</title>
 <link rel="stylesheet" href="/assets/css/cate-document.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css">
@@ -34,8 +34,9 @@
 
     <!-- Custom styles for this template -->
 <link href="/assets/css/style.css" rel="stylesheet">
-<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
-<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
+<link href="/assets/css/all.min.css" rel="stylesheet">
+<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
 <script src="/assets/js/jquery.min.js"></script>
@@ -52,7 +53,8 @@
 
     <body>
 
-                <div role="navigation">
+                
+
     <nav class="sentinel-nav">
         <div class="sentinel-nav-inner">
           
@@ -98,12 +100,7 @@
                   </a>
                 </li>
                 <li class="sentinel-nav-item ">
-                  <a href="/daily/">
-                    <i class="fas fa-calendar"></i> Daily
-                  </a>
-                </li>
-                <li class="sentinel-nav-item ">
-                  <a href="/newest">
+                  <a href="/newest/">
                     <i class="fas fa-bolt"></i> Newest
                   </a>
                 </li>
@@ -134,7 +131,7 @@
 
         </div>
     </nav>
-</div>
+
 <script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');
@@ -150,411 +147,4024 @@
     })();
 </script>
                 
-                <div class="container mtb">
-    <div class="row">
-        <div class="col-lg-9">
-            
+                <!-- 代码引用申明/code reference declaration:
+  /blog/ 索引页：抬头海报 → 标签筛选 + 年份跳转 + 视图切换 → 按年分组的文章列表 → 侧栏
+  配色 / 诗句背景墙与 /newest/、/categories/ 同一套思路（data-palette）。
+  视图两种：data-view="list" 列表（标题 + 标签 + 日期）/ data-view="cards" 海报卡片（多 3 行摘要）。
+  标签保持文章原样，只显示篇数前 16 个，点「更多标签」展开全部。
+-->
+<style>
+/* ==========================================================================
+   BLOG · 博客索引
+   变量含义与 /categories/ 相同：
+   --c-fg 正文 / --c-title 大标题 / --c-muted 次要文字 / --c-hair 分隔线
+   --c-hover 行悬停底色 / --c-accent 行悬停标题色
+   --c-hot-bg·fg 徽标·按钮 / --c-band 顶部色条 / --c-body 卡片底色
+   --c-edge 粗描边 / --c-shadow 偏移硬阴影 / --c-stripe 斜纹
+   --c-poem 诗句主层 / --c-poem-echo 回声层 / --c-poem-o 诗句浓度
+   --c-page-fg·muted 压在页面底色上的文字 / --c-cap 徽标小字
+   ========================================================================== */
+
+.bl-wrap {
+    --c-page-fg: #24102a;
+    --c-page-muted: #6b5c72;
+    --c-cap: #82318E;
+}
+
+@media (prefers-color-scheme: dark) {
+    .bl-wrap {
+        --c-page-fg: #efe6f2;
+        --c-page-muted: #a497ad;
+        --c-cap: #e3a6ee;
+    }
+}
+
+/* ---------- 配色 1 · 紫 × 明黄 ---------- */
+.bl-wrap[data-palette="gold"] {
+    --c-fg: #1e0a22; --c-title: #1e0a22; --c-muted: rgba(30, 10, 34, .75);
+    --c-hair: rgba(30, 10, 34, .30); --c-hover: rgba(30, 10, 34, .10); --c-accent: #6b1f76;
+    --c-hot-bg: #82318E; --c-hot-fg: #FFD400; --c-band: #82318E; --c-body: #FFD400;
+    --c-edge: #1e0a22; --c-shadow: #82318E; --c-stripe: rgba(30, 10, 34, .10);
+    --c-poem: #1e0a22; --c-poem-echo: #82318E; --c-poem-o: .17;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="gold"] {
+        --c-fg: #f3e9f5; --c-title: #FFD400; --c-muted: rgba(243, 233, 245, .62);
+        --c-hair: rgba(195, 83, 211, .30); --c-hover: rgba(195, 83, 211, .12); --c-accent: #e9a8f5;
+        --c-hot-bg: #FFD400; --c-hot-fg: #17091c; --c-band: #C353D3; --c-body: #17091c;
+        --c-edge: #C353D3; --c-shadow: #82318E; --c-stripe: rgba(195, 83, 211, .07);
+        --c-poem: #C353D3; --c-poem-echo: #FFD400; --c-poem-o: .15;
+    }
+}
+
+/* ---------- 配色 2 · 紫 × 米白（默认） ---------- */
+.bl-wrap[data-palette="paper"] {
+    --c-fg: #24102a; --c-title: #82318E; --c-muted: rgba(36, 16, 42, .70);
+    --c-hair: rgba(36, 16, 42, .26); --c-hover: rgba(130, 49, 142, .10); --c-accent: #82318E;
+    --c-hot-bg: #82318E; --c-hot-fg: #fff8ec; --c-band: #82318E; --c-body: #F7F0E4;
+    --c-edge: #24102a; --c-shadow: #82318E; --c-stripe: rgba(130, 49, 142, .10);
+    --c-poem: #82318E; --c-poem-echo: #C353D3; --c-poem-o: .18;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="paper"] {
+        --c-fg: #f1e9f3; --c-title: #e3a6ee; --c-muted: rgba(241, 233, 243, .62);
+        --c-hair: rgba(195, 83, 211, .28); --c-hover: rgba(195, 83, 211, .12); --c-accent: #e9a8f5;
+        --c-hot-bg: #C353D3; --c-hot-fg: #150a19; --c-band: #C353D3; --c-body: #150a19;
+        --c-edge: #82318E; --c-shadow: #82318E; --c-stripe: rgba(195, 83, 211, .07);
+        --c-poem: #C353D3; --c-poem-echo: #82318E; --c-poem-o: .16;
+    }
+}
+
+/* ---------- 配色 3 · 紫 × 白 ---------- */
+.bl-wrap[data-palette="white"] {
+    --c-fg: #24102a; --c-title: #82318E; --c-muted: rgba(36, 16, 42, .68);
+    --c-hair: rgba(36, 16, 42, .22); --c-hover: rgba(130, 49, 142, .08); --c-accent: #82318E;
+    --c-hot-bg: #82318E; --c-hot-fg: #ffffff; --c-band: #82318E; --c-body: #ffffff;
+    --c-edge: #82318E; --c-shadow: #24102a; --c-stripe: rgba(130, 49, 142, .09);
+    --c-poem: #82318E; --c-poem-echo: #C353D3; --c-poem-o: .16;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="white"] {
+        --c-fg: #efe6f2; --c-title: #d58be6; --c-muted: rgba(239, 230, 242, .62);
+        --c-hair: rgba(195, 83, 211, .26); --c-hover: rgba(195, 83, 211, .12); --c-accent: #e9a8f5;
+        --c-hot-bg: #C353D3; --c-hot-fg: #140917; --c-band: #82318E; --c-body: #140917;
+        --c-edge: #82318E; --c-shadow: #C353D3; --c-stripe: rgba(195, 83, 211, .06);
+        --c-poem: #C353D3; --c-poem-echo: #82318E; --c-poem-o: .15;
+    }
+}
+
+/* ---------- 配色 4 · 紫底 × 黄条 ---------- */
+.bl-wrap[data-palette="royal"] {
+    --c-fg: #fff4e0; --c-title: #ffffff; --c-muted: rgba(255, 244, 224, .78);
+    --c-hair: rgba(255, 255, 255, .28); --c-hover: rgba(20, 6, 24, .24); --c-accent: #FFD400;
+    --c-hot-bg: #FFD400; --c-hot-fg: #2a0b2e; --c-band: #FFD400; --c-body: #82318E;
+    --c-edge: #2a0b2e; --c-shadow: #2a0b2e; --c-stripe: rgba(255, 255, 255, .09);
+    --c-poem: #ffffff; --c-poem-echo: #FFD400; --c-poem-o: .16;
+}
+@media (prefers-color-scheme: dark) {
+    .bl-wrap[data-palette="royal"] {
+        --c-fg: #f3e9f5; --c-title: #ffffff; --c-muted: rgba(243, 233, 245, .68);
+        --c-hair: rgba(255, 255, 255, .24); --c-hover: rgba(255, 255, 255, .10); --c-accent: #FFD400;
+        --c-hot-bg: #FFD400; --c-hot-fg: #2a0b2e; --c-band: #C353D3; --c-body: #3a1245;
+        --c-edge: #C353D3; --c-shadow: #15071a; --c-stripe: rgba(255, 255, 255, .06);
+        --c-poem: #C353D3; --c-poem-echo: #FFD400; --c-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   版面
+   ========================================================================== */
+.bl-wrap {
+    max-width: 1170px;
+    margin: 26px auto 90px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+    align-items: start;
+}
+
+.bl-main { min-width: 0; }
+
+.bl-side {
+    position: sticky;
+    top: 76px;            /* 让开吸顶导航 53px + 24px */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+@media (max-width: 991px) {
+    .bl-wrap { grid-template-columns: 1fr; }
+    .bl-side { position: static; }
+}
+
+[hidden] { display: none !important; }
+
+/* ==========================================================================
+   抬头（海报）
+   ========================================================================== */
+.bl-masthead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 26px 22px 20px;
+    color: var(--c-fg);
+    background: linear-gradient(180deg, var(--c-band) 0 12px, var(--c-body) 12px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--c-shadow);
+}
+
+.bl-masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(-45deg, var(--c-stripe) 0 12px, transparent 12px 26px);
+}
+
+.bl-masthead-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--c-title);
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.bl-masthead-sub {
+    margin: 8px 0 0;
+    font-size: .8125rem;
+    color: var(--c-muted);
+}
+
+.bl-masthead-caption {
+    margin: 8px 0 0;
+    max-width: 70%;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: .875rem;
+    line-height: 1.7;
+    color: var(--c-fg);
+    opacity: .88;
+}
+
+.bl-caption-src { margin-left: .4em; font-size: .8125rem; opacity: .72; white-space: nowrap; }
+
+/* ---------- 诗句背景墙 ---------- */
+.bl-poem-wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: .45em;
+    padding-right: .15em;
+    font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+            mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+    opacity: .8;
+}
+
+.bl-poem {
+    flex: 0 0 auto;
+    writing-mode: vertical-rl;
+    white-space: pre-wrap;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    line-height: 1.12;
+    letter-spacing: .05em;
+    color: var(--c-poem);
+    opacity: calc(var(--c-poem-o) * 1.3);
+}
+
+.bl-poem--ghost1 { color: transparent; -webkit-text-stroke: 1.5px var(--c-poem); opacity: calc(var(--c-poem-o) * 2.6); }
+.bl-poem--ghost2 { color: var(--c-poem-echo); opacity: calc(var(--c-poem-o) * 1.04); }
+
+/* ==========================================================================
+   工具条：标签筛选 + 年份跳转 + 视图切换
+   ========================================================================== */
+.bl-tools { margin: 22px 0 6px; }
+
+.bl-tools-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.bl-tools-label {
+    flex-shrink: 0;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--c-page-muted);
+}
+
+.bl-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: var(--c-fg);
+    background: var(--c-body);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.bl-chip:hover { background: var(--c-hover); }
+.bl-chip.is-on { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+.bl-chip-n { font-family: var(--font-mono); font-size: .6875rem; opacity: .75; }
+
+/* 第 17 个之后的标签默认收起 */
+.bl-chip.is-extra { display: none; }
+.bl-wrap.is-tags-open .bl-chip.is-extra { display: inline-flex; }
+
+.bl-tags-more {
+    padding: 4px 10px;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: var(--c-page-fg);
+    background: transparent;
+    border: 2px dashed var(--c-page-muted);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.bl-tags-more:hover { color: var(--c-accent); border-color: var(--c-cap); }
+
+.bl-year-link {
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--c-page-fg);
+    text-decoration: none;
+    border-bottom: 2px solid var(--c-cap);
+}
+.bl-year-link:hover { color: var(--c-accent); text-decoration: none; }
+
+.bl-filter-count { margin-left: auto; font-size: .75rem; color: var(--c-page-muted); }
+
+/* 视图切换（列表 / 卡片） */
+.bl-view-switch {
+    display: inline-flex;
+    margin-left: auto;
+    background: var(--c-body);
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+}
+
+.bl-view-switch button {
+    padding: 3px 12px;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--c-fg);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.bl-view-switch button + button { border-left: 2px solid var(--c-edge); }
+.bl-view-switch button:hover { background: var(--c-hover); }
+.bl-view-switch button.is-on { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+
+/* ==========================================================================
+   年份分组 + 文章行
+   ========================================================================== */
+/* 锚点偏移由全局 html { scroll-padding-top: 64px } 统一让开吸顶导航 */
+.bl-year { margin: 26px 0 0; }
+
+.bl-year-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.bl-year-num {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--c-cap);
+}
+
+.bl-year-count { font-family: var(--font-mono); font-size: .75rem; color: var(--c-page-muted); }
+
+.bl-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--c-body);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 var(--c-shadow);
+}
+
+/* min-width:0 —— 否则卡片视图里长 URL 会把 grid 列撑破视口 */
+.bl-item { min-width: 0; }
+
+.bl-item + .bl-item { border-top: 1px solid var(--c-hair); }
+
+.bl-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--c-fg);
+}
+.bl-row:hover { background: var(--c-hover); text-decoration: none; }
+
+.bl-row-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--c-fg);
+}
+.bl-row:hover .bl-row-title { color: var(--c-accent); }
+
+.bl-row-tags { display: flex; gap: 6px; flex-shrink: 0; }
+
+.bl-token {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    font-size: .6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--c-fg);
+    border: 1px solid var(--c-hair);
+    border-radius: 12px;
+}
+
+.bl-token--upd { border-color: transparent; color: var(--c-muted); padding: 0 2px; }
+
+.bl-row-date {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--c-muted);
+}
+
+/* 摘要只在卡片视图里出现 */
+.bl-row-excerpt {
+    display: none;
+    margin: 0 14px 12px;
+    font-size: .8125rem;
+    line-height: 1.65;
+    color: var(--c-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- 折叠：每年默认 8 篇 ---------- */
+.bl-year.is-collapsed .bl-item:nth-child(n+9) { display: none; }
+
+.bl-more {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px 14px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    text-align: center;
+    color: var(--c-accent);
+    background: transparent;
+    border: 2px dashed var(--c-hair);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.bl-more:hover { background: var(--c-hover); }
+
+/* 筛选中：忽略折叠，全部展开 */
+.bl-wrap.is-filtering .bl-year.is-collapsed .bl-item { display: block; }
+.bl-wrap.is-filtering .bl-more { display: none; }
+
+/* ==========================================================================
+   视图 B · 海报卡片（data-view="cards"）
+   ========================================================================== */
+.bl-wrap[data-view="cards"] .bl-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.bl-wrap[data-view="cards"] .bl-item {
+    background: var(--c-body);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 var(--c-shadow);
+}
+
+.bl-wrap[data-view="cards"] .bl-item + .bl-item { border-top: 3px solid var(--c-edge); }
+
+.bl-wrap[data-view="cards"] .bl-row { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
+
+.bl-wrap[data-view="cards"] .bl-row-title {
+    flex: 1 1 100%;
+    white-space: normal;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.bl-wrap[data-view="cards"] .bl-row-excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.bl-wrap[data-view="cards"] .bl-row-date { margin-left: auto; }
+
+/* ==========================================================================
+   侧栏「帮助我们完善」跟随海报配色
+   ========================================================================== */
+.bl-wrap .categories-help-card {
+    padding: 22px 18px 18px;
+    background: linear-gradient(180deg, var(--c-band) 0 10px, var(--c-body) 10px 100%);
+    border: 3px solid var(--c-edge);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 var(--c-shadow);
+}
+.bl-wrap .categories-help-title { font-weight: 900; color: var(--c-title); }
+.bl-wrap .categories-help-desc { color: var(--c-muted); }
+.bl-wrap .categories-help-link {
+    color: var(--c-fg);
+    background: transparent;
+    border: 2px solid var(--c-edge);
+    border-radius: 2px;
+    font-weight: 700;
+}
+.bl-wrap .categories-help-link:hover { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+    .bl-wrap { padding: 0 12px; margin-top: 18px; }
+    .bl-masthead { padding: 20px 18px 16px; box-shadow: 6px 6px 0 var(--c-shadow); }
+    .bl-masthead-title { font-size: 1.8rem; }
+    .bl-masthead-caption { max-width: 100%; }
+    .bl-list { box-shadow: 5px 5px 0 var(--c-shadow); }
+    .bl-row { padding: 9px 10px; gap: 8px; }
+    .bl-row-tags { display: none; }
+    .bl-year-num { font-size: 1.6rem; }
+    .bl-poem-wall { font-size: 1.9rem; opacity: .5; }
+    .bl-wrap[data-view="cards"] .bl-list { grid-template-columns: 1fr; }
+    .bl-filter-count { margin-left: 0; }
+    .bl-view-switch { margin-left: 0; }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="bl-wrap" data-palette="paper" data-view="list">
+
+    <div class="bl-main">
+
+        <!-- ============ 抬头 ============ -->
+        <header class="bl-masthead">
+            <div class="bl-poem-wall" aria-hidden="true">
+                <div class="bl-poem">学而不思则罔，
+思而不学则殆。</div>
+                <div class="bl-poem bl-poem--ghost1">学而不思则罔，
+思而不学则殆。</div>
+                <div class="bl-poem bl-poem--ghost2">学而不思则罔，
+思而不学则殆。</div>
+            </div>
+            <h1 class="bl-masthead-title">博客</h1>
+            <p class="bl-masthead-sub">共 81 篇 · 2019–2026 · 80 个标签 · 按年分组</p>
+            <p class="bl-masthead-caption">「学而不思则罔，<br />
+思而不学则殆。」<span class="bl-caption-src">—— 《论语 · 为政》</span></p>
+        </header>
+
+        <!-- ============ 工具条 ============ -->
+        <div class="bl-tools">
+            <div class="bl-tools-row">
+                <span class="bl-tools-label">标签</span>
+                <button class="bl-chip is-on" type="button" data-tag="*">全部<span class="bl-chip-n">81</span></button>
                 
                     
-                    <div class="blog-card">
-    <div class="blog-card-header">
-        <a class="blog-card-title" href="/blog/2026/jekyll-vmware-remote-dev/">
-            在 VMware Ubuntu 中结合 VS Code 与 Jekyll 进行远程开发
-        </a>
-        <div class="blog-card-actions">
-            <a class="blog-card-action-btn" href="/blog/2026/jekyll-vmware-remote-dev/" title="阅读全文">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
-            </a>
-            
-            <a class="blog-card-action-btn" href="https://github.com/Bin4xin/bin4xin.github.io/edit/main/_posts/blog/2026-08-26-jekyll-vmware-remote-dev.md" target="_blank" title="编辑此页">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Z"/></svg>
-            </a>
-            
-        </div>
-    </div>
-
-    
-    <div class="blog-card-body">
-        <p class="blog-card-excerpt">
-            背景
-
-在 Windows 环境下开发 Jekyll 博客时，经常会遇到 Ruby 原生扩展（如 nokogiri）的编译问题。即使通过 MSYS2 配置好编译工具链，仍然可能面临版本兼容性、权限管理和依赖冲突等挑战。
-
-为了解决这些痛点，我选择在 VMware 虚拟机中运行 Ubuntu Server，并利用 VS Code 的 Remote-SSH 功能进行远程编辑和调试，最终实现了流畅的 Jekyll 开发体验。
-
-本文将详细介绍整个搭建过程，包括环境准备、Rub...
-        </p>
-    </div>
-    
-
-    <div class="blog-card-footer">
-        <div class="blog-card-meta">
-            <span class="blog-card-author">
-                
-<img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4"/>
-            </span>
-            <!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                Feb 15
-            
-        
-    </span>
-</span>
-
-        </div>
-        <div class="blog-card-meta">
-            <span class="blog-card-status-dot"></span>
-            
-            <a class="blog-card-hash" href="https://github.com/Bin4xin/bin4xin.github.io/commit/c733ab5e" target="_blank">
-                c733ab5
-            </a>
-        </div>
-    </div>
-</div>
+                    <button class="bl-chip" type="button" data-tag="笔记">笔记<span class="bl-chip-n">40</span></button>
                 
                     
-                    <div class="blog-card">
-    <div class="blog-card-header">
-        <a class="blog-card-title" href="/blog/2026/Burp-Suite-macOS-Catalina-install-setup-walkthrough/">
-            Burp Suite 2026.7.3 for macOS 10.15.7/Catalina
-        </a>
-        <div class="blog-card-actions">
-            <a class="blog-card-action-btn" href="/blog/2026/Burp-Suite-macOS-Catalina-install-setup-walkthrough/" title="阅读全文">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
-            </a>
-            
-            <a class="blog-card-action-btn" href="https://github.com/Bin4xin/bin4xin.github.io/edit/main/_posts/blog/2026-08-08-Burp-Suite-macOS-Catalina-install-setup-walkthrough.md" target="_blank" title="编辑此页">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Z"/></svg>
-            </a>
-            
-        </div>
-    </div>
-
-    
-    <div class="blog-card-body">
-        <p class="blog-card-excerpt">
-            在 macOS Catalina 上安装与配置 Burp Suite 2026.7.3
-
-
-
-
-    
-        
-        
-            
-        
-        
-    
-
-    
-        教程说明本教程基于在 macOS Catalina (10.15.x) 系统上安装 Burp Suite 2026.7.3 的真实经历编写。整个过程遇到了多个典型的兼容性问题（Java 版本冲突、图形库缺失、浏览器启动失败等），以下...
-        </p>
-    </div>
-    
-
-    <div class="blog-card-footer">
-        <div class="blog-card-meta">
-            <span class="blog-card-author">
-                
-<img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4"/>
-            </span>
-            <!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                Nov 3
-            
-        
-    </span>
-</span>
-
-        </div>
-        <div class="blog-card-meta">
-            <span class="blog-card-status-dot"></span>
-            
-            <a class="blog-card-hash" href="https://github.com/Bin4xin/bin4xin.github.io/commit/c733ab5e" target="_blank">
-                c733ab5
-            </a>
-        </div>
-    </div>
-</div>
+                    <button class="bl-chip" type="button" data-tag="WEB">Web<span class="bl-chip-n">10</span></button>
                 
                     
-                    <div class="blog-card">
-    <div class="blog-card-header">
-        <a class="blog-card-title" href="/blog/2026/compile-steghide-for-macOS-10.15.7-Catalina/">
-            Compiled 「steghide」 for macOS 10.15.7/Catalina
-        </a>
-        <div class="blog-card-actions">
-            <a class="blog-card-action-btn" href="/blog/2026/compile-steghide-for-macOS-10.15.7-Catalina/" title="阅读全文">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
-            </a>
-            
-            <a class="blog-card-action-btn" href="https://github.com/Bin4xin/bin4xin.github.io/edit/main/_posts/blog/2026-02-05-compile-steghide-for-macOS-10.15.7-Catalina.md" target="_blank" title="编辑此页">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Z"/></svg>
-            </a>
-            
-        </div>
-    </div>
-
-    
-    <div class="blog-card-body">
-        <p class="blog-card-excerpt">
-            1. 安装 libmcrypt 库
-
-# 下载源码包
-curl -LO https://downloads.sourceforge.net/project/mcrypt/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz
-
-# 解压
-tar xzf libmcrypt-2.5.8.tar.gz
-
-# 进入目录
-cd libmcrypt-2.5.8
-
-# 配置编译参数（使用特定的 CFLAGS）
-./configure CFLAGS="-g -O...
-        </p>
-    </div>
-    
-
-    <div class="blog-card-footer">
-        <div class="blog-card-meta">
-            <span class="blog-card-author">
+                    <button class="bl-chip" type="button" data-tag="渗透">渗透<span class="bl-chip-n">8</span></button>
                 
-<img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4"/>
-            </span>
-            <!--article author end-->
+                    
+                    <button class="bl-chip" type="button" data-tag="ANDROID REVERSE">Android Reverse<span class="bl-chip-n">8</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="漏洞复现">漏洞复现<span class="bl-chip-n">7</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="信息搜集">信息搜集<span class="bl-chip-n">7</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="VULNHUB">Vulnhub<span class="bl-chip-n">7</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="安全工具">安全工具<span class="bl-chip-n">5</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="CVE">CVE<span class="bl-chip-n">4</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="CTF">CTF<span class="bl-chip-n">4</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="排错">排错<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="技巧">技巧<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="PYTHON">Python<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="JEKYLL">Jekyll<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="FRIDA">Frida<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip" type="button" data-tag="DOCKER">docker<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="ANDROID">Android<span class="bl-chip-n">3</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="软件移植">软件移植<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="主动防御">主动防御<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="STEGHIDE">steghide<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="DEVELOPMENT">Development<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="BASH">BASH<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="ANDROID安全">Android安全<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="ANDROID 安全">Android 安全<span class="bl-chip-n">2</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="自动化测试">自动化测试<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="网络扫描">网络扫描<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="编译">编译<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="移动应用渗透测试">移动应用渗透测试<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="移动应用测试">移动应用测试<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="移动应用安全">移动应用安全<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="移动安全">移动安全<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="漏洞验证">漏洞验证<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="流量分析">流量分析<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="日志分析">日志分析<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="异常处理">异常处理<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="开发环境">开发环境<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="安全测试">安全测试<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="反序列化">反序列化<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="内网">内网<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="会话劫持">会话劫持<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="代码审计">代码审计<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="代码优化">代码优化<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="YAML">YAML<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="XZ">XZ<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="XPOSED">Xposed<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="WRITEUP">WriteUp<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="WAF">WAF<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="VULNERABILITY">vulnerability<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="VSCODE">VSCode<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="VMWARE">VMware<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="UBUNTU">Ubuntu<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="TERMINAL">Terminal<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="SUPPLY CHAIN POISONING">Supply Chain Poisoning<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="SUPERPROXY">SuperProxy<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="SSLPROXY">SSLProxy<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="SRC">src<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="SQL-INJECT">Sql-Inject<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="RUBY">Ruby<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="POC 框架">POC 框架<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="OBS">OBS<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="NAT">NAT<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="MISC">MISC<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="MAVEN">Maven<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="MAGISK">Magisk<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="MACOS13">MacOS13<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="LIBMCRYPT">libmcrypt<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="JPEGSRC">jpegsrc<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="JAVASCRIPT">JavaScript<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="JAVA">JAVA<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="GOLANG">Golang<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="GITHUB ACTIONS">Github Actions<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="GITHUB ACTION">Github Action<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="GA">GA<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="FUZZ">fuzz<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="FRP">FRP<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="CSS">CSS<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="CLOUD">Cloud<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="BURPSUITE">BurpSuite<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="ARM">ARM<span class="bl-chip-n">1</span></button>
+                
+                    
+                    <button class="bl-chip is-extra" type="button" data-tag="ANDROID 渗透测试">Android 渗透测试<span class="bl-chip-n">1</span></button>
+                
+                
+                    <button class="bl-tags-more" type="button" data-label="更多标签 +64">更多标签 +64</button>
+                
+                <span class="bl-filter-count">显示全部 81 篇</span>
+            </div>
+            <div class="bl-tools-row">
+                <span class="bl-tools-label">年份</span>
+                <a class="bl-year-link" href="#y2026">2026</a><a class="bl-year-link" href="#y2025">2025</a><a class="bl-year-link" href="#y2024">2024</a><a class="bl-year-link" href="#y2022">2022</a><a class="bl-year-link" href="#y2021">2021</a><a class="bl-year-link" href="#y2020">2020</a><a class="bl-year-link" href="#y2019">2019</a>
+                <span class="bl-view-switch" role="group" aria-label="列表视图切换">
+                    <button type="button" data-view-btn="list" class="is-on" aria-pressed="true">列表</button>
+                    <button type="button" data-view-btn="cards" aria-pressed="false">卡片</button>
+                </span>
+            </div>
+        </div>
 
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
+        <!-- ============ 按年分组 ============ -->
         
             
-                Jan 24
             
-        
-    </span>
-</span>
 
-        </div>
-        <div class="blog-card-meta">
-            <span class="blog-card-status-dot"></span>
-            
-            <a class="blog-card-hash" href="https://github.com/Bin4xin/bin4xin.github.io/commit/c733ab5e" target="_blank">
-                c733ab5
-            </a>
-        </div>
-    </div>
-</div>
+            <section class="bl-year" id="y2026" data-rest="-5">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2026</span>
+                    <span class="bl-year-count">3 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|JEKYLL|VMWARE|VSCODE|UBUNTU|RUBY|">
+                                <a class="bl-row" href="/blog/2026/jekyll-vmware-remote-dev/">
+                                    <span class="bl-row-title">在 VMware Ubuntu 中结合 VS Code 与 Jekyll 进行远程开发</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Jekyll</span><span class="bl-token">VMware</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2026/08/26</span>
+                                </a>
+                                <p class="bl-row-excerpt">背景 在 Windows 环境下开发 Jekyll 博客时，经常会遇到 Ruby 原生扩展（如 nokogiri）的编译问题。即使通过 MSYS2 配置好编译工具链，仍然可能面临版本兼容性、权限管理和依赖冲突等挑战。 为了解决这些痛点，我…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|JAVA|STEGHIDE|">
+                                <a class="bl-row" href="/blog/2026/Burp-Suite-macOS-Catalina-install-setup-walkthrough/">
+                                    <span class="bl-row-title">Burp Suite 2026.7.3 for macOS 10.15.7/Catalina</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">JAVA</span><span class="bl-token">steghide</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2026/08/8</span>
+                                </a>
+                                <p class="bl-row-excerpt">在 macOS Catalina 上安装与配置 Burp Suite 2026.7.3 教程说明本教程基于在 macOS Catalina (10.15.x) 系统上安装 Burp Suite 2026.7.3 的真实经历编写。整个过程遇…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|编译|CTF|MISC|LIBMCRYPT|JPEGSRC|STEGHIDE|">
+                                <a class="bl-row" href="/blog/2026/compile-steghide-for-macOS-10.15.7-Catalina/">
+                                    <span class="bl-row-title">Compiled 「steghide」 for macOS 10.15.7/Catalina</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">编译</span><span class="bl-token">CTF</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2026/02/5</span>
+                                </a>
+                                <p class="bl-row-excerpt">1. 安装 libmcrypt 库 # 下载源码包 curl -LO https://downloads.sourceforge.net/project/mcrypt/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                </ol>
+
                 
-                <nav class="pagination">
-                    
-                    <span>第 1 页 / 共 27 页</span>
-                    
-                        <a href="/blog/page/2/" class="btn btn-primary">下一页</a>
-                    
-                </nav>
+            </section>
+        
             
-        </div><!--/col-lg-9 -->
-        <div class="sticky limit-sticky flex flex-column"><!-- notice style & markup start -->
+            
+
+            <section class="bl-year is-collapsed" id="y2025" data-rest="4">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2025</span>
+                    <span class="bl-year-count">12 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|自动化测试|PYTHON|ANDROID安全|移动应用渗透测试|">
+                                <a class="bl-row" href="/blog/2025/CTFKits-Automated-Testing-Framework-Analysis/">
+                                    <span class="bl-row-title">「Android安全」:CTFKits Android自动化渗透测试框架分析</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">自动化测试</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/09/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">CTFKits Android测试框架概述 CTFKits 是一个功能强大的自动化安全测试框架，专为 Android 应用渗透测试设计。该框架采用模块化架构，支持多种测试模式，包括应用组件分析、权限检查、网络通信监控、存储安全等功能。从 …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|ANDROID 安全|网络扫描|流量分析|移动应用安全|FRIDA|">
+                                <a class="bl-row" href="/blog/2025/Multi-threaded-Network-Scanner-Implementation/">
+                                    <span class="bl-row-title">「Android安全」:Android 网络扫描器实现：移动应用流量分析与漏洞检测</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Android 安全</span><span class="bl-token">网络扫描</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/09/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">概述 在 Android 应用安全测试中，网络流量分析是一个关键环节。本文将深入探讨基于 Python 的 Android 网络扫描器实现，重点关注如何通过多线程技术实现高效的移动应用网络流量分析和漏洞检测。从 Android 渗透测试自…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|PYTHON|ANDROID安全|异常处理|代码优化|">
+                                <a class="bl-row" href="/blog/2025/Python-Exception-Handling-Stability-Optimization/">
+                                    <span class="bl-row-title">「Android安全」:Android应用测试中的异常处理与稳定性优化</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Python</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/09/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">Android 应用测试异常处理概述 在 Android 应用安全测试中，异常处理是确保测试工具稳定性和可靠性的关键技术。通过对 CTFKits Android 测试模块的优化实践，我们深入探讨了如何构建健壮的异常处理机制，避免测试过程中…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|ANDROID 渗透测试|会话劫持|日志分析|移动安全|FRIDA|">
+                                <a class="bl-row" href="/blog/2025/Session-Logging-System-Implementation/">
+                                    <span class="bl-row-title">「Android安全」:Android 渗透测试中的会话劫持与日志分析技术</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Android 渗透测试</span><span class="bl-token">会话劫持</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/09/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">概述 在 Android 渗透测试过程中，会话劫持是一种重要的攻击技术，通过拦截和分析应用程序的会话数据，可以发现潜在的安全漏洞。本文将深入探讨 Android 应用中的会话管理机制、会话劫持技术以及相关的日志分析方法，帮助安全研究人员更…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|YAML|POC 框架|ANDROID 安全|漏洞验证|移动应用测试|">
+                                <a class="bl-row" href="/blog/2025/YAML-Configuration-Driven-POC-Framework/">
+                                    <span class="bl-row-title">「Android安全」:YAML 配置驱动的 Android POC 框架设计</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">YAML</span><span class="bl-token">POC 框架</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/09/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">概述 在 Android 应用安全测试中，POC（Proof of Concept）框架是验证漏洞存在性的重要工具。本文将深入分析基于 YAML 配置驱动的 Android POC 框架设计，探讨如何通过声明式配置实现灵活、可扩展的移动应…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|开发环境|">
+                                <a class="bl-row" href="/blog/2025/Android-Development-Environment-Setup/">
+                                    <span class="bl-row-title">「安卓」:Android开发环境配置与常见问题解决</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/06/12</span>
+                                </a>
+                                <p class="bl-row-excerpt">Android开发环境概述 Android开发环境的搭建是进行Android逆向分析的基础，包括Android SDK、NDK、各种构建工具以及模拟器的配置。本文将详细介绍环境搭建过程中的常见问题及解决方案。 一、Android SDK配…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|MAGISK|">
+                                <a class="bl-row" href="/blog/2025/Android-Magisk-Root-Management/">
+                                    <span class="bl-row-title">「安卓」:Magisk Root管理与模块系统</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/06/12</span>
+                                </a>
+                                <p class="bl-row-excerpt">Magisk简介 Magisk是一套开源的Android自定义工具，支持Android 5.0以上版本。它提供了root权限管理、boot镜像修改、以及模块系统等功能。与传统的SuperSU不同，Magisk采用了”Systemless”…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|安全测试|">
+                                <a class="bl-row" href="/blog/2025/Android-Security-Testing-Tools/">
+                                    <span class="bl-row-title">「安卓」:Android安全测试工具集与实战应用</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/06/12</span>
+                                </a>
+                                <p class="bl-row-excerpt">Android安全测试工具概述 Android安全测试涉及多个层面，包括静态分析、动态分析、网络流量分析、以及各种绕过技术。本文将介绍常用的Android安全测试工具及其配置使用方法。 一、静态分析工具 1.1 APKTool - APK…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|XPOSED|">
+                                <a class="bl-row" href="/blog/2025/Android-Xposed-Framework-Setup/">
+                                    <span class="bl-row-title">「安卓」:Xposed框架安装与模块开发</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/06/12</span>
+                                </a>
+                                <p class="bl-row-excerpt">Xposed框架简介 Xposed框架是Android平台上最强大的Hook框架之一，它允许在不修改APK的情况下影响程序运行，通过替换/system/bin/app_process程序控制zygote进程，使得app_process在启…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|ANDROID|FRIDA|">
+                                <a class="bl-row" href="/blog/2025/Android-Frida-Learning/">
+                                    <span class="bl-row-title">AndroidFRIDA脚本系列</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Android</span><span class="bl-token">FRIDA</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/03/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">FRIDA 脚本系列（一）入门篇：在安卓8.1上 dump 蓝牙接口和实例 0x01.FRIDA 是啥？为啥这么火？ 0x02.FRIDA 脚本的概念 0x03. 简单脚本一：枚举所有的类 0x04. 简单脚本二：定位目标类并打印类的实例…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|ANDROID|SSLPROXY|BURPSUITE|">
+                                <a class="bl-row" href="/blog/2025/Android-SSLProxy/">
+                                    <span class="bl-row-title">AndroidSSLProxy配置</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Android</span><span class="bl-token">SSLProxy</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/03/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">Android导入burpsuite证书后拦截https请求显示服务器证书有效期太长 1. 说明 在对android手机渗透测试时，会经常使用拦截工具拦截请求报文，其中burpsuite是比较常用的安全工具，针对Android手机配置bu…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|ANDROID|">
+                                <a class="bl-row" href="/blog/2025/Android-reverseLearing/">
+                                    <span class="bl-row-title">Android逆向学习</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Android</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2025/03/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">Android逆向学习笔记 1. Android逆向学习 基础知识 Davlik Android OS的虚拟机，Dalvik基于寄存器，Java VM基于栈，二者明显区别。Davlik专属文件执行格式dex，比Java JVM运行快，内存…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                </ol>
+
+                
+                    <button class="bl-more" type="button">展开其余 4 篇</button>
+                
+            </section>
+        
+            
+            
+
+            <section class="bl-year" id="y2024" data-rest="-7">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2024</span>
+                    <span class="bl-year-count">1 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|XZ|SUPPLY CHAIN POISONING|">
+                                <a class="bl-row" href="/blog/2024/Upgrade-Your-XZ-Version/">
+                                    <span class="bl-row-title">「macOS」更新XZ | Upgrade Your XZ Version</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">XZ</span><span class="bl-token">Supply Chain Poisoning</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2024/07/18</span>
+                                </a>
+                                <p class="bl-row-excerpt">5.6.2 (2024-05-29) https://github.com/tukaani-project/xz/releases/tag/v5.6.2 change log Remove the backdoor (CVE-2024-3…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                </ol>
+
+                
+            </section>
+        
+            
+            
+
+            <section class="bl-year" id="y2022" data-rest="0">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2022</span>
+                    <span class="bl-year-count">8 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|MACOS13|OBS|">
+                                <a class="bl-row" href="/blog/2022/Record-Sounds-in-macOS13-by-OBS/">
+                                    <span class="bl-row-title">「OBS on MacOS13」:（悠雅de）录制桌面声音</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">MacOS13</span><span class="bl-token">OBS</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2022/12/13</span>
+                                </a>
+                                <p class="bl-row-excerpt">解决问题：使用命令打开OBS后存在终端。 添加OBS声音 目前使用的MacOS13，由于新版系统权限问题， OBS无法自动取得桌面声音，只能依靠第三方软件1 我这里用的是iShowU，参考1中使用的是soundflower，应该操作都差不…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|DEVELOPMENT|JEKYLL|CSS|JAVASCRIPT|">
+                                <a class="bl-row" href="/blog/2022/Jekyll-devOps-how-to-add-vistor-and-times-II/">
+                                    <span class="bl-row-title">「Jekyll开发美化」:如何添加访客次数 II（以翻页钟样式为例）</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Development</span><span class="bl-token">Jekyll</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2022/11/21</span>
+                                </a>
+                                <p class="bl-row-excerpt">在上一篇文章中《「Jekyll开发美化」:如何添加访客次数 I》 我们已经向您介绍了如何获得访客次数，这一篇我们将会把这些数据「悠雅」地利用起来，效果如下： 如果您不清楚如何获得访客，可以移步上面的「如何添加访客次数 I」链接。 技术栈 …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|DEVELOPMENT|JEKYLL|GA|SUPERPROXY|">
+                                <a class="bl-row" href="/blog/2022/Jekyll-devOps-how-to-add-vistor-and-times-I/">
+                                    <span class="bl-row-title">「Jekyll开发美化」:如何添加访客次数 I</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Development</span><span class="bl-token">Jekyll</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2022/11/18</span>
+                                </a>
+                                <p class="bl-row-excerpt">我们已经迫不及待地向您介绍这些”过时的技术”： 大致思路1： 通过Google App Engine搭建superProxy, 开启其GA权限; 设置对应查询query以及更新频率; 获取json结果生成地址; 通过js请求获取json数…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|CTF|WRITEUP|">
+                                <a class="bl-row" href="/blog/2022/Provincial-Communication-and-Internet-Industry-Vocational-Skills-Competition/">
+                                    <span class="bl-row-title">2022年全省通信和互联网行业职业技能竞赛 WriteUp</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">CTF</span><span class="bl-token">WriteUp</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2022/11/4</span>
+                                </a>
+                                <p class="bl-row-excerpt"># 1.Web PHP serialize 反序列化考点；题意： 定义了两个class，class A是去找传入进来的文件位置并做if存在判断，过程中对$filepath做base64解码； class A{ public $files;…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|CVE|信息搜集|VULNERABILITY|">
+                                <a class="bl-row" href="/blog/2022/ruoyi-vuln-summary/">
+                                    <span class="bl-row-title">::若依:: vulnerability summary</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">CVE</span><span class="bl-token">信息搜集</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2024/04/29">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2022/10/8</span>
+                                </a>
+                                <p class="bl-row-excerpt">SQL inject sqli-1 /prod-api/system/user/list?pageSize=&amp;params%5bdataScope%5d=and%20extractvalue(1,concat(0x7e,(sele…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|CTF|">
+                                <a class="bl-row" href="/blog/2022/ICT-network-security-CTF/">
+                                    <span class="bl-row-title">ICT network security CTF 2022 walkthrough</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">CTF</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2022/10/21">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2022/09/30</span>
+                                </a>
+                                <p class="bl-row-excerpt">Misc 奇怪的AES 题目代码 from Crypto.Cipher import AES def f(x): return (x-2)**3 def fd(x): return 3*((x-2)**2) def newtonMetho…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|CTF|">
+                                <a class="bl-row" href="/blog/2022/Industrial-Internet-CTF-2022/">
+                                    <span class="bl-row-title">Industrial Internet CTF 2022 walkthrough</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">CTF</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2022/09/25</span>
+                                </a>
+                                <p class="bl-row-excerpt">2022 工业互联网 CTF 一道WEB； # 0x01、考点 file_get_content fuzzing内容文件读取； $_GET型include_once本地文件包含。 # 1x01、绕过 给出的url主页面有一个链接指向到re…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|">
+                                <a class="bl-row" href="/blog/2022/mongoDB-unauth-pentest-walkthrough/">
+                                    <span class="bl-row-title">未授权MongoDB：鸿门宴？</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2022/09/20">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2022/04/5</span>
+                                </a>
+                                <p class="bl-row-excerpt">记一次自己菜鸟的模样 渗透中发现一个mongoDB的端口，尝试连上去后发现什么数据都读不到，诚惶诚恐，越往下越感觉和MysqlD Server伪造读取文件的现象接近，乃大恐； 战战兢兢 如履薄冰，无奈默默打开wireshark，重新连接一…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                </ol>
+
+                
+            </section>
+        
+            
+            
+
+            <section class="bl-year is-collapsed" id="y2021" data-rest="1">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2021</span>
+                    <span class="bl-year-count">9 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|GOLANG|FRP|NAT|">
+                                <a class="bl-row" href="/blog/2021/FRP-Based-On-Golang/">
+                                    <span class="bl-row-title">FRP Based On Golang</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Golang</span><span class="bl-token">FRP</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2026/08/26">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/11/23</span>
+                                </a>
+                                <p class="bl-row-excerpt">FRP Based On Golang frp 是一个专注于内网穿透的高性能的反向代理应用，支持 TCP、UDP、HTTP、HTTPS等多种协议。可以将内网服务以安全、便捷的方式通过具有公网 IP 节点的中转暴露到公网。 FRP 介绍 通…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|GITHUB ACTIONS|">
+                                <a class="bl-row" href="/blog/2021/Feelings-with-using-Github-Action/">
+                                    <span class="bl-row-title">用Github Actions有感</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Github Actions</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2022/09/27">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/11/15</span>
+                                </a>
+                                <p class="bl-row-excerpt">自律的代码 Github Actions Q：如何让我们在网络上（Github）看起来很勤快/自律？ A：使用Github Actions（滑稽） on: push: pull_request: schedule: # 换算为北京时间，加…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|GITHUB ACTION|">
+                                <a class="bl-row" href="/blog/2021/memorandum-todo/">
+                                    <span class="bl-row-title">备忘录</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Github Action</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/11/15">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/10/26</span>
+                                </a>
+                                <p class="bl-row-excerpt">博客的自动化同步问题 当前重中之重在与对于博客的自动化同步问题的解决，那么自然需要对当下博客同步进行分析； 当下同步流程问题 B4xinSynchronize同步对应仓库 bin4xin.github.io =&gt;git push&g…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|CLOUD|">
+                                <a class="bl-row" href="/blog/2021/The-boundary-between-public-cloud-and-private-cloud/">
+                                    <span class="bl-row-title">浅谈实际生产业务中公有云和私有云的边界</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Cloud</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/11/11">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/10/24</span>
+                                </a>
+                                <p class="bl-row-excerpt">前言 我在WEB渗透的工作中常常会碰到这样的现象：很多企业单位在对自身的资产梳理往往都存在或多或少的问题，如： 问题 为什么产生？ 解决？ 备注 资产梳理有遗漏 企业单位部分边缘业务外包导致；业务生命周期逻辑存在缺陷导致无法闭环；技术人员…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2021/morse-code-ctf/">
+                                    <span class="bl-row-title">「CTF」:Morse编码与CTF中的常见编码题解</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/07/15">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/07/12</span>
+                                </a>
+                                <p class="bl-row-excerpt">CTF比赛中，编码类题目是最基础也是最常考的题型之一。本文记录Morse编码的原理与Python脚本实现，以及CTF中常见的编码类型汇总。 0x00 摩尔斯电码（Morse Code） 原理 摩尔斯电码是一种时通时断的信号代码，通过不同的…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|漏洞复现|笔记|">
+                                <a class="bl-row" href="/blog/2021/Realization-of-Openplc-simulation-communication-based-on-Modbus-protocol-and-KingView-I/">
+                                    <span class="bl-row-title">基于Modbus协议与KingView实现Openplc仿真通讯</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">漏洞复现</span><span class="bl-token">笔记</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/12/15">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/05/7</span>
+                                </a>
+                                <p class="bl-row-excerpt"># 仿真通讯靶场搭建 基于Modbus协议与KingView实现Openplc仿真通讯 - 通讯靶场网络示意图如下 # OpenPLC on Linux OpenPLC环境搭建 点击以了解OpenPLC $ mkdir ICWR &amp…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|">
+                                <a class="bl-row" href="/blog/2021/thereis-something2say/">
+                                    <span class="bl-row-title">辛丑·本命年 年后的一些思考</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2021/03/13</span>
+                                </a>
+                                <p class="bl-row-excerpt">过完年回合肥已经接近一个月之久了，今年是本命年，也希望自己能够能够比20年更加努力。回了公司就按照计划忙些有意义的： 一切正在有条不紊的进行着： 按照新年的规划，过来需要沉淀的便是Shiro框架。过完年回来就面临着护网，在20年靠着这个为…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|主动防御|信息搜集|">
+                                <a class="bl-row" href="/blog/2021/find-source-in-cyber/">
+                                    <span class="bl-row-title">CST 2021年 4月14日 星期三：一次朔源事件的记录</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">主动防御</span><span class="bl-token">信息搜集</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2021/03/13</span>
+                                </a>
+                                <p class="bl-row-excerpt">《Bin4xin：我的网安从业朔源事件记录》 零：起源 一日，某护网红队支撑群里发了一份朔源报告，鸦雀无声 甲方：小伙伴们接集团要求需对 WAF全流量平台 攻击ip进行朔源… 废佬：这…（甲方你真可爱） 领导1：溯源到攻击端信息是个新的领…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|反序列化|">
+                                <a class="bl-row" href="/blog/2021/yonyou-java-underser/">
+                                    <span class="bl-row-title">用友NC6.5java反序列化</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">反序列化</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/01/24">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2021/03/13</span>
+                                </a>
+                                <p class="bl-row-excerpt">零： 用友nc6.5反序列化依赖jar包 0x01：攻击java代码 import nc.bs.framework.common.NCLocator; import java.util.Properties; public class p…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                </ol>
+
+                
+                    <button class="bl-more" type="button">展开其余 1 篇</button>
+                
+            </section>
+        
+            
+            
+
+            <section class="bl-year is-collapsed" id="y2020" data-rest="23">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2020</span>
+                    <span class="bl-year-count">31 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/GainPower/walkthrough/">
+                                    <span class="bl-row-title">「vulnhub」：GainPower靶场渗透历程</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/12/8">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/12/2</span>
+                                </a>
+                                <p class="bl-row-excerpt">Vulnhub靶机练习，记录从信息收集到获取root权限的完整过程。靶机涉及SSH爆破、sudo提权、crontab利用、zip密码破解等多个知识点。 靶机信息 靶机名称：GainPower 难度：中等 目标：获取root权限 攻击机：K…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/php-depoly/">
+                                    <span class="bl-row-title">「PHP」:部署一揽子问题记录</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/11/28">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/11/25</span>
+                                </a>
+                                <p class="bl-row-excerpt">[Wed Nov 25 17:19:33.475439 2020] [php7:notice] [pid 11872] [client 10.211.55.2:53568] PHP Notice: Undefined index: ste…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|SRC|CVE|信息搜集|笔记|">
+                                <a class="bl-row" href="/blog/2020/spring-boot-vuln-summary/">
+                                    <span class="bl-row-title">不得不谈的：「Spring Boot」未授权渗透</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">src</span><span class="bl-token">CVE</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2022/10/8">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/09/25</span>
+                                </a>
+                                <p class="bl-row-excerpt">零：路由和版本 0x01：路由知识 Spring Boot 1.x 版本默认内置路由的根路径以 / 开始，2.x 则统一以 /actuator 开始 有些程序员会自定义 /manage、/management 或 项目相关名称 为根路径 …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|">
+                                <a class="bl-row" href="/blog/2020/thinking-about-net-Cyber-Security/">
+                                    <span class="bl-row-title">有关于网络安全行业的一些思考</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/09/25</span>
+                                </a>
+                                <p class="bl-row-excerpt">Under construction 在当今网络安全行业趋于商业化的时代，如何能够保持一颗赤忱之心： 当今网络安全之趋势，当在国家安全的大前提下： 教育行业应作为网络安全的”活水源头”，为这个年轻的行业输入足够的年轻血液，所以在此刻： 应…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|DOCKER|技巧|VULNHUB|笔记|">
+                                <a class="bl-row" href="/blog/2020/docker-vulnhub-problems/">
+                                    <span class="bl-row-title">「排错」：Docker启动vulnhub报错排错</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">docker</span><span class="bl-token">技巧</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/09/11</span>
+                                </a>
+                                <p class="bl-row-excerpt">最近在做靶场漏洞复现的时候发现了一个由web虚拟机和db虚拟机一起跑起来的联动靶场环境，下载完镜像后总是报错，思前想后都没办法，于是只能自己来解决问题，虽然结果令人大失所望，但是过程还是挺让人有成就感的，就记录了一下。 #docker启服…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|BASH|信息搜集|">
+                                <a class="bl-row" href="/blog/2020/vim-2-usage/">
+                                    <span class="bl-row-title">「技巧」：Linux & Unix Terminal小技巧</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">BASH</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/09/1</span>
+                                </a>
+                                <p class="bl-row-excerpt">grep grep -n "get_spg2lsf" -r ./ 在当前文件夹下查找包含get_spg2lsf字符串的文件 vim 快速删除 1、删除每行前10个字符： :%s/^.\{10\}// 其中，%表示所有行，s表示替换，”%s…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/Nexus/vuln-Cve/">
+                                    <span class="bl-row-title">「Src」：Nexus-Repository-Manager3 漏洞复现总结</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/08/25">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/08/23</span>
+                                </a>
+                                <p class="bl-row-excerpt">简单记录关于Nexus Repository Manager 3的POC代码，主要涉及OGNL注入导致的RCE漏洞。 POST /service/extdirect HTTP/1.1 Host: vuln_ip sUser-Agent: …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/Apache/vuln-Cve/">
+                                    <span class="bl-row-title">「漏洞复现」:Apache-Solr & ActiveMQ RCE漏洞复现</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/08/25">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/08/22</span>
+                                </a>
+                                <p class="bl-row-excerpt">本文记录Apache组件的两个RCE漏洞复现：Apache Solr Velocity模板注入RCE（CVE-2019-17558）和Apache ActiveMQ未授权访问漏洞。 0x00 Apache Solr Velocity模板注…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/json/vuln-Cve/">
+                                    <span class="bl-row-title">「漏洞复现」:Jackson反序列化漏洞利用总结</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/09/1">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/08/14</span>
+                                </a>
+                                <p class="bl-row-excerpt">Jackson是Java生态中最流行的JSON序列化/反序列化库之一。当目标使用了enableDefaultTyping()或@JsonTypeInfo注解时，攻击者可通过构造恶意JSON实现任意代码执行。本文记录Jackson反序列化漏…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/Confluence/vuln-Cve/">
+                                    <span class="bl-row-title">「Src」:Confluence漏洞复现总结</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/07/25">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/07/23</span>
+                                </a>
+                                <p class="bl-row-excerpt">0x00 Confluence未授权RCE (CVE-2019-3396) 影响版本：Confluence Server &amp; Data Center 6.6.0 ~ 6.6.13, 6.7.0 ~ 6.13.4, 6.14.0 ~…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/C-S/use/internet-Inside/">
+                                    <span class="bl-row-title">「CS」:内网渗透工具学习笔记</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/07/1">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/06/22</span>
+                                </a>
+                                <p class="bl-row-excerpt">内网渗透中，工具的使用只是手段，理解原理才是根本。本文记录在内网渗透场景下常用工具的使用方法与思路。 0x00 信息收集 进入内网后的第一件事：信息收集。 网络拓扑探测 # 获取当前主机网络信息 shell ipconfig /all s…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|安全工具|信息搜集|">
+                                <a class="bl-row" href="/blog/2020/usetools-in-linux(aq+awvs)-server/">
+                                    <span class="bl-row-title">「安全工具」:A-Web_Vuln_Scan和aq域名爆破工具</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">安全工具</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/06/21</span>
+                                </a>
+                                <p class="bl-row-excerpt">aq域名工具 此处仅仅对于aq工具的报错进行部分记录，若存在无法解决的问题可以自行查询其他师傅的文章。 gem换源 gem安装软件之前一定要换源； gem sources --add https://gems.ruby-china.com…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|FUZZ|信息搜集|">
+                                <a class="bl-row" href="/blog/2020/learn-to-fuzz/">
+                                    <span class="bl-row-title">「Fuzz」:浅谈一些模糊匹配搜集信息的技巧</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">fuzz</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/06/10</span>
+                                </a>
+                                <p class="bl-row-excerpt">写在文前： 我们在web攻防期间有很多时候有一种感觉：那就是遇到rce漏洞时，bp放包的时候有一种隐隐的感觉，有的时候bp的反包字节大小莫名其妙的怪异，有经验的老师傅就索性直接跑RCE的fuzz字典，所以本篇就日常记录一些有关于web攻防…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|VULNHUB|内网|信息搜集|">
+                                <a class="bl-row" href="/blog/2020/inside-internet-walk-through/">
+                                    <span class="bl-row-title">「信息搜集」:漫谈一些在内网的信息搜集技巧</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">vulnhub</span><span class="bl-token">内网</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/03/19">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/06/8</span>
+                                </a>
+                                <p class="bl-row-excerpt">经历过几次HW行动，每次HW都运气较好可以拿到服务器，于是每次公司的内网渗透的任务就交给我，记录一下对于内网的信息搜集过程，以及在此过程中我自己所积累的小技巧。 2021年 3月19日 星期五 16时37分27秒 CST更新 重构了部分小…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|VULNHUB|漏洞复现|排错|笔记|">
+                                <a class="bl-row" href="/blog/2020/howto-use-docker-elegantly/">
+                                    <span class="bl-row-title">「Docker」:use docker elegant:)</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">vulnhub</span><span class="bl-token">漏洞复现</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/27</span>
+                                </a>
+                                <p class="bl-row-excerpt">网上有很多关于vulhub的docker构建教程，就不重复造轮子了。记录一些日常使用dokcer遇到的问题 docker常用 连接重置 Burp Suite Professional Error Connection reset 当前无法…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|VULNHUB|漏洞复现|CVE|笔记|">
+                                <a class="bl-row" href="/blog/2020/structs-2-vuln-poc/">
+                                    <span class="bl-row-title">「Struts2」:Apache-Struts2框架漏洞复现</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">vulnhub</span><span class="bl-token">漏洞复现</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/26</span>
+                                </a>
+                                <p class="bl-row-excerpt">s2-001 struts2-001该漏洞因为用户提交表单数据并且验证失败时，后端会将用户之前提交的参数值使用OGNL表达式%{value}进行解析，然后重新填充到对应的表单数据中。 例如注册或登录页面，提交失败后端一般会默认返回之前提交…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/SQL/SHELL/">
+                                    <span class="bl-row-title">「SQL注入」:MSSQL-SHELL后利用笔记</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/06/1">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/05/20</span>
+                                </a>
+                                <p class="bl-row-excerpt">拿到SQL注入点后如何进一步利用？本文记录在MSSQL环境下通过sqlmap获取sql-shell后的常见操作，包括信息收集、权限判断、xp_cmdshell执行命令、以及os-shell的使用。 0x00 sqlmap基础注入 # 获取…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|BASH|笔记|">
+                                <a class="bl-row" href="/blog/2020/how-to-get-TTY-terminal-in-linux/">
+                                    <span class="bl-row-title">「BASH」:谈谈完全交互式的终端</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">BASH</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/20</span>
+                                </a>
+                                <p class="bl-row-excerpt">写在前面，本方法适用于在反弹shell后把shell提升为完全交互式shell，也是自己实战了一段时间后摸索出来的，记一下笔记 完美的交互式shell python $ python -c "import pty; pty.spawn('…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|漏洞复现|笔记|VULNHUB|SQL-INJECT|">
+                                <a class="bl-row" href="/blog/2020/fastjson-Deserialization-poc/">
+                                    <span class="bl-row-title">「fastjson」:浅谈json的反序列化</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">漏洞复现</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/19</span>
+                                </a>
+                                <p class="bl-row-excerpt">fastjson指纹特征 访问页面，查看反包是一个指定的json格式的数据。请求包： GET / HTTP/1.1 Host: underattack-host:8090 Cache-Control: max-age=0 DNT: 1 U…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/shiro/Deser/">
+                                    <span class="bl-row-title">「Shiro」:Apache-Shiro反序列化漏洞利用整理</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/07/3">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/05/18</span>
+                                </a>
+                                <p class="bl-row-excerpt">漏洞特征： 返回包的Set-Cookie中包含rememberMe=deleteMe Apache Shiro版本 &lt;= 1.2.4 现在很多J2EE开发都会采用Shiro框架来做权限控制，框架的优势是出来了，当然就存在劣势——Sh…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|漏洞复现|笔记|DOCKER|CVE|">
+                                <a class="bl-row" href="/blog/2020/escape-docker-from-google-cloud_shell/">
+                                    <span class="bl-row-title">「DOCKER」:谈谈docker逃逸那点事</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">漏洞复现</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/17</span>
+                                </a>
+                                <p class="bl-row-excerpt">Google Cloud Shell Docker逃逸 sudo docker -H unix:///google/host/var/run/docker.sock pull alpine:latest Welcome to Cloud …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|">
+                                <a class="bl-row" href="/blog/2020/use-RootCloak-to-hidden-your-root/">
+                                    <span class="bl-row-title">「安卓」:使用rootCloak绕过root权限监测</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/15</span>
+                                </a>
+                                <p class="bl-row-excerpt">gradle打包 https://blog.csdn.net/EthanCo/article/details/52064044 https://www.kutu66.com/GitHub/article_105897 https://ji…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|WEB|笔记|渗透|">
+                                <a class="bl-row" href="/blog/2020/wsdl-sql-inject-recurrent/">
+                                    <span class="bl-row-title">「渗透」:SQL注入新姿势:)</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Web</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/05/15</span>
+                                </a>
+                                <p class="bl-row-excerpt">由于一些机缘巧合，发现了一些SQL注入的新姿势，记录一下； 记录就是一个简单的练手记录，感觉非常有意思； 目标确定 在shodan、fofa上搜asmx，找到疑似存在wsdl注入的站，大概的是这样的：http://vuln_ip:8081…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|DOCKER|WEB|渗透|">
+                                <a class="bl-row" href="/blog/2020/docker-reverse-shell-by-one/">
+                                    <span class="bl-row-title">「渗透」:一句话反弹docker-shell</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">docker</span><span class="bl-token">Web</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/04/27</span>
+                                </a>
+                                <p class="bl-row-excerpt">一句话木马反弹shell 前提：现在情况是已经上传了一句话木马，可以执行命令如：ls,pwd,whoami等； 问题在于，不管用python、bash还是perl都反弹不了（如下），偷不了懒，就上msf把。 http://target-i…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|PYTHON|TERMINAL|">
+                                <a class="bl-row" href="/blog/2020/pip-unknown-encoding/">
+                                    <span class="bl-row-title">「Terminal」:pip报错'unkown-encoding'</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">python</span><span class="bl-token">Terminal</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/04/1</span>
+                                </a>
+                                <p class="bl-row-excerpt">可怖的unkown encoding. 自从修改了windows终端的编码格式后，就出了各种问题，几乎在终端上执行的软件都运行不了，提示LookupError: unknown encoding: cp65001，如下报错。 C:\Use…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/sk_learn/record/">
+                                    <span class="bl-row-title">「Python」:pip环境配置与换源记录</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/02/25">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/02/21</span>
+                                </a>
+                                <p class="bl-row-excerpt">0x00 pip的环境问题 在安装scikit-learn等科学计算包时，经常会遇到下载超时或依赖冲突的问题。以下记录常见解决方案。 0x01 pip-timeout 设置default-timeout参数避免下载超时： 安装scikit…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|安全工具|WEB|">
+                                <a class="bl-row" href="/blog/2020/GyoiThon-scanner/">
+                                    <span class="bl-row-title">「资产扫描」:Let's GyoiThon !</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">安全工具</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/01/21</span>
+                                </a>
+                                <p class="bl-row-excerpt">title:GyoiThon Scanner 1 下载依赖项 下载源文件后，进入文件夹路径，根据python的依赖进行安装，即requirements.txt文件： PS G:\GyoiThon&gt; pip install -r re…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|MAVEN|WEB|">
+                                <a class="bl-row" href="/blog/2020/maven-build-javapro/">
+                                    <span class="bl-row-title">Maven构建项目相关一揽子知识</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Maven</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/08/26">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/01/19</span>
+                                </a>
+                                <p class="bl-row-excerpt">2020/01/21更新； Thu, 26 Aug 2021 14:50:02 +0800再次更新； 序 本文主要是对于在漏洞复现犹其是Maven poc项目代码的部分个人总结 师傅最近让我看freebuf上一篇关于jeeplus代码审计…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/maven/build/mavaProject/">
+                                    <span class="bl-row-title">「搬运工笔记」:Maven构建Java Web项目实操</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2020/01/19">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2020/01/9</span>
+                                </a>
+                                <p class="bl-row-excerpt">前面写了一篇关于Maven构建项目相关一揽子知识，侧重于各种常见报错的排查和pom.xml的配置。本文作为补充，从实操角度记录一次完整的Maven Web项目构建过程。 环境准备 # JDK版本确认 java -version # ope…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2020/vulnhub-me-and-myGirlfriend/">
+                                    <span class="bl-row-title">「渗透」：vulnhub-me-and-myGirlfriend</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/01/8</span>
+                                </a>
+                                <p class="bl-row-excerpt">Vulnhub靶机练习，涉及Web IP限制绕过、参数泄露、SSH爆破、信息收集与提权。靶机名称me-and-myGirlfriend，难度中等。 0x00 嗅探靶机 nmap开路 首先扫描内网识别靶机IP，通过MAC地址后缀Oracle…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|代码审计|笔记|">
+                                <a class="bl-row" href="/blog/2020/fortify-error-no-rules-file-found/">
+                                    <span class="bl-row-title">「笔记」：fortify-error-no-rules-file-found</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">代码审计</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2020/01/7</span>
+                                </a>
+                                <p class="bl-row-excerpt">最近在接触代码审计的活儿。碰到了一些问题，随手记录下来； 错误描述：当fortify开始java代码分析时，报错No rules files found; 1.错误描述 谷歌一波关键词[error]: No rules files fou…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                </ol>
+
+                
+                    <button class="bl-more" type="button">展开其余 23 篇</button>
+                
+            </section>
+        
+            
+            
+
+            <section class="bl-year is-collapsed" id="y2019" data-rest="9">
+                <header class="bl-year-head">
+                    <span class="bl-year-num">2019</span>
+                    <span class="bl-year-count">17 篇</span>
+                </header>
+
+                <ol class="bl-list">
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|">
+                                <a class="bl-row" href="/blog/2019/scrcpy-android-in-linux/">
+                                    <span class="bl-row-title">「scrcpy」:Linux中优秀的投屏软件～</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2022/03/30">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2019/12/31</span>
+                                </a>
+                                <p class="bl-row-excerpt">macOS 2022/03/30/17:13:08 添加macOS用法 用scrcpy主要是因为开源且干净，先上效果图。 安装也很简单： brew install scrcpy 不过当时我一直报错： Error: python@3.9: …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|安全工具|渗透|笔记|">
+                                <a class="bl-row" href="/blog/2019/shell-reserve-back/">
+                                    <span class="bl-row-title">「笔记」：反弹shell的几种方法</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">安全工具</span><span class="bl-token">渗透</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/12/30</span>
+                                </a>
+                                <p class="bl-row-excerpt">记录：关于bash shell的反弹:)随笔记 假定环境： kali被攻击机器；ip:192.168.3.32 iZj6cgn7odv59wmjjhe6zwZ攻击机；ip:47.52.233.92 1.bash root@kali:/# …</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2019/HOOK/BY/FRIDA/">
+                                    <span class="bl-row-title">「安卓渗透」:HOOK-Frida原理详解</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/12/26</span>
+                                </a>
+                                <p class="bl-row-excerpt">在安卓安全测试中，Hook技术是最核心的动态分析手段。本文梳理Hook技术的基本原理，重点介绍Frida框架的使用方式。 0x00 Hook技术概述 Hook技术是指在Android上进行的跨进程操作，主要分为三个层次： Native层H…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|WEB|WAF|">
+                                <a class="bl-row" href="/blog/2019/modsec-test/">
+                                    <span class="bl-row-title">Mod-Security：有关「WAF」的爱恨情仇</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Web</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2022/10/20">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2019/12/25</span>
+                                </a>
+                                <p class="bl-row-excerpt">添加于2021/02/05 “朝花夕拾” 这篇与WAF相关《技 术》博客其实没有多少技术含量，只是当时刚刚接触到WAF，感觉非常的新鲜然后有了这篇博客，其实当时连LINUX基础常识都还不是非常的了解， 年少轻狂的来配置WAF肯定无法成功；…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|渗透|">
+                                <a class="bl-row" href="/blog/2019/android-drozer-scan/">
+                                    <span class="bl-row-title">「安卓渗透」:Amazing drozer Scanning frame</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/12/18</span>
+                                </a>
+                                <p class="bl-row-excerpt">直接上链接，不多bb。有空写实战：） 参考文档：安卓渗透框架－Drozer架构浅析–架构组成和自定义模块 一、drozer运行概述 跟Frida-Hook框架运行模式差不多，均为C/S模式。 1）移动端：drozer-agent启动pc-…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|ANDROID REVERSE|渗透|">
+                                <a class="bl-row" href="/blog/2019/android-hook/">
+                                    <span class="bl-row-title">「安卓渗透」： Let's hook APK with frida～</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">Android Reverse</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/12/15</span>
+                                </a>
+                                <p class="bl-row-excerpt">忙里偷闲，本文是记录Hook-Frida框架，如何使用Frida注入代码，做到对安卓apk进行代码hook注入。 Frida框架准备 1.frida框架安装 frida框架为C/S模式，即客户端、服务端模式： 1）一部分是运行在客户端上的…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|WEB|排错|笔记|">
+                                <a class="bl-row" href="/blog/2019/nginx-http2https/">
+                                    <span class="bl-row-title">NGINX笔记：http升级https协议</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Web</span><span class="bl-token">排错</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/12/7</span>
+                                </a>
+                                <p class="bl-row-excerpt">窈窕HTTPS，正是TCP的好逑； how to used http to https with nginx? Is’s sounds fantastic! 其实证书早就颁发下来了，一直配置配不成功（小声bb）。纪念一下，2019-12-…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|WEB|笔记|技巧|排错|">
+                                <a class="bl-row" href="/blog/2019/php-with-nginx-error/">
+                                    <span class="bl-row-title">「排错」：php-fpm解析404-not found</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Web</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/12/4</span>
+                                </a>
+                                <p class="bl-row-excerpt">php+nginx解析错误，报错404-Not Found 前言 容器内是自己写的个人博客，处于安全考虑用的是静态页面博客。但是由于公网维护博客较为困难，加上之前用的开源存储云服务项目，那么就需要php来解析，所以打算试一试能不能「ngi…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|渗透|ANDROID REVERSE|">
+                                <a class="bl-row" href="/blog/2019/android-debug-brige/">
+                                    <span class="bl-row-title">「安卓渗透」：天之骄子ADB</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">渗透</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/11/30</span>
+                                </a>
+                                <p class="bl-row-excerpt">adb简介 adb（Android Debug Bridge）Android调试桥是一种功能多样的命令行工具，可让设备之间（PC端和移动端）进行通信。 adb 命令便于执行各种设备操作（例如安装和调试应用），并提供对 Unix Shell…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="||">
+                                <a class="bl-row" href="/blog/2019/android/reversr/blog/">
+                                    <span class="bl-row-title">「安卓渗透」：总览</span>
+                                    <span class="bl-row-tags">
+                                        
+                                        <span class="bl-token bl-token--upd" title="最后更新 2019/12/15">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2019/11/30</span>
+                                </a>
+                                <p class="bl-row-excerpt">最近在学安卓渗透，遂记录下相关知识点和一些没有弄明白的知识点。持续更新。 前言 接触了一些安卓渗透的项目，根据不同安全公司内部的要求，规定对于安卓渗透技术的基本原则、工作方式；且使用不同的、对外的商业渗透测试。综述包括如下： 代码、程序安…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|WEB|技巧|">
+                                <a class="bl-row" href="/blog/2019/nginx-with-jekyll-site/">
+                                    <span class="bl-row-title">多子域：JEKYLL优雅地部署于NGINX</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Web</span><span class="bl-token">技巧</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2021/06/27">↻</span>
+                                    </span>
+                                    <span class="bl-row-date">2019/11/22</span>
+                                </a>
+                                <p class="bl-row-excerpt">本文主要介绍服务端的Jekyll站点部署方法，以及相关的一揽子问题及解决方案； 于 2021年 6月27日 星期日 20时19分07秒 CST修改，个人建议 优雅地使用： 阐述Jekyll的工作问题； 解决多子域问题：nginx配置文件，…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|安全工具|主动防御|">
+                                <a class="bl-row" href="/blog/2019/dokcer-t-pot/">
+                                    <span class="bl-row-title">Docker环境下T-pot蜜罐部署记录</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">安全工具</span><span class="bl-token">主动防御</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/11/21</span>
+                                </a>
+                                <p class="bl-row-excerpt">摘要:最近在网上冲浪看到一个开源蜜罐项目，看到是基于web的蜜罐项目，web页面是真好看。突发奇想正好手头有个公网ip，最近也在为论文数据来源发愁，索性来试试看。 先说结论，安装失败。本篇持续更新～（滑稽） 看介绍项目的帖子说，最新版T-…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|笔记|软件移植|">
+                                <a class="bl-row" href="/blog/2019/jekyll-in-linux/">
+                                    <span class="bl-row-title">「笔记」：Jekyll for linux.服务器部署历程</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">笔记</span><span class="bl-token">软件移植</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/11/18</span>
+                                </a>
+                                <p class="bl-row-excerpt">申明：背景图来自微博@胡歌，侵删～不过胡歌这么可爱应该不会介意的 第一个问题：这玩意儿是什么？通俗的来讲： Jekyll = web server + static blog + front end UI 如果你想拥有一个自己的博客但是苦…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|WEB|漏洞复现|渗透|VULNHUB|">
+                                <a class="bl-row" href="/blog/2019/minUv2-walkthrough/">
+                                    <span class="bl-row-title">「渗透」SVG的神秘力量：minUv2</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Web</span><span class="bl-token">漏洞复现</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/09/1</span>
+                                </a>
+                                <p class="bl-row-excerpt">categories: blog Web 漏洞复现 渗透 vulnhub 序言 hello,各位。最近闲来无事，工作之余偷偷用公司电脑测试入侵了一个linux靶机，遂记录下。（手动狗头） 这个靶机本身难度适中，复现了svg的代码执行漏洞且…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|安全工具|笔记|">
+                                <a class="bl-row" href="/blog/2019/findomain/">
+                                    <span class="bl-row-title">「FINDOMAIN」：跨平台子域名搜集工具</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">安全工具</span><span class="bl-token">笔记</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/09/1</span>
+                                </a>
+                                <p class="bl-row-excerpt">摘要:之前在暑假里申请注册了个云先知平台账号，平时没事闲（mo）着（yang）的（gong）时候当当土拨鼠挖挖洞。挖过的都懂，是一个类似于渗透测试的中心化平台。乙方公司有这个需求，通过这个平台发放任务，通过不同的漏洞等级【严重】-【高危】…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|软件移植|ARM|笔记|">
+                                <a class="bl-row" href="/blog/2019/Ubuntu-linux-with-arm/">
+                                    <span class="bl-row-title">「移植」Ubuntu With Arm公网存储容器搭建记录</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">软件移植</span><span class="bl-token">ARM</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/09/1</span>
+                                </a>
+                                <p class="bl-row-excerpt">声明：本文章首发于华为云鲲鹏社区，同步于作者个人博客:) 鲲鹏云服务器Ubuntu 18.04 64bit with ARM PHP+NGINX软链接演示 摘要：华为云社区的活动好多～最近领了个ARM云服务器。打算用服务器搭建一个云存储服…</p>
+                            </li>
+                        
+                    
+                        
+                        
+                            
+                            
+                            <li class="bl-item" data-tags="|WEB|漏洞复现|渗透|VULNHUB|">
+                                <a class="bl-row" href="/blog/2019/PumpkinRaising-walkthrough/">
+                                    <span class="bl-row-title">「渗透」:PumpkinRaising-密码学的奥义</span>
+                                    <span class="bl-row-tags">
+                                        <span class="bl-token">Web</span><span class="bl-token">漏洞复现</span>
+                                        
+                                    </span>
+                                    <span class="bl-row-date">2019/07/15</span>
+                                </a>
+                                <p class="bl-row-excerpt">序言 hello,各位看官。最近忙里偷闲花了两天时间测试入侵了一个linux靶机，遂记录下。这个靶机我觉得挺适合刚入门的有一些基础的白帽子，对就是你！，大部分flag都是利用一些工具来获得。大佬看客笑看便是（手动狗头）。 整篇记录的都是小…</p>
+                            </li>
+                        
+                    
+                </ol>
+
+                
+                    <button class="bl-more" type="button">展开其余 9 篇</button>
+                
+            </section>
+        
+    </div>
+
+    <!-- ============ 侧栏 ============ -->
+    <div class="bl-side">
+        <!-- notice style & markup start -->
 <script>
-  function dismissNotice(id) {
-    const el = document.getElementById(id);
+  // target 可以是元素 id（单张卡片），也可以直接传元素
+  function dismissNotice(target) {
+    const el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
     el.classList.add('ntc-dismissing');
     el.addEventListener('animationend', () => el.remove(), { once: true });
   }
 </script>
 
-<!-- Notice Cards 循环列表 -->
-
+<!-- Notice Cards：整组当作一张海报卡（外层 .ntc-group，royal 配色），
+     内部仍然逐条渲染并保留原有玻璃质感；样式见 assets/css/style.scss 的 “Notice Group” -->
+<div class="ntc-group">
   
-  
-  
-  
-  
-  
+    
+    
+    
+    
+    
+    
 
-  <div id="note-card-互联网的记忆" class="js-notice">
-    <div class="ntc-card">
-      
-        <img src="https://image.isisy.com/images/2022/09/21/1500x500.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
-      
+    <div id="note-card-互联网的记忆" class="js-notice">
+      <div class="ntc-card">
+        
+          <img src="https://image.isisy.com/images/2022/09/21/1500x500.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
+        
 
-      <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice('note-card-互联网的记忆')">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
-        </svg>
-      </button>
-
-      
-        <img src="https://image.isisy.com/images/2022/09/21/16dbdb3a19ceccd723a6d61f6c167c2a_400x400.jpg" alt="" class="ntc-icon" />
-      
-
-      <p class="ntc-text">
-        自定义了一些「经典语录」进行ZSH的显示优化配置
-      </p>
-
-      <div class="ntc-actions">
-        <a href="/daily/2022/Memroy-Of-Internet-FromCHN-Bybin4xin/" class="ntc-btn" target="_blank" rel="noopener noreferrer">
-          查看详情
-          <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+        <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice(this.closest('.js-notice'))">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
           </svg>
-        </a>
+        </button>
+
+        
+          <img src="https://image.isisy.com/images/2022/09/21/16dbdb3a19ceccd723a6d61f6c167c2a_400x400.jpg" alt="" class="ntc-icon" />
+        
+
+        <p class="ntc-text">
+          自定义了一些「经典语录」进行ZSH的显示优化配置
+        </p>
+
+        <div class="ntc-actions">
+          <a href="/daily/2022/Memroy-Of-Internet-FromCHN-Bybin4xin/" class="ntc-btn" target="_blank" rel="noopener noreferrer">
+            查看详情
+            <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-
   
-  
-  
-  
-  
-  
+    
+    
+    
+    
+    
+    
 
-  <div id="note-card-Feed-xml" class="js-notice">
-    <div class="ntc-card">
-      
-        <img src="https://image.isisy.com/images/2022/06/27/arnold-francisca-f77Bh3inUpE-unsplash.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
-      
+    <div id="note-card-Feed-xml" class="js-notice">
+      <div class="ntc-card">
+        
+          <img src="https://image.isisy.com/images/2022/06/27/arnold-francisca-f77Bh3inUpE-unsplash.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
+        
 
-      <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice('note-card-Feed-xml')">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
-        </svg>
-      </button>
-
-      
-        <img src="/assets/img/svg/actions-documentation.svg" alt="" class="ntc-icon" />
-      
-
-      <p class="ntc-text">
-        将feed汇流于一处称为聚合（aggregation）
-      </p>
-
-      <div class="ntc-actions">
-        <a href="/feed.xml" class="ntc-btn" target="_blank" rel="noopener noreferrer">
-          查看详情
-          <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+        <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice(this.closest('.js-notice'))">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
           </svg>
-        </a>
+        </button>
+
+        
+          <img src="/assets/img/svg/actions-documentation.svg" alt="" class="ntc-icon" />
+        
+
+        <p class="ntc-text">
+          将feed汇流于一处称为聚合（aggregation）
+        </p>
+
+        <div class="ntc-actions">
+          <a href="/feed.xml" class="ntc-btn" target="_blank" rel="noopener noreferrer">
+            查看详情
+            <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-
   
-  
-  
-  
-  
-  
+    
+    
+    
+    
+    
+    
 
-  <div id="note-card-Github-Action" class="js-notice">
-    <div class="ntc-card">
-      
-        <img src="https://image.isisy.com/images/2022/06/27/bg.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
-      
+    <div id="note-card-Github-Action" class="js-notice">
+      <div class="ntc-card">
+        
+          <img src="https://image.isisy.com/images/2022/06/27/bg.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
+        
 
-      <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice('note-card-Github-Action')">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
-        </svg>
-      </button>
-
-      
-        <img src="/assets/img/svg/actions-icon-actions.svg" alt="" class="ntc-icon" />
-      
-
-      <p class="ntc-text">
-        实现从创意到生产的工作流程自动化
-      </p>
-
-      <div class="ntc-actions">
-        <a href="https://docs.github.com/cn/actions" class="ntc-btn" target="_blank" rel="noopener noreferrer">
-          查看详情
-          <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+        <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice(this.closest('.js-notice'))">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
           </svg>
-        </a>
+        </button>
+
+        
+          <img src="/assets/img/svg/actions-icon-actions.svg" alt="" class="ntc-icon" />
+        
+
+        <p class="ntc-text">
+          实现从创意到生产的工作流程自动化
+        </p>
+
+        <div class="ntc-actions">
+          <a href="https://docs.github.com/cn/actions" class="ntc-btn" target="_blank" rel="noopener noreferrer">
+            查看详情
+            <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
+  
+    
+    
+    
+    
+    
+    
+
+    <div id="note-card-Sentinel-Design" class="js-notice">
+      <div class="ntc-card">
+        
+          <img src="https://image.isisy.com/images/2026/12/15/image_9d68df2f.jpg" alt="" class="ntc-bg-img" aria-hidden="true" />
+        
+
+        <button type="button" class="ntc-close" aria-label="关闭通知" onclick="dismissNotice(this.closest('.js-notice'))">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"></path>
+          </svg>
+        </button>
+
+        
+          <img src="/assets/img/logo-small.svg" alt="" class="ntc-icon" />
+        
+
+        <p class="ntc-text">
+          站点设计基线：主色、四套大字报撞色、海报卡与时间线规范
+        </p>
+
+        <div class="ntc-actions">
+          <a href="/sentinel-design/" class="ntc-btn" target="_blank" rel="noopener noreferrer">
+            查看详情
+            <svg class="ntc-ext" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.75 1.75h-5v12.5h12.5v-5m0-4v-3.5h-3.5M8 8l5.5-5.5"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  
 </div>
-    </div><!--/row -->
-</div><!--/container -->
-<!-- 代码引用申明/code reference declaration:
-    article['categories'] show style capture from GitHub.
-    source code from:
-    - {@link https://github.com/orgs/github-community/discussions/categories/github-education}
-    - {@link https://github.githubassets.com/assets/github-4b5f4883df19.css}
--->
+
+<hr>
+        <div class="categories-help-card">
+            <h3 class="categories-help-title">帮助我们完善</h3>
+            <p class="categories-help-desc">内容由社区维护，欢迎提交反馈与贡献</p>
+            <a class="categories-help-link" href="https://github.com/Bin4xin/bin4xin.github.io/edit/main/blog/index.html" target="_blank">
+                编辑此页
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var wrap = document.querySelector('.bl-wrap');
+    if (!wrap) return;
+
+    var items    = [].slice.call(wrap.querySelectorAll('.bl-item'));
+    var sections = [].slice.call(wrap.querySelectorAll('.bl-year'));
+    var countEl  = wrap.querySelector('.bl-filter-count');
+
+    /* ---- 视图切换：列表 / 卡片 ---- */
+    var viewBtns = [].slice.call(wrap.querySelectorAll('[data-view-btn]'));
+    viewBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+            wrap.setAttribute('data-view', b.dataset.viewBtn);
+            viewBtns.forEach(function (x) {
+                var on = x === b;
+                x.classList.toggle('is-on', on);
+                x.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        });
+    });
+
+    /* ---- 标签：前 16 个 + 展开全部 ---- */
+    var moreTags = wrap.querySelector('.bl-tags-more');
+    if (moreTags) {
+        moreTags.addEventListener('click', function () {
+            var open = wrap.classList.toggle('is-tags-open');
+            moreTags.textContent = open ? '收起标签' : moreTags.dataset.label;
+        });
+    }
+
+    /* ---- 展开 / 收起 + 标签筛选 ---- */
+    wrap.addEventListener('click', function (e) {
+        var more = e.target.closest('.bl-more');
+        if (more) {
+            var sec = more.closest('.bl-year');
+            var collapsed = sec.classList.toggle('is-collapsed');
+            more.textContent = collapsed ? '展开其余 ' + sec.dataset.rest + ' 篇' : '收起';
+            return;
+        }
+
+        var chip = e.target.closest('.bl-chip');
+        if (!chip) return;
+        var tag = chip.dataset.tag;
+        wrap.querySelectorAll('.bl-chip').forEach(function (c) { c.classList.toggle('is-on', c === chip); });
+
+        if (tag === '*') {
+            wrap.classList.remove('is-filtering');
+            items.forEach(function (li) { li.hidden = false; });
+        } else {
+            wrap.classList.add('is-filtering');
+            var needle = '|' + tag + '|';
+            items.forEach(function (li) { li.hidden = li.dataset.tags.indexOf(needle) === -1; });
+        }
+
+        sections.forEach(function (sec) {
+            var n = sec.querySelectorAll('.bl-item:not([hidden])').length;
+            sec.hidden = n === 0;
+            var c = sec.querySelector('.bl-year-count');
+            if (c) c.textContent = n + ' 篇';
+        });
+
+        var shown = wrap.querySelectorAll('.bl-item:not([hidden])').length;
+        if (countEl) {
+            countEl.textContent = tag === '*'
+                ? '显示全部 ' + shown + ' 篇'
+                : '「' + chip.firstChild.textContent.trim() + '」共 ' + shown + ' 篇';
+        }
+    });
+})();
+</script>
+
                 <!-- footer style & markup start -->
 <style>
     :root {

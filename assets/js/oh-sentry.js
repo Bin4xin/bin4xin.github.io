@@ -20,6 +20,13 @@
         });
     });
 
+    
+    $(document).ready(function(){
+        $("#hidden-2-click-Sentinel-Design").click(function(){
+            $("diva-Sentinel-Design").hide();
+        });
+    });
+
 
  function keyThing(obj) {
     var index = -1;

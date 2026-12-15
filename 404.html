@@ -32,8 +32,9 @@
 
     <!-- Custom styles for this template -->
 <link href="/assets/css/style.css" rel="stylesheet">
-<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
-<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
+<link href="/assets/css/all.min.css" rel="stylesheet">
+<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
 <script src="/assets/js/jquery.min.js"></script>
@@ -49,7 +50,17 @@
 </head>
 
   <body>
-    <div role="navigation">
+    <script>
+      // 旧的博客分页地址 /blog/page/N/ 已并入单页 /blog/，直接跳回索引
+      (function () {
+        var base = '';
+        var p = location.pathname;
+        if (base && p.indexOf(base) === 0) p = p.slice(base.length);
+        if (/^\/blog\/page\/\d+(\/index\.html)?\/?$/.test(p)) location.replace(base + '/blog/');
+      })();
+    </script>
+    
+
     <nav class="sentinel-nav">
         <div class="sentinel-nav-inner">
           
@@ -95,12 +106,7 @@
                   </a>
                 </li>
                 <li class="sentinel-nav-item ">
-                  <a href="/daily/">
-                    <i class="fas fa-calendar"></i> Daily
-                  </a>
-                </li>
-                <li class="sentinel-nav-item ">
-                  <a href="/newest">
+                  <a href="/newest/">
                     <i class="fas fa-bolt"></i> Newest
                   </a>
                 </li>
@@ -131,7 +137,7 @@
 
         </div>
     </nav>
-</div>
+
 <script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');
@@ -150,7 +156,7 @@
       <div class="spacing hidden-xs"></div>
       <div class="container">
         <div class="row">
-        <div class="not-found">    <div class="not-found-bg"></div>    <div class="not-found-hint"><div class="not-found-code">            404. 谢谢你这么好看还来看我博客:D</div>        <span class="thuhidden">Oops!你来到了没有知识的荒原。</span>        </div><div class="not-found-text thuhidden"><strong>如果您认为这一定是出了什么问题，欢迎您前往<a href="https://github.com/Bin4xin/"><i class="fa fa-github"></i> 哨兵/issues</a>            提交<a href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,404&template=2-bug_report.yaml&title=_primaryindex/404.html&nbsp;© 哨兵 | SENTINEL SECURITY, LAB" id="new_issue_bug" target="_blank">错误报告</a></strong></div><div class="not-found-links"><a class="not-found-link" href="javascript:history.back()"><i class="fa fa-arrow-left"></i> 返回上一页</a></div></div>
+        <div class="not-found">    <div class="not-found-bg"></div>    <div class="not-found-hint"><div class="not-found-code">            404. 谢谢你这么好看还来看我博客:D</div>        <span class="thuhidden">Oops!你来到了没有知识的荒原。</span>        </div><div class="not-found-text thuhidden"><strong>如果您认为这一定是出了什么问题，欢迎您前往<a href="https://github.com/Bin4xin/"><i class="fab fa-github"></i> 哨兵/issues</a>            提交<a href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,404&template=2-bug_report.yaml&title=_primaryindex/404.html&nbsp;© 哨兵 | SENTINEL SECURITY, LAB" id="new_issue_bug" target="_blank">错误报告</a></strong></div><div class="not-found-links"><a class="not-found-link" href="javascript:history.back()"><i class="fa fa-arrow-left"></i> 返回上一页</a></div></div>
         </div>
       </div><!--/container -->
     </div><!--/mirrors -->

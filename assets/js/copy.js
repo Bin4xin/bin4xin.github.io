@@ -12,9 +12,12 @@ $(function(){
     }
     let all_width = $(document.body).outerWidth(true);
     if (all_width < 800) {
-        var classVal = document.getElementById("post-content").getAttribute("class");
-        classVal = classVal.replace("d-flex","");
-        document.getElementById("post-content").setAttribute("class", classVal );
+        // 部分页面（如 /newest/、/categories/）没有 #post-content，
+        // 这里做空值保护，避免整段 ready 回调抛错
+        var postContent = document.getElementById("post-content");
+        if (postContent && postContent.classList.contains("d-flex")) {
+            postContent.classList.remove("d-flex");
+        }
     }
 });
 function preCopy(obj) {

@@ -36,8 +36,9 @@
 
     <!-- Custom styles for this template -->
 <link href="/assets/css/style.css" rel="stylesheet">
-<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
-<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
+<link href="/assets/css/all.min.css" rel="stylesheet">
+<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
 <script src="/assets/js/jquery.min.js"></script>
@@ -53,7 +54,8 @@
 </head>
 
     <body>
-    <div role="navigation">
+    
+
     <nav class="sentinel-nav">
         <div class="sentinel-nav-inner">
           
@@ -99,12 +101,7 @@
                   </a>
                 </li>
                 <li class="sentinel-nav-item ">
-                  <a href="/daily/">
-                    <i class="fas fa-calendar"></i> Daily
-                  </a>
-                </li>
-                <li class="sentinel-nav-item ">
-                  <a href="/newest">
+                  <a href="/newest/">
                     <i class="fas fa-bolt"></i> Newest
                   </a>
                 </li>
@@ -135,7 +132,7 @@
 
         </div>
     </nav>
-</div>
+
 <script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');
@@ -1856,7 +1853,7 @@ jQuery(function($) {
         ],
         specialIcons: {
             // 'github.io': 'fa-github',
-            'github.com': 'fa-github'
+            'github.com': 'fab fa-github'
         }
     };
 

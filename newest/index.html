@@ -20,11 +20,11 @@
 
 <!-- Open Graph metadata -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="NEWEST | © 哨兵" />
+<meta property="og:title" content="NEWEST · DAILY | © 哨兵" />
 <meta property="og:description" content="本站由哨兵安全实验室支持创办" />
 <meta property="og:image" content="https://bin4xin.github.io/assets/img/logo-share.png" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
 <meta property="og:url" content="https://bin4xin.github.io/newest/" />
-<title> NEWEST | © 哨兵 | SENTINEL SECURITY, LAB</title>
+<title> NEWEST · DAILY | © 哨兵 | SENTINEL SECURITY, LAB</title>
 <link rel="stylesheet" href="/assets/css/cate-document.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
@@ -34,8 +34,9 @@
 
     <!-- Custom styles for this template -->
 <link href="/assets/css/style.css" rel="stylesheet">
-<link href="/assets/css/font-awesome.min.css" rel="stylesheet">
-<link href="/assets/css/font-awesome-v4-shims.min.css" rel="stylesheet">
+<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
+<link href="/assets/css/all.min.css" rel="stylesheet">
+<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
 <script src="/assets/js/jquery.min.js"></script>
@@ -52,7 +53,8 @@
 
     <body>
 
-                <div role="navigation">
+                
+
     <nav class="sentinel-nav">
         <div class="sentinel-nav-inner">
           
@@ -97,13 +99,8 @@
                     <i class="fas fa-layer-group"></i> Categories
                   </a>
                 </li>
-                <li class="sentinel-nav-item ">
-                  <a href="/daily/">
-                    <i class="fas fa-calendar"></i> Daily
-                  </a>
-                </li>
                 <li class="sentinel-nav-item active">
-                  <a href="/newest">
+                  <a href="/newest/">
                     <i class="fas fa-bolt"></i> Newest
                   </a>
                 </li>
@@ -134,7 +131,7 @@
 
         </div>
     </nav>
-</div>
+
 <script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');
@@ -154,678 +151,1044 @@
   author-avatar capture from github. visit https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L34
   source code from:
     - author display:
-      - {@link https://xuexi.erealmsoft.com/2014/11/17/others/jekyll-in-github/#5-%E4%BD%9C%E8%80%85%E5%90%8D%E5%8F%8A%E5%A4%B4%E5%83%8F%E5%8A%A0%E8%BD%BD}
+      - {@link https://xuexi.erealmsoft.com/2014/11/17/others/jekyll-in-github/#5-%E4%BD%9C%E8%80%85%E5%90%8D%E7%A7%B0%E5%8F%8A%E5%A4%B4%E5%83%8F%E5%8A%A0%E8%BD%BD}
     - post content sort by variables:
       - {@link https://talk.jekyllrb.com/t/sort-posts-by-updated-and-published-date/6789/3}
     - card display style:
       - {@link }
+    - timeline layout (复用 /categories/ 的 .categories-timeline + .tl-* 结构):
+      - {@link https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/_structure.scss}
 -->
-<link rel="stylesheet" type="text/css" href="/assets/css/card.css">
-<div>
-  <section class="card-list card-font">
+<style>
+/* ==========================================================================
+   NEWEST · 复用站点 timeline 布局（.categories-timeline / .tl-*）
+   卡片内容区（.tl-card）：大字报撞色 + 诗句背景墙
+   「最新/更新」（研究 · 博客）与「日常」合并在同一个时间轴里。
+
+   配色：以站点主色 --color-primary: #82318E 为核心的 4 套组合（data-palette），
+   挂在 .newest-wrap 上（自定义属性可继承），抬头 / 分组标签 / 卡片共用同一套变量；
+   每套都有 白天 / 夜间 两版，跟随系统 prefers-color-scheme。
+   ========================================================================== */
+
+/* 注意：站点定制版 bootstrap.css 在 >=768px 时把 .container 设成了 display:flex，
+   所以这里用独立容器，避免内容被拆成左右两栏 */
+.newest-wrap {
+    display: block;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+}
+
+.newest-timeline { gap: 28px; }
+
+/* ==========================================================================
+   卡片骨架（颜色全部走变量，具体值见下方各套配色）
+   ========================================================================== */
+.newest-timeline .tl-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* 诗句墙浓度：--nw-poem-k 窄屏整体调淡；
+       --nw-poem-hover 悬停时整面墙 opacity 从 .77 提到 1（≈1.3× 提亮），
+       这样过渡只发生在合成层上，不会触发大面积重绘 */
+    --nw-poem-k: 1;
+    --nw-poem-hover: .77;
+
+    color: var(--nw-fg);
+    background: linear-gradient(180deg, var(--nw-band) 0 12px, var(--nw-body) 12px 100%);
+    border: 3px solid var(--nw-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--nw-shadow);
+}
+
+.newest-timeline .tl-card:hover { --nw-poem-hover: 1; }
+
+/* 变量含义：
+   --nw-fg 正文 / --nw-title 卡片大标题 / --nw-muted 次要文字
+   --nw-hair 分隔线·标签描边 / --nw-hover 行悬停底色 / --nw-accent 行悬停标题色
+   --nw-hot-bg·fg 「最新」徽标·按钮 / --nw-band 顶部色条 / --nw-body 卡片底色
+   --nw-edge 粗描边 / --nw-shadow 偏移硬阴影 / --nw-stripe 斜纹
+   --nw-poem 诗句主层 / --nw-poem-echo 诗句回声层 / --nw-poem-o 诗句浓度 */
+
+/* ==========================================================================
+   配色 1 · 紫 × 明黄（默认）—— 紫条 + 黄底 + 墨紫字
+   ========================================================================== */
+.newest-wrap[data-palette="gold"] {
+    --nw-fg: #1e0a22;
+    --nw-title: #1e0a22;
+    --nw-muted: rgba(30, 10, 34, .75);
+    --nw-hair: rgba(30, 10, 34, .30);
+    --nw-hover: rgba(30, 10, 34, .10);
+    --nw-accent: #6b1f76;                    /* 黄底上悬停标题：主色压深一档，对比度 ≥4.5 */
+    --nw-hot-bg: #82318E;
+    --nw-hot-fg: #FFD400;
+    --nw-band: #82318E;
+    --nw-body: #FFD400;
+    --nw-edge: #1e0a22;
+    --nw-shadow: #82318E;
+    --nw-stripe: rgba(30, 10, 34, .10);
+    --nw-poem: #1e0a22;
+    --nw-poem-echo: #82318E;
+    --nw-poem-o: .17;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="gold"] {
+        --nw-fg: #f3e9f5;
+        --nw-title: #FFD400;
+        --nw-muted: rgba(243, 233, 245, .62);
+        --nw-hair: rgba(195, 83, 211, .30);
+        --nw-hover: rgba(195, 83, 211, .12);
+        --nw-accent: #e9a8f5;
+        --nw-hot-bg: #FFD400;
+        --nw-hot-fg: #17091c;
+        --nw-band: #C353D3;
+        --nw-body: #17091c;
+        --nw-edge: #C353D3;
+        --nw-shadow: #82318E;
+        --nw-stripe: rgba(195, 83, 211, .07);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #FFD400;
+        --nw-poem-o: .15;
+    }
+}
+
+/* ==========================================================================
+   配色 2 · 紫 × 米白 —— 纸质海报：紫条 + 米白底 + 紫标题
+   ========================================================================== */
+.newest-wrap[data-palette="paper"] {
+    --nw-fg: #24102a;
+    --nw-title: #82318E;
+    --nw-muted: rgba(36, 16, 42, .70);
+    --nw-hair: rgba(36, 16, 42, .26);
+    --nw-hover: rgba(130, 49, 142, .10);
+    --nw-accent: #82318E;
+    --nw-hot-bg: #82318E;
+    --nw-hot-fg: #fff8ec;
+    --nw-band: #82318E;
+    --nw-body: #F7F0E4;
+    --nw-edge: #24102a;
+    --nw-shadow: #82318E;
+    --nw-stripe: rgba(130, 49, 142, .10);
+    --nw-poem: #82318E;
+    --nw-poem-echo: #C353D3;
+    --nw-poem-o: .18;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="paper"] {
+        --nw-fg: #f1e9f3;
+        --nw-title: #e3a6ee;
+        --nw-muted: rgba(241, 233, 243, .62);
+        --nw-hair: rgba(195, 83, 211, .28);
+        --nw-hover: rgba(195, 83, 211, .12);
+        --nw-accent: #e9a8f5;
+        --nw-hot-bg: #C353D3;
+        --nw-hot-fg: #150a19;
+        --nw-band: #C353D3;
+        --nw-body: #150a19;
+        --nw-edge: #82318E;
+        --nw-shadow: #82318E;
+        --nw-stripe: rgba(195, 83, 211, .07);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #82318E;
+        --nw-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   配色 3 · 紫 × 白 —— 最干净：紫条 + 白底 + 紫描边
+   ========================================================================== */
+.newest-wrap[data-palette="white"] {
+    --nw-fg: #24102a;
+    --nw-title: #82318E;
+    --nw-muted: rgba(36, 16, 42, .68);
+    --nw-hair: rgba(36, 16, 42, .22);
+    --nw-hover: rgba(130, 49, 142, .08);
+    --nw-accent: #82318E;
+    --nw-hot-bg: #82318E;
+    --nw-hot-fg: #ffffff;
+    --nw-band: #82318E;
+    --nw-body: #ffffff;
+    --nw-edge: #82318E;
+    --nw-shadow: #24102a;
+    --nw-stripe: rgba(130, 49, 142, .09);
+    --nw-poem: #82318E;
+    --nw-poem-echo: #C353D3;
+    --nw-poem-o: .16;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="white"] {
+        --nw-fg: #efe6f2;
+        --nw-title: #d58be6;
+        --nw-muted: rgba(239, 230, 242, .62);
+        --nw-hair: rgba(195, 83, 211, .26);
+        --nw-hover: rgba(195, 83, 211, .12);
+        --nw-accent: #e9a8f5;
+        --nw-hot-bg: #C353D3;
+        --nw-hot-fg: #140917;
+        --nw-band: #82318E;
+        --nw-body: #140917;
+        --nw-edge: #82318E;
+        --nw-shadow: #C353D3;
+        --nw-stripe: rgba(195, 83, 211, .06);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #82318E;
+        --nw-poem-o: .15;
+    }
+}
+
+/* ==========================================================================
+   配色 4 · 紫底 × 黄条 —— 主色做底：紫底 + 米白字 + 黄条/黄徽标
+   ========================================================================== */
+.newest-wrap[data-palette="royal"] {
+    --nw-fg: #fff4e0;
+    --nw-title: #ffffff;
+    --nw-muted: rgba(255, 244, 224, .78);
+    --nw-hair: rgba(255, 255, 255, .28);
+    --nw-hover: rgba(20, 6, 24, .24);         /* 压暗而不是提亮，黄字悬停才有足够对比 */
+    --nw-accent: #FFD400;
+    --nw-hot-bg: #FFD400;
+    --nw-hot-fg: #2a0b2e;
+    --nw-band: #FFD400;
+    --nw-body: #82318E;
+    --nw-edge: #2a0b2e;
+    --nw-shadow: #2a0b2e;
+    --nw-stripe: rgba(255, 255, 255, .09);
+    --nw-poem: #ffffff;
+    --nw-poem-echo: #FFD400;
+    --nw-poem-o: .16;
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap[data-palette="royal"] {
+        --nw-fg: #f3e9f5;
+        --nw-title: #ffffff;
+        --nw-muted: rgba(243, 233, 245, .68);
+        --nw-hair: rgba(255, 255, 255, .24);
+        --nw-hover: rgba(255, 255, 255, .10);
+        --nw-accent: #FFD400;
+        --nw-hot-bg: #FFD400;
+        --nw-hot-fg: #2a0b2e;
+        --nw-band: #C353D3;
+        --nw-body: #3a1245;
+        --nw-edge: #C353D3;
+        --nw-shadow: #15071a;
+        --nw-stripe: rgba(255, 255, 255, .06);
+        --nw-poem: #C353D3;
+        --nw-poem-echo: #FFD400;
+        --nw-poem-o: .16;
+    }
+}
+
+/* ==========================================================================
+   抬头：页面标题 + 计数
+   ========================================================================== */
+.newest-masthead {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 22px 20px;
+    margin-bottom: 30px;
+    color: var(--nw-fg);
+    background: linear-gradient(180deg, var(--nw-band) 0 12px, var(--nw-body) 12px 100%);
+    border: 3px solid var(--nw-edge);
+    border-radius: 2px;
+    box-shadow: 10px 10px 0 var(--nw-shadow);
+}
+
+.newest-masthead-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--nw-title);
+}
+
+.newest-masthead-sub {
+    margin: 8px 0 0;
+    font-size: .8125rem;
+    color: var(--nw-muted);
+}
+
+/* ---------- 分组标签（和卡片左缘对齐：badge 32 + gap 16 = 48px） ---------- */
+.newest-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 6px 0 -12px 48px;
+}
+
+.newest-group-name {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: .9375rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: var(--nw-hot-fg);
+    background: var(--nw-hot-bg);
+    border: 2px solid var(--nw-edge);
+    border-radius: 2px;
+}
+
+.newest-group-sub {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--nw-muted);
+}
+
+/* ---------- 时间轴圆点：图标 + 下方小字 ----------
+   站点原样式是「紫色圆点 + 一个字/两位数字」，看不出 22 到底是年份还是编号；
+   这里圆点里换成类型图标（研究 / 博客 / 日常），类型名或年份写在圆点下面的小字里。
+   小字压在页面底色上（不是卡片底色），所以单独给了 --nw-cap / --nw-rail 两个变量。 */
+.newest-wrap {
+    --nw-cap: #82318E;
+    --nw-rail: rgba(130, 49, 142, .30);
+}
+
+@media (prefers-color-scheme: dark) {
+    .newest-wrap {
+        --nw-cap: #e3a6ee;                 /* 深色底上 #C353D3 只有 4.2:1，提亮一档到 8.3:1 */
+        --nw-rail: rgba(227, 166, 238, .26);
+    }
+}
+
+.newest-timeline .tl-badge {
+    position: relative;
+    font-size: 14px;                        /* 图标大小 */
+    line-height: 1;
+}
+
+/* 圆点下面的小字：研究 / 博客 / 2022 */
+.newest-timeline .tl-badge::after {
+    content: attr(data-cap);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    color: var(--nw-cap);
+}
+
+/* 竖线从「圆点 + 小字」下面开始，避免压住小字；颜色跟着主色走 */
+.newest-timeline .tl-item:not(:last-child)::after {
+    top: 54px;
+    left: 15px;
+    background: var(--nw-rail);
+}
+
+/* 斜纹底（放在内容下面） */
+.newest-timeline .tl-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(-45deg, var(--nw-stripe) 0 12px, transparent 12px 26px);
+}
+
+/* ---------- 卡片内文字/线条跟随变量 ---------- */
+.newest-timeline .tl-title {
+    color: var(--nw-title);
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+    /* 站点全局给 h2 加了 1px 下边框 + padding-bottom，海报卡片里不需要 */
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.newest-timeline .tl-title a { color: inherit; text-decoration: none; }
+.newest-timeline .tl-title a:hover { color: var(--nw-accent); text-decoration: none; }
+
+.newest-timeline .tl-header { flex-wrap: wrap; }
+
+.newest-timeline .tl-token { border-color: var(--nw-hair); color: var(--nw-fg); background: transparent; }
+.newest-timeline .tl-articles { border-top-color: var(--nw-hair); }
+.newest-timeline .tl-articles li:not(:last-child) { border-bottom-color: var(--nw-hair); }
+.newest-timeline .tl-article-link { color: var(--nw-fg); padding: 12px 22px; }
+.newest-timeline .tl-article-link:hover { background: var(--nw-hover); }
+.newest-timeline .tl-article-title { color: var(--nw-fg); }
+.newest-timeline .tl-article-link:hover .tl-article-title { color: var(--nw-accent); }
+.newest-timeline .tl-article-date { color: var(--nw-muted); }
+
+.newest-timeline .nw-hot {
+    background: var(--nw-hot-bg);
+    border-color: transparent;
+    color: var(--nw-hot-fg);
+    font-weight: 700;
+}
+
+/* ---------- 头部：标题 + 诗句出处 ---------- */
+.newest-head { padding: 22px 22px 16px; }
+
+.newest-head-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 62%;
+}
+
+.newest-timeline .newest-caption {
+    margin: 0;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: .95rem;
+    line-height: 1.75;
+    color: var(--nw-fg);
+    opacity: .9;
+}
+
+.newest-caption-src {
+    margin-left: .4em;
+    font-size: .875rem;
+    opacity: .72;
+    white-space: nowrap;
+}
+
+.newest-timeline .newest-sub {
+    margin: 0;
+    font-size: .8125rem;
+    color: var(--nw-muted);
+}
+
+.newest-timeline .newest-meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--nw-muted);
+}
+
+/* ==========================================================================
+   日常卡片：头部下面接的是「摘要 + 配图」网格，不是文章列表
+   ========================================================================== */
+.newest-card--daily .newest-head { padding-bottom: 0; }
+
+.newest-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 22px;
+    align-items: start;
+    margin-top: 16px;
+    padding: 18px 22px 22px;
+    border-top: 1px solid var(--nw-hair);
+}
+
+.newest-text { min-width: 0; }
+
+.newest-timeline .newest-excerpt {
+    margin: 0 0 16px;
+    font-size: .9375rem;
+    line-height: 1.8;
+    color: var(--nw-muted);
+}
+
+.newest-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-decoration: none;
+    color: var(--nw-hot-fg);
+    background: var(--nw-hot-bg);
+    border: 2px solid var(--nw-edge);
+    border-radius: 2px;
+}
+
+.newest-more:hover {
+    color: var(--nw-fg);
+    background: var(--nw-body);
+    text-decoration: none;
+}
+
+.newest-poster {
+    margin: 0;
+    overflow: hidden;
+    background: var(--nw-edge);
+    border: 3px solid var(--nw-edge);
+}
+
+.newest-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ==========================================================================
+   诗句背景墙：整首诗放大竖排铺满卡片右侧，层层向左渐隐（三层用 flex 排开，互不重叠）
+
+   性能要点（实测）：
+   - 整面墙提升为独立合成层（will-change: opacity），卡片内任何重绘（行悬停、标题变色、
+     配图解码）都不会再把 3 层大字 + 描边重新光栅化一遍；
+   - 悬停提亮只动墙自身的 opacity（合成器动画，零重绘），子层 opacity 保持静态；
+   - 遮罩只用单层斜向渐变，每帧少画一层。
+   ========================================================================== */
+.newest-poem-wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: row-reverse;   /* 第一层贴右边缘，往左依次排开 */
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: .45em;
+    padding-right: .15em;
+    font-size: clamp(2.8rem, 5.6vw, 4.6rem);
+    pointer-events: none;
+    user-select: none;
+    /* 单层斜向遮罩：右上最浓，向左下渐隐（头部文字区最淡，列表区次之） */
+    -webkit-mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+            mask-image: linear-gradient(45deg, transparent 0%, rgba(0, 0, 0, .2) 26%, rgba(0, 0, 0, .58) 56%, #000 88%);
+    opacity: calc(var(--nw-poem-k) * var(--nw-poem-hover));
+    transition: opacity .35s ease;
+    will-change: opacity;
+}
+
+/* 日常卡片更高、诗更长，字号降一档避免被卡片裁掉 */
+.newest-card--daily .newest-poem-wall { font-size: clamp(2.4rem, 4.8vw, 4rem); }
+
+.newest-poem {
+    flex: 0 0 auto;
+    writing-mode: vertical-rl;
+    white-space: pre-wrap;
+    font-family: STFangsong, "STKaiti", "KaiTi", "Songti SC", serif;
+    line-height: 1.12;
+    letter-spacing: .05em;
+    color: var(--nw-poem);
+    /* 1.3 = 悬停提亮系数，已经折算进基础浓度（墙的 opacity 只能 ≤ 1） */
+    opacity: calc(var(--nw-poem-o) * 1.3);
+}
+
+/* 回声层：描边 / 套色 */
+.newest-poem--ghost1 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--nw-poem);
+    opacity: calc(var(--nw-poem-o) * 2.6);
+}
+
+.newest-poem--ghost2 {
+    color: var(--nw-poem-echo);
+    opacity: calc(var(--nw-poem-o) * 1.04);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+    .newest-masthead {
+        padding: 20px 18px 16px;
+        margin-bottom: 24px;
+        box-shadow: 6px 6px 0 var(--nw-shadow);
+    }
+    .newest-masthead-title { font-size: 1.8rem; }
+    .newest-group { margin-left: 40px; }
+    .newest-head { padding: 18px 18px 14px; }
+    .newest-card--daily .newest-head { padding-bottom: 0; }
+    .newest-head-main { max-width: none; }
+    .newest-body {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 14px 18px 18px;
+    }
+    /* 窄屏：诗句缩小 + 整体调淡，避免压住列表文字 */
+    .newest-poem-wall { font-size: 2.6rem; }
+    .newest-card--daily .newest-poem-wall { font-size: 2.4rem; }
+    .newest-timeline .tl-card { --nw-poem-k: .6; box-shadow: 6px 6px 0 var(--nw-shadow); }
+    .newest-timeline .tl-article-link { flex-wrap: wrap; padding: 12px 18px; }
+    .newest-timeline .tl-article-title { white-space: normal; }
+}
+
+/* 站点在 <=480px 把圆点缩到 28px、间距缩到 12px，这里跟着调小图标和小字 */
+@media (max-width: 480px) {
+    .newest-timeline .tl-badge { font-size: 12px; }
+    .newest-timeline .tl-badge::after { font-size: 9px; margin-top: 5px; }
+    .newest-timeline .tl-item:not(:last-child)::after { top: 48px; left: 13px; }
+}
+</style>
+
+<!-- 配色开关：gold（默认）/ paper / white / royal，见上方 <style> -->
+<div class="newest-wrap" data-palette="gold">
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+    <header class="newest-masthead">
+        <h1 class="newest-masthead-title">最新 · 日常</h1>
+        <p class="newest-masthead-sub">共 14 篇 · 研究 5 · 博客 5 · 日常 4</p>
+    </header>
+
+    <div class="categories-timeline newest-timeline">
+
+        <div class="newest-group">
+            <span class="newest-group-name">最新 / 更新</span>
+            <span class="newest-group-sub">按最后更新时间排序 · 各取最近 5 / 5 篇</span>
+        </div>
+
+        <!-- ===================== 最新/更新的「研究」 ===================== -->
+        
+
+        <div class="tl-item">
+            <div class="tl-badge" data-cap="研究" title="研究"><i class="fas fa-flask" aria-hidden="true"></i></div>
+            <div class="tl-body">
+                <section class="tl-card">
+                    <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                    <div class="newest-poem-wall" aria-hidden="true">
+                        <div class="newest-poem">竹杖芒鞋轻胜马，谁怕？
+一蓑烟雨任平生。</div>
+                        <div class="newest-poem newest-poem--ghost1">竹杖芒鞋轻胜马，谁怕？
+一蓑烟雨任平生。</div>
+                        <div class="newest-poem newest-poem--ghost2">竹杖芒鞋轻胜马，谁怕？
+一蓑烟雨任平生。</div>
+                    </div>
+                    <header class="newest-head">
+                        <div class="newest-head-main">
+                            <div class="tl-header">
+                                <h2 class="tl-title">最新/更新的「研究」</h2>
+                                <span class="tl-token">5 篇</span>
+                            </div>
+                            <p class="newest-caption">「竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。」<span class="newest-caption-src">—— 苏轼 ·《定风波》</span></p>
+                            <p class="newest-sub">按最后更新时间排序 · 取最近 5 篇</p>
+                        </div>
+                    </header>
+                    <ol class="tl-articles">
+                        
+                        
+                            
+                                
+                                <li>
+                                    <a class="tl-article-link" href="/about/Struts2Deser/">
+                                        <span class="tl-article-title">Struts2Deser</span>
+                                        <span class="tl-token nw-hot">最新</span>
+                                        <span class="tl-token">反序列化</span>
+                                        <span class="tl-article-date" title="最后更新">↻ 2026/12/8</span>
+                                    </a>
+                                </li>
+                            
+                        
+                            
+                                
+                                <li>
+                                    <a class="tl-article-link" href="/about/JimuReport-Vuln-WalkThrough-backup/">
+                                        <span class="tl-article-title">JimuReport Vuln WalkThrough backup</span>
+                                        
+                                        <span class="tl-token">JMReport</span>
+                                        <span class="tl-article-date" title="最后更新">↻ 2026/08/14</span>
+                                    </a>
+                                </li>
+                            
+                        
+                            
+                                
+                                <li>
+                                    <a class="tl-article-link" href="/about/2022-11-23-openlitespeed-cve-vuln-walkthrough/">
+                                        <span class="tl-article-title">OpenliteSpeed CVE-2022-0072 Vulns</span>
+                                        
+                                        <span class="tl-token">OpenliteSpeed</span>
+                                        <span class="tl-article-date" title="最后更新">↻ 2026/07/28</span>
+                                    </a>
+                                </li>
+                            
+                        
+                            
+                                
+                                <li>
+                                    <a class="tl-article-link" href="/about/Dynamic-analysis-of-java-framework-code/">
+                                        <span class="tl-article-title">Java框架代码动态调试分析</span>
+                                        
+                                        <span class="tl-token">代码审计</span>
+                                        <span class="tl-article-date" title="最后更新">↻ 2026/07/24</span>
+                                    </a>
+                                </li>
+                            
+                        
+                            
+                                
+                                <li>
+                                    <a class="tl-article-link" href="/about/Research-on-Webshell-Attack-of-Shiro-Framework-Based-on-Memory/">
+                                        <span class="tl-article-title">基于内存的Shiro框架Webshell攻击研究</span>
+                                        
+                                        <span class="tl-token">其他研究</span>
+                                        <span class="tl-article-date" title="最后更新">↻ 2026/07/24</span>
+                                    </a>
+                                </li>
+                            
+                        
+                    </ol>
+                </section>
+            </div>
+        </div>
+
+        <!-- ===================== 最新/更新的「博客」 ===================== -->
+        
+
+        <div class="tl-item">
+            <div class="tl-badge" data-cap="博客" title="博客"><i class="fas fa-pen-nib" aria-hidden="true"></i></div>
+            <div class="tl-body">
+                <section class="tl-card">
+                    <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                    <div class="newest-poem-wall" aria-hidden="true">
+                        <div class="newest-poem">天意似将颁大任，
+微躯何厌忍饥寒。
+长歌正气重来读，
+我比前贤路已宽。</div>
+                        <div class="newest-poem newest-poem--ghost1">天意似将颁大任，
+微躯何厌忍饥寒。
+长歌正气重来读，
+我比前贤路已宽。</div>
+                        <div class="newest-poem newest-poem--ghost2">天意似将颁大任，
+微躯何厌忍饥寒。
+长歌正气重来读，
+我比前贤路已宽。</div>
+                    </div>
+                    <header class="newest-head">
+                        <div class="newest-head-main">
+                            <div class="tl-header">
+                                <h2 class="tl-title">最新/更新的「博客」</h2>
+                                <span class="tl-token">5 篇</span>
+                            </div>
+                            <p class="newest-caption">「天意似将颁大任，微躯何厌忍饥寒。长歌正气重来读，我比前贤路已宽。」<span class="newest-caption-src">—— 郁达夫 ·《乱离杂诗》</span></p>
+                            <p class="newest-sub">最新发布 1 篇 + 最近更新补足 · 共 5 篇</p>
+                        </div>
+                    </header>
+                    <ol class="tl-articles">
+                        
+                        
+                            
+                            <li>
+                                <a class="tl-article-link" href="/blog/2026/jekyll-vmware-remote-dev/">
+                                    <span class="tl-article-title">在 VMware Ubuntu 中结合 VS Code 与 Jekyll 进行远程开发</span>
+                                    <span class="tl-token nw-hot">最新</span>
+                                    
+                                    <span class="tl-article-date" title="发布日期">2026/08/26</span>
+                                </a>
+                            </li>
+                        
+                        
+                        
+                        
+                            
+                                
+                                
+                                    
+                                    
+                                    <li>
+                                        <a class="tl-article-link" href="/blog/2021/FRP-Based-On-Golang/">
+                                            <span class="tl-article-title">FRP Based On Golang</span>
+                                            
+                                            <span class="tl-article-date" title="最后更新">↻ 2026/08/26</span>
+                                        </a>
+                                    </li>
+                                
+                            
+                        
+                            
+                                
+                                
+                                    
+                                    
+                                    <li>
+                                        <a class="tl-article-link" href="/blog/2022/ruoyi-vuln-summary/">
+                                            <span class="tl-article-title">::若依:: vulnerability summary</span>
+                                            
+                                            <span class="tl-article-date" title="最后更新">↻ 2024/04/29</span>
+                                        </a>
+                                    </li>
+                                
+                            
+                        
+                            
+                                
+                                
+                                    
+                                    
+                                    <li>
+                                        <a class="tl-article-link" href="/blog/2022/ICT-network-security-CTF/">
+                                            <span class="tl-article-title">ICT network security CTF 2022 walkthrough</span>
+                                            
+                                            <span class="tl-article-date" title="最后更新">↻ 2022/10/21</span>
+                                        </a>
+                                    </li>
+                                
+                            
+                        
+                            
+                                
+                                
+                                    
+                                    
+                                    <li>
+                                        <a class="tl-article-link" href="/blog/2019/modsec-test/">
+                                            <span class="tl-article-title">Mod-Security：有关「WAF」的爱恨情仇</span>
+                                            
+                                            <span class="tl-article-date" title="最后更新">↻ 2022/10/20</span>
+                                        </a>
+                                    </li>
+                                
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                    </ol>
+                </section>
+            </div>
+        </div>
+
+        <div class="newest-group" id="daily">
+            <span class="newest-group-name">日常</span>
+            <span class="newest-group-sub">按时间倒序 · 4 篇</span>
+        </div>
+
+        <!-- ===================== 日常 ===================== -->
+        
+
+            
+            
+
+            <div class="tl-item">
+                <div class="tl-badge" data-cap="2022" title="日常 · 2022"><i class="fas fa-calendar-alt" aria-hidden="true"></i></div>
+                <div class="tl-body">
+                    <article class="tl-card newest-card--daily">
+                        <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                        <div class="newest-poem-wall" aria-hidden="true">
+                            <div class="newest-poem">众里寻他千百度，蓦然回首，
+那人却在，灯火阑珊处。</div>
+                            <div class="newest-poem newest-poem--ghost1">众里寻他千百度，蓦然回首，
+那人却在，灯火阑珊处。</div>
+                            <div class="newest-poem newest-poem--ghost2">众里寻他千百度，蓦然回首，
+那人却在，灯火阑珊处。</div>
+                        </div>
+
+                        <header class="newest-head">
+                            <div class="newest-head-main">
+                                <div class="tl-header">
+                                    <h2 class="tl-title"><a href="/daily/2022/Memroy-Of-Internet-FromCHN-Bybin4xin/">互联网的记忆</a></h2>
+                                    <span class="tl-token nw-hot">最新</span>
+                                    <span class="tl-token" title="最后更新">↻ 2026/09/6</span>
+                                </div>
+                                <p class="newest-caption">「众里寻他千百度，蓦然回首，<br />
+那人却在，灯火阑珊处。」<span class="newest-caption-src">—— 辛弃疾 ·《青玉案·元夕》</span></p>
+                                <p class="newest-meta">Sep 9, 2022. | By: Bin4xin</p>
+                            </div>
+                        </header>
+
+                        <div class="newest-body">
+                            <div class="newest-text">
+                                <p class="newest-excerpt">zsh 的显示优化配置：随机经典语录
+
+zsh的显示优化配置，我们自定义了一些「经典语录」，加入了zsh显示区域，这里实现的主要难点在于：
+
+我们很容易把「经典语录」加入到数组里面，不过我们希望，在每次打开terminal时，都有一些...</p>
+                                <a class="newest-more" href="/daily/2022/Memroy-Of-Internet-FromCHN-Bybin4xin/">Read More →</a>
+                            </div>
+                            
+                            <figure class="newest-poster">
+                                <img loading="lazy" decoding="async" alt="互联网的记忆"
+                                     src="https://image.isisy.com/images/2022/09/21/16dbdb3a19ceccd723a6d61f6c167c2a_400x400.jpg" />
+                            </figure>
+                            
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        
+
+            
+            
+
+            <div class="tl-item">
+                <div class="tl-badge" data-cap="2021" title="日常 · 2021"><i class="fas fa-calendar-alt" aria-hidden="true"></i></div>
+                <div class="tl-body">
+                    <article class="tl-card newest-card--daily">
+                        <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                        <div class="newest-poem-wall" aria-hidden="true">
+                            <div class="newest-poem">绿蚁新醅酒，红泥小火炉。
+晚来天欲雪，能饮一杯无？</div>
+                            <div class="newest-poem newest-poem--ghost1">绿蚁新醅酒，红泥小火炉。
+晚来天欲雪，能饮一杯无？</div>
+                            <div class="newest-poem newest-poem--ghost2">绿蚁新醅酒，红泥小火炉。
+晚来天欲雪，能饮一杯无？</div>
+                        </div>
+
+                        <header class="newest-head">
+                            <div class="newest-head-main">
+                                <div class="tl-header">
+                                    <h2 class="tl-title"><a href="/daily/2021/%E9%9A%8F%E4%BE%BF%E5%86%99%E4%BA%9B/">随便写些</a></h2>
+                                    
+                                    
+                                </div>
+                                <p class="newest-caption">「绿蚁新醅酒，红泥小火炉。<br />
+晚来天欲雪，能饮一杯无？」<span class="newest-caption-src">—— 白居易 ·《问刘十九》</span></p>
+                                <p class="newest-meta">Dec 11, 2021. | By: Bin4xin. 摘自BiliBili</p>
+                            </div>
+                        </header>
+
+                        <div class="newest-body">
+                            <div class="newest-text">
+                                <p class="newest-excerpt">可能是病了吧，我是不愿去看的；
+
+对着那张脸，胃里总不是滋味，像是要吐出来，但，我是不敢的，又怕上头来了批，说什么：
+
+“头翘得比天高，目中无人。”
+
+索性就不去，辞了职。
+
+想来其他人也如我这般得了病，只是在当胃开始翻江倒海时，他们...</p>
+                                <a class="newest-more" href="/daily/2021/%E9%9A%8F%E4%BE%BF%E5%86%99%E4%BA%9B/">Read More →</a>
+                            </div>
+                            
+                            <figure class="newest-poster">
+                                <img loading="lazy" decoding="async" alt="随便写些"
+                                     src="https://image.isisy.com/images/2022/02/26/2IDHqOxPWZvLjFi.jpg" />
+                            </figure>
+                            
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        
+
+            
+            
+
+            <div class="tl-item">
+                <div class="tl-badge" data-cap="2021" title="日常 · 2021"><i class="fas fa-calendar-alt" aria-hidden="true"></i></div>
+                <div class="tl-body">
+                    <article class="tl-card newest-card--daily">
+                        <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                        <div class="newest-poem-wall" aria-hidden="true">
+                            <div class="newest-poem">采菊东篱下，悠然见南山。
+山气日夕佳，飞鸟相与还。</div>
+                            <div class="newest-poem newest-poem--ghost1">采菊东篱下，悠然见南山。
+山气日夕佳，飞鸟相与还。</div>
+                            <div class="newest-poem newest-poem--ghost2">采菊东篱下，悠然见南山。
+山气日夕佳，飞鸟相与还。</div>
+                        </div>
+
+                        <header class="newest-head">
+                            <div class="newest-head-main">
+                                <div class="tl-header">
+                                    <h2 class="tl-title"><a href="/daily/2021/Weeding-in-Anqing/">安庆除草</a></h2>
+                                    
+                                    
+                                </div>
+                                <p class="newest-caption">「采菊东篱下，悠然见南山。<br />
+山气日夕佳，飞鸟相与还。」<span class="newest-caption-src">—— 陶渊明 ·《饮酒·其五》</span></p>
+                                <p class="newest-meta">Jun 27, 2021. | By: Bin4xin</p>
+                            </div>
+                        </header>
+
+                        <div class="newest-body">
+                            <div class="newest-text">
+                                <p class="newest-excerpt">
+  狗尾草（学名：Setaria viridis），又名绿狗尾草、谷莠子、狗尾巴草。一年生草本植物；秆直立或基部膝曲，高30-100厘米；叶片扁平，狭披针形或线状披针形；圆锥花序紧密呈圆柱形，刚毛粗糙，通常绿色或褐黄色。同属植物常见...</p>
+                                <a class="newest-more" href="/daily/2021/Weeding-in-Anqing/">Read More →</a>
+                            </div>
+                            
+                            <figure class="newest-poster">
+                                <img loading="lazy" decoding="async" alt="安庆除草"
+                                     src="https://image.isisy.com/images/2022/02/26/zQoycxPZGh5b4wA.png" />
+                            </figure>
+                            
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        
+
+            
+            
+
+            <div class="tl-item">
+                <div class="tl-badge" data-cap="2020" title="日常 · 2020"><i class="fas fa-calendar-alt" aria-hidden="true"></i></div>
+                <div class="tl-body">
+                    <article class="tl-card newest-card--daily">
+                        <!-- 诗句背景墙：整首诗放大竖排，叠两层回声 -->
+                        <div class="newest-poem-wall" aria-hidden="true">
+                            <div class="newest-poem">空山新雨后，天气晚来秋。
+明月松间照，清泉石上流。</div>
+                            <div class="newest-poem newest-poem--ghost1">空山新雨后，天气晚来秋。
+明月松间照，清泉石上流。</div>
+                            <div class="newest-poem newest-poem--ghost2">空山新雨后，天气晚来秋。
+明月松间照，清泉石上流。</div>
+                        </div>
+
+                        <header class="newest-head">
+                            <div class="newest-head-main">
+                                <div class="tl-header">
+                                    <h2 class="tl-title"><a href="/daily/2020/daily-post-test-article/">《舌尖上的中国》经典解说词</a></h2>
+                                    
+                                    
+                                </div>
+                                <p class="newest-caption">「空山新雨后，天气晚来秋。<br />
+明月松间照，清泉石上流。」<span class="newest-caption-src">—— 王维 ·《山居秋暝》</span></p>
+                                <p class="newest-meta">Nov 11, 2020. | By: Bin4xin</p>
+                            </div>
+                        </header>
+
+                        <div class="newest-body">
+                            <div class="newest-text">
+                                <p class="newest-excerpt">
   
-    <article class="card">
-      <div style="font-family:STFangsong">
-        <div style="writing-mode: vertical-rl;">
-          <p class="Poetry-text">竹杖芒鞋轻胜马，谁怕？</p>
-          <p class="Poetry-text">一蓑烟雨任平生。</p>
-          <p class="Poetry-text">————苏轼 · 《定风波》</p>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px"></h3>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px;">最新/更新的「研究」</h3>
-        </div>
-      </div>
-    </article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">about</span>
-            </p>
-        <a href="/about/Struts2Deser/">
-        <h2><i class="fa fa-file-text-o"></i>
-        Struts2Deser
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        Struts2 Deser
-
-写在文前：
-
-本文是对 Struts2 框架表达式注入 / 反序列化这
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                
-                    6d
-                
-                edited
-            
-        
-    </span>
-</span>
-
+    东方和西方，江南和塞北。人们的迁徙促成了食物的相逢，食物的离合见证了人的聚散。
+  
+  
+    半身闯荡，带来家业丰厚，儿孙满堂，行走一生的脚步，起点，终点，归根到底都是家所在的地方，这是中国人秉持千年的信仰，朴素...</p>
+                                <a class="newest-more" href="/daily/2020/daily-post-test-article/">Read More →</a>
+                            </div>
+                            
+                            <figure class="newest-poster">
+                                <img loading="lazy" decoding="async" alt="《舌尖上的中国》经典解说词"
+                                     src="https://image.isisy.com/images/2022/02/26/3RgwVNqOt6mskPy.png" />
+                            </figure>
+                            
+                        </div>
+                    </article>
+                </div>
             </div>
-        </div>
+
+        
+
     </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">about</span>
-            </p>
-        <a href="/about/JimuReport-Vuln-WalkThrough-backup/">
-        <h2><i class="fa fa-file-text-o"></i>
-        JimuReport Vuln WalkThrough backup
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        REF
-
-
-  xz community:: JimuReport ＜= v1.6.0 漏洞分析
- 
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                Jan 2
-            
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">about</span>
-            </p>
-        <a href="/about/2022-11-23-openlitespeed-cve-vuln-walkthrough/">
-        <h2><i class="fa fa-file-text-o"></i>
-        OpenliteSpeed CVE-2022-0072 Vulns
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        OpenLiteSpeed
-
-CVE-2022-0072 目录穿越漏洞
-
-漏洞概述
-
-CVE-202
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                Sep 18
-            
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">about</span>
-            </p>
-        <a href="/about/Dynamic-analysis-of-java-framework-code/">
-        <h2><i class="fa fa-file-text-o"></i>
-        Java框架代码动态调试分析
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        本文所述技术仅用于安全研究与代码审计目的，任何未经授权的渗透测试或恶意利用行为均违反相关法律法规，后
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                May 6
-            
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">about</span>
-            </p>
-        <a href="/about/Research-on-Webshell-Attack-of-Shiro-Framework-Based-on-Memory/">
-        <h2><i class="fa fa-file-text-o"></i>
-        基于内存的Shiro框架Webshell攻击研究
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        Shiro 通用前置技术文档：以下内容仅供安全研究与授权渗透测试使用，任何未经授权的攻击行为均属违法
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                Dec 31
-            
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-  </section>
-</div>
-<div>
-  <section class="card-list card-font">
-    
-    <article class="card">
-      <div style="font-family:STFangsong">
-        <div style="writing-mode: vertical-rl;">
-          <p class="Poetry-text"><strong>天意似将颁大任，</strong></p>
-          <p class="Poetry-text"><strong>微躯何厌忍饥寒。</strong></p>
-          <p class="Poetry-text">长歌正气重来读，</p>
-          <p class="Poetry-text">我比前贤路已宽。</p>
-          <p class="Poetry-text">————郁达夫·《乱离杂诗》</p>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px"></h3>
-          <h3 class="table-of-contents__right-border" style="padding-right: 20px;">最新/更新的「博客」</h3>
-        </div>
-      </div>
-    </article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">blog</span>
-            <span data-view-component="true" class="badge badge-theme">Jekyll</span><span data-view-component="true" class="badge badge-theme">VMware</span><span data-view-component="true" class="badge badge-theme">VSCode</span><span data-view-component="true" class="badge badge-theme">Ubuntu</span><span data-view-component="true" class="badge badge-theme">Ruby</span></p>
-        <a href="/blog/2026/jekyll-vmware-remote-dev/">
-        <h2><i class="fa fa-file-text-o"></i>
-        在 VMware Ubuntu 中结合 VS Code 与 Jekyll 进行远程开发
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        背景
-
-在 Windows 环境下开发 Jekyll 博客时，经常会遇到 Ruby 原生扩展（如 n
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                Feb 15
-            
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">blog</span>
-            <span data-view-component="true" class="badge badge-theme">Golang</span><span data-view-component="true" class="badge badge-theme">FRP</span><span data-view-component="true" class="badge badge-theme">NAT</span></p>
-        <a href="/blog/2021/FRP-Based-On-Golang/">
-        <h2><i class="fa fa-file-text-o"></i>
-        FRP Based On Golang
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        FRP Based On Golang
-
-
-    
-        
-        
-     
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            
-                May 19
-            
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">blog</span>
-            <span data-view-component="true" class="badge badge-theme">CVE</span><span data-view-component="true" class="badge badge-theme">信息搜集</span><span data-view-component="true" class="badge badge-theme">vulnerability</span></p>
-        <a href="/blog/2022/ruoyi-vuln-summary/">
-        <h2><i class="fa fa-file-text-o"></i>
-        ::若依:: vulnerability summary
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        SQL inject
-
-sqli-1
-/prod-api/system/user/list?page
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            Sep 17, 54738
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">blog</span>
-            <span data-view-component="true" class="badge badge-theme">笔记</span><span data-view-component="true" class="badge badge-theme">CTF</span></p>
-        <a href="/blog/2022/ICT-network-security-CTF/">
-        <h2><i class="fa fa-file-text-o"></i>
-        ICT network security CTF 2022 walkthrough
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        Misc
-
-奇怪的AES
-
-
-
-题目代码
-
-from Crypto.Cipher import AE
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            Nov 14, 54714
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-      <article class="card">
-    <header class="card-header">
-        <p><span data-view-component="true" class="badge badge-theme">blog</span>
-            <span data-view-component="true" class="badge badge-theme">笔记</span><span data-view-component="true" class="badge badge-theme">Web</span><span data-view-component="true" class="badge badge-theme">WAF</span></p>
-        <a href="/blog/2019/modsec-test/">
-        <h2><i class="fa fa-file-text-o"></i>
-        Mod-Security：有关「WAF」的爱恨情仇
-        </h2>
-        </a>
-    </header>
-    <div class="page-abstract">
-        添加于2021/02/05
-
-“朝花夕拾”
-
-这篇与WAF相关《技 术》博客其实没有多少技术含量，只
-    </div>
-    <div class="card-author">
-        <a class="author-avatar">
-            
-            <img alt="Bin4xin" src="https://avatars.githubusercontent.com/u/57884471?v=4" />
-        </a>
-        <svg class="half-circle" viewBox="0 0 106 57"><path d="M102 4c0 27.1-21.9 49-49 49S4 31.1 4 4"></path></svg>
-        <div class="author-name">
-            <div class="author-name-prefix"><!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
-        Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
-        
-            Aug 1, 51949
-        
-    </span>
-</span>
-
-            </div>
-        </div>
-    </div>
-</article>
-    
-  </section>
 </div>
 <!--
 vim: ts=2 sts=2 sw=2 expandtab
 -->
 
-<!--/* - <javascript - 编辑 "prefers-color-scheme"值以强制暗模式>:-->
-<!-- * - 无法手动设置`window.matchMedia`中`prefers-color-scheme`的属性或者`matches`值；-->
-<!-- *   Accourding to Ref:-->
-<!-- *       - { @link https://stackoverflow.com/questions/63144602/edit-prefers-color-scheme-value-to-force-dark-mode }-->
-<!-- *       - { @link https://www.coder.work/article/7163465 }-->
-<!-- *-->
-<!-- * 1. prefers-color-schemegithub https://github.com/settings/appearance -> set data-color-mode="light/dark/auto"-->
-<!-- *-->
-<!-- * 2. `_includes/auto_page_mode.html` -> Ref: https://developer.apple.com/-->
-<!-- * - [x] 观察Ref WEB可实现针对黑暗模式的：-->
-<!-- *       - [x] < black/light > 亮、暗模式调整；-->
-<!-- *       - [x] < Auto > 根据系统模式来调整。-->
-<!-- */-->
-<!-- *```console-->
-<!-- *color-scheme-toggle.js:9 false-->
-<!-- *color-scheme-toggle.js:10 现在是浅色模式-->
-<!-- *```-->
-<!-- * * /-->
-<!-- *-->
-<!-- */-->
                 <!-- footer style & markup start -->
 <style>
     :root {
