@@ -8,7 +8,7 @@ categories:
 tags:
     - 漏洞复现
     - 笔记
-    - vulnhub
+    - Vulnhub
     - Sql-Inject
 ---
 

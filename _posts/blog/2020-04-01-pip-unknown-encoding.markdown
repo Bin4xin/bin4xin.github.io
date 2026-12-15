@@ -6,7 +6,7 @@ author: Bin4xin
 categories:
     - blog
 tags:
-    - python
+    - Python
     - Terminal
 ---
 

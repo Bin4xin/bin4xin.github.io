@@ -7,7 +7,7 @@ wrench: 2021-03-19
 categories:
     - blog
 tags:
-    - vulnhub
+    - Vulnhub
     - 内网
     - 信息搜集
 ---

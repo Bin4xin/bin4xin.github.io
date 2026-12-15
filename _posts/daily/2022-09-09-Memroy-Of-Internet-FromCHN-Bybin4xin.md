@@ -35,7 +35,7 @@ zsh 5.7.1 (x86-apple-darwin19.0)
 source ~/.zshrc
 ```
 
-![terminal_introd.png](https://github.com/Bin4xin/bigger-than-bigger/raw/master/assets/oh-my-zsh/terminal_introd.png)
+[![terminal_introd.png](https://image.isisy.com/images/2026/12/15/terminal_introd.png)](https://image.isisy.com/image/t0JE)
 
 ---
 

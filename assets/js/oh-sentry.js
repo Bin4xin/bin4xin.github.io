@@ -17,6 +17,14 @@
 
     var rc = document.getElementById('results-container');
 
+    /* ── 下拉开合 ──
+       统一走这个函数，顺带同步 input 的 aria-expanded，
+       否则读屏器不知道下拉是开还是关。 */
+    function setOpen(on) {
+        dd.classList.toggle('open', on);
+        input.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+
     function getItems() {
         return rc ? rc.querySelectorAll('.s-result-item') : [];
     }
@@ -44,16 +52,19 @@
         this.classList.add('s-result-active');
     });
 
-    /* ── 聚焦展开 ── */
-    $(input).on('focus', function() {
+    /* ── 聚焦 / 点击展开 ──
+       ESC 收起后输入框还留着焦点，只靠 focus 事件就再也打不开了 */
+    $(input).on('focus click', function() {
         if (rc && rc.children.length > 0)
-            dd.classList.add('open');
+            setOpen(true);
     });
 
     /* ── 外部点击收起 ── */
     $(document).on('click', function(e) {
-        if (!dd.contains(e.target) && e.target !== input) {
-            dd.classList.remove('open');
+        if (!dd.contains(e.target) && e.target !== input &&
+            !e.target.closest('.s-go') && !e.target.closest('.sp-hot-card') &&
+            !e.target.closest('.sp-lang-btn')) {
+            setOpen(false);
             index = -1;
             clear();
         }
@@ -62,10 +73,22 @@
     /* ── 清除按钮 ── */
     $(dd).closest('.search-scope').find('.s-clear').on('click', function() {
         input.value = '';
-        dd.classList.remove('open');
+        setOpen(false);
         index = -1;
         clear();
         input.focus();
+    });
+
+    /* ── 搜索按钮：有结果就打开第一条，没有就重新搜一次 ── */
+    $(dd).closest('.search-scope').find('.s-go').on('click', function() {
+        input.focus();
+        var items = getItems();
+        if (items.length > 0) {
+            var link = items[0].querySelector('.s-result-link');
+            if (link && link.href) window.location.href = link.href;
+        } else if (input.value) {
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
     });
 
     /* ── 键盘 ── */
@@ -73,9 +96,10 @@
         var items = getItems();
         var len = items.length;
 
-        /* [/] 聚焦搜索框（不在搜索框内时） */
-        if (e.keyCode === 191 && document.activeElement !== input) {
-            console.log("聚焦搜索框（不在搜索框内时）")
+        /* [/] 或 ⌘K / Ctrl+K 聚焦搜索框（不在搜索框内时） */
+        var isSlash = e.keyCode === 191 && document.activeElement !== input;
+        var isCmdK = e.keyCode === 75 && (e.metaKey || e.ctrlKey);
+        if (isSlash || isCmdK) {
             e.preventDefault();
             input.focus();
             return;
@@ -86,34 +110,36 @@
 
         /* ↓ */
         if (e.keyCode === 40) {
-            console.log("下");
             e.preventDefault();
             if (len === 0) return;
-            if (!dd.classList.contains('open')) dd.classList.add('open');
+            if (!dd.classList.contains('open')) setOpen(true);
             setActive(index + 1 >= len ? 0 : index + 1);
             return;
         }
 
         /* ↑ */
         if (e.keyCode === 38) {
-            console.log("上");
             e.preventDefault();
             if (len === 0) return;
             setActive(index - 1 < 0 ? len - 1 : index - 1);
             return;
         }
 
-        /* Enter */
-        if (e.keyCode === 13 && index >= 0 && index < len) {
+        /* Enter：优先打开选中项，没有选中项就打开第一条（和蓝色搜索按钮一致） */
+        if (e.keyCode === 13) {
             e.preventDefault();
-            var link = items[index].querySelector('.s-result-link');
-            if (link && link.href) window.location.href = link.href;
+            var target = (index >= 0 && index < len) ? items[index]
+                       : (len > 0 ? items[0] : null);
+            if (target) {
+                var link = target.querySelector('.s-result-link');
+                if (link && link.href) window.location.href = link.href;
+            }
             return;
         }
 
         /* ESC */
         if (e.keyCode === 27) {
-            dd.classList.remove('open');
+            setOpen(false);
             index = -1;
             clear();
             return;
@@ -132,9 +158,9 @@
             index = -1;
             clear();
             if (rc.children.length > 0 && input === document.activeElement)
-                dd.classList.add('open');
+                setOpen(true);
             else if (rc.children.length === 0)
-                dd.classList.remove('open');
+                setOpen(false);
         }).observe(rc, { childList: true });
     }
 }

@@ -9,7 +9,7 @@ tags:
 - Web
 - 漏洞复现
 - 渗透
-- vulnhub
+- Vulnhub
 ---
 
 - categories:

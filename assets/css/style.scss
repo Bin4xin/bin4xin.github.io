@@ -2483,6 +2483,7 @@ nav.pagination span {
   --s-kbd-fg: #656d76;
   --s-sep: #eaeef2;
   --s-result-hover: #f6f8fa;
+  --s-hit-bg: rgba(9, 105, 218, .16);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2505,6 +2506,7 @@ nav.pagination span {
       --s-kbd-fg: #8b949e;
       --s-sep: #21262d;
       --s-result-hover: #161b22;
+      --s-hit-bg: rgba(88, 166, 255, .28);
   }
 }
 
@@ -2610,7 +2612,7 @@ nav.pagination span {
   background: var(--s-border-focus);
   border-radius: 50%;
   cursor: pointer;
-  color: #fff;
+  color: var(--sp-on-accent, #fff);
   transition: opacity .2s, transform .15s;
 }
 
@@ -2722,12 +2724,15 @@ nav.pagination span {
   --sp-accent-hv: #0550ae;
   --sp-border: #d0d7de;
   --sp-shadow: rgba(0,0,0,.06);
+  --sp-seg-bg: #f6f8fa;
+  --sp-seg-hv: rgba(9,105,218,.1);
+  --sp-on-accent: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 120px);
-  padding: 60px 20px 40px;
+  justify-content: flex-start;
+  min-height: calc(100vh - 53px);   /* 53px = 导航高度 */
+  padding: 24px 20px 0;
   text-align: center;
 }
 
@@ -2740,10 +2745,14 @@ nav.pagination span {
       --sp-accent-hv: #79c0ff;
       --sp-border: #30363d;
       --sp-shadow: rgba(0,0,0,.3);
+      --sp-seg-bg: #161b22;
+      --sp-seg-hv: rgba(88,166,255,.16);
+      --sp-on-accent: #0d1117;
   }
 }
 
 .search-page .sp-logo {
+  margin-top: auto;   /* 和页脚的 margin-top:auto 一起，把内容组夹在中间 */
   margin-bottom: 32px;
   opacity: 0;
   animation: sp-logo .6s cubic-bezier(.33,1,.68,1) .05s forwards;
@@ -2769,9 +2778,15 @@ nav.pagination span {
 
 .search-page .sp-footer {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 584px;
+  margin-top: auto;            /* 沉到页面底部，给页面一个「脚」 */
+  padding: 16px 0 28px;
+  border-top: 1px solid var(--sp-border);
   opacity: 0;
   animation: sp-foot .5s cubic-bezier(.33,1,.68,1) .25s forwards;
 }
@@ -2786,38 +2801,162 @@ nav.pagination span {
   color: var(--sp-muted);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
-.search-page .sp-lang a {
+/* ── 语言分段按钮 ──
+   「提供：」是标签，两个语言是胶囊里的两段（图标：文A = 中文，A = 英文），
+   当前语言填实心底色。 */
+.search-page .sp-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--sp-border);
+  border-radius: 999px;
+  background: var(--sp-seg-bg);
+}
+
+.search-page .sp-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;                /* 两个字形宽度不同，固定宽才对称 */
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 6px 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
   color: var(--sp-accent);
-  text-decoration: none;
-  padding: 0 4px;
   font-weight: 500;
-  transition: color .15s;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
 }
 
-.search-page .sp-lang a:hover {
+.search-page .sp-lang-btn:hover {
+  background: var(--sp-seg-hv);
   color: var(--sp-accent-hv);
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
-.search-page .sp-lang .sp-sep {
-  color: var(--sp-border);
-  font-weight: 300;
+.search-page .sp-lang-btn.is-on {
+  background: var(--sp-accent);
+  color: var(--sp-on-accent);
+  font-weight: 700;
+  cursor: default;
 }
+
+.search-page .sp-lang-btn.is-on:hover {
+  background: var(--sp-accent);
+  color: var(--sp-on-accent);
+}
+
+.search-page .sp-lang-btn:focus-visible {
+  outline: 2px solid var(--sp-accent);
+  outline-offset: 2px;
+}
+
+/* ── 热门搜索（卡片） ── */
+.search-page .sp-hot {
+  width: 100%;
+  max-width: 584px;   /* 和搜索框同宽，页面才是一条直柱 */
+  margin: -12px 0 28px;
+}
+
+.search-page .sp-hot-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.search-page .sp-hot-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 14px;
+  border: 1px solid var(--sp-border);
+  border-radius: 16px;
+  background: var(--sp-seg-bg);
+  color: var(--sp-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+}
+
+.search-page .sp-hot-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sp-accent);
+  background: var(--sp-seg-hv);
+}
+
+.search-page .sp-hot-card:focus-visible {
+  outline: 2px solid var(--sp-accent);
+  outline-offset: 2px;
+}
+
+.search-page .sp-hot-ico {
+  flex-shrink: 0;
+  width: 20px;
+  font-size: 17px;
+  line-height: 1;
+  text-align: center;
+  color: var(--sp-accent);
+}
+
+.search-page .sp-hot-txt { min-width: 0; }
+
+.search-page .sp-hot-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sp-text);
+  overflow-wrap: anywhere;
+}
+
+.search-page .sp-hot-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--sp-muted);
+}
+
+@media (max-width: 900px) {
+  .search-page .sp-hot-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-page .sp-hot-card { padding: 14px 16px; }
+}
+
+/* 一开始搜索就收起，把位置让给下拉 */
+.search-page:has(.s-dropdown.open) .sp-hot,
+.search-page:has(#search-input:not(:placeholder-shown)) .sp-hot {
+  display: none;
+}
+
+/* ── 中英切换 ──
+   默认显示中文；切换时给 <html> 加 lang="en"，下面的规则负责显隐。
+   「未找到相关结果」是 SimpleJekyllSearch 每次按键都重绘的 innerHTML，
+   用 CSS 切换比重新初始化搜索实例稳。 */
+.i18n-en { display: none; }
+html[lang="en"] .i18n-zh { display: none; }
+html[lang="en"] .i18n-en { display: inline; }
 
 .search-page .sp-links {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
+  gap: 4px 16px;
 }
 
 .search-page .sp-link {
   font-size: 12px;
-  color: var(--sp-subtle);
+  color: var(--sp-link, var(--sp-subtle));
   text-decoration: none;
   transition: color .15s;
   display: inline-flex;
@@ -2826,7 +2965,7 @@ nav.pagination span {
 }
 
 .search-page .sp-link:hover {
-  color: var(--sp-accent);
+  color: var(--sp-link-hv, var(--sp-accent));
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -2837,9 +2976,16 @@ nav.pagination span {
 }
 
 @media (max-width: 640px) {
-  .search-page { padding: 40px 16px 32px; }
+  .search-page { min-height: calc(100vh - 97px); padding: 24px 16px 0; }
   .search-page .sp-logo img { max-height: 64px; }
   .search-page .sp-logo { margin-bottom: 24px; }
+  .search-page .sp-footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 0 20px;
+  }
+  .search-page .sp-links { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2864,6 +3010,7 @@ nav.pagination span {
   padding: 10px 14px;
   text-decoration: none;
   color: var(--s-text);
+  text-align: left;
   transition: background .12s ease;
   cursor: pointer;
 }
@@ -2886,7 +3033,7 @@ nav.pagination span {
 
 .search-scope .s-result-link:hover .s-result-icon {
   background: var(--s-border-focus);
-  color: #ffffff;
+  color: var(--sp-on-accent, #fff);
 }
 
 .search-scope .s-result-body {
@@ -2920,6 +3067,40 @@ nav.pagination span {
   line-height: 1.3;
 }
 
+.search-scope .s-result-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.search-scope .s-result-meta .s-result-url {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-scope .s-result-date {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--s-icon);
+  opacity: .75;
+  white-space: nowrap;
+}
+
+.search-scope .s-result-date:empty { display: none; }
+
+/* ── 命中字段徽标：标题没命中时，说明这条是靠哪个字段搜出来的 ── */
+.search-scope .s-result-field {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--s-surface);
+  color: var(--s-footer-text);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 .search-scope .s-result-arrow {
   flex-shrink: 0;
   display: flex;
@@ -2934,6 +3115,50 @@ nav.pagination span {
   opacity: 1;
   transform: translateX(0);
 }
+
+/* ── 类型图标：模板里放了 5 个，按 data-type 只显示一个 ── */
+.search-scope .s-result-icon .s-ico {
+  display: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.search-scope .s-result-item[data-type="blog"] .s-ico-blog,
+.search-scope .s-result-item[data-type="daily"] .s-ico-daily,
+.search-scope .s-result-item[data-type="about"] .s-ico-about,
+.search-scope .s-result-item[data-type="top"] .s-ico-top,
+.search-scope .s-result-item[data-type="any"] .s-ico-any,
+.search-scope .s-result-item:not([data-type]) .s-ico-any {
+  display: block;
+}
+
+/* ── 关键词高亮 ── */
+.search-scope .s-hit {
+  background: var(--s-hit-bg);
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/* ── 结果计数 ── */
+.search-scope .s-head {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px 6px;
+  border-bottom: 1px solid var(--s-sep);
+  font-size: 12px;
+  color: var(--s-footer-text);
+}
+
+.search-scope .s-head[hidden] { display: none; }
+
+.search-scope .s-head b {
+  color: var(--s-text);
+  font-weight: 700;
+}
+
+.search-scope .s-head .s-count-cap { opacity: .8; }
 
 /* ── Empty state ── */
 .search-scope .s-result-empty {
@@ -2961,6 +3186,46 @@ nav.pagination span {
   font-size: 12px;
   color: var(--s-icon);
 }
+
+/* ── 无结果时的热门建议 ── */
+.search-scope .s-empty-sug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.search-scope .s-empty-sug-lbl {
+  font-size: 12px;
+  color: var(--s-footer-text);
+}
+
+.search-scope .s-empty-sug-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.search-scope .s-sug {
+  padding: 3px 10px;
+  border: 1px solid var(--s-border);
+  border-radius: 999px;
+  background: var(--s-surface);
+  color: var(--s-text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.search-scope .s-sug:hover {
+  border-color: var(--s-border-focus);
+  color: var(--s-border-focus);
+}
 /* ── 键盘/点击选中态 ── */
 .search-scope .s-result-active .s-result-link {
     background: var(--s-result-hover);
@@ -2968,7 +3233,7 @@ nav.pagination span {
 
 .search-scope .s-result-active .s-result-icon {
     background: var(--s-border-focus);
-    color: #ffffff;
+    color: var(--sp-on-accent, #fff);
 }
 
 .search-scope .s-result-active .s-result-title {

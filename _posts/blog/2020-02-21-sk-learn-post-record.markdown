@@ -6,7 +6,7 @@ wrench: 2020-02-25
 author: Bin4xin
 categories:
     - blog
-    - python
+    - Python
     - 笔记
     - 运维
 permalink: /blog/2020/sk_learn/record/

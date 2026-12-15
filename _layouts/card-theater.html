@@ -5,6 +5,11 @@ layout: index
 <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
 <link rel="stylesheet" href="/assets/css/card-theater.css">
 
+{% comment %}
+  导航必须放在布局里：页面内容 {{ content }} 会被塞进 .swiper-wrapper，
+  在页面里 include nav.html 会让导航变成一张轮播卡片。
+{% endcomment %}
+{% include nav.html %}
 
 <main class="ct-wrapper">
   {% if site.harmony %}

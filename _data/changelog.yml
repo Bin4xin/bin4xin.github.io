@@ -159,6 +159,15 @@ years:
     highlight: "ACTIVE"
     highlight_zh: "活跃开发"
     entries:
+      - { date: "12/16", text: "🎉🎉 WEB大版本更新到4.0.0 🎉🎉", link_label: "_config.yml", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L9" }
+      - { date: "12/16", text: "feat: /search 热门搜索改为卡片：图标 + 标签名 + 文章数，删除「热门搜索」字样；桌面 4 列 / 移动 2 列，搜索时自动收起", link_label: "search.html", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html" }
+      - { date: "12/16", text: "feat: /search 版式重排：内容组在导航与底栏之间居中、卡片与搜索框同宽、页脚改为底栏（语言切换 + 链接）", link_label: "style.scss", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss" }
+      - { date: "12/16", text: "fix: 修复全文检索失效：search.json 的 base64 正文解码后再参与匹配；按 标题 > 标签 > 分类 > 链接 > 正文 排序，只显示前 20 条", link_label: "search.json", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/search.json" }
+      - { date: "12/16", text: "feat: 搜索结果新增命中字段徽标（标签 / 分类 / 正文 / 链接 / 日期），无结果时给出热门标签建议", link_label: "search.html", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html" }
+      - { date: "12/16", text: "feat: 搜索框新增 ⌘K / Ctrl+K 聚焦；ESC 收起后点击输入框可重新展开；/search?keyword= 旧链接直接展开结果", link_label: "oh-sentry.js", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/js/oh-sentry.js" }
+      - { date: "12/16", text: "feat: /blog/ 视图切换与 /search 语言切换改为图标按钮（保留 title / aria-label / aria-pressed）", link_label: "blog/index.html", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/blog/index.html" }
+      - { date: "12/16", text: "chore: 删除搜索页配色预览面板与 5 套预览配色（CSS 341 行 + JS 73 行），保留默认配色", link_label: "style.scss", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss" }
+      - { date: "12/16", text: "chore: 标签规范化（vulnhub → Vulnhub、python → Python、FRIDA → Frida）；修复 daily 文章图片", link_label: "_posts", link: "https://github.com/Bin4xin/bin4xin.github.io/tree/main/_posts" }
       - { date: "12/15", text: "feat: 新增站点设计基线页：主色 #82318E、四套大字报撞色、海报卡 / 时间线 / 诗句墙 / 图标规范", link_label: "sentinel-design.md", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/sentinel-design.md" }
       - { date: "12/15", text: "通知组新增「Sentinel Design」卡片指向设计基线页；修正 svg_link / display_bg_link 缺省时渲染空 img 的问题", link_label: "notes.yml", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/_data/notes.yml" }
       - { date: "12/15", text: "dual-player 视频源切换条重做：链接改为 button、主色描边、当前源 is-active 高亮并支持键盘操作；修复 fab fa-youtube-play 图标不显示", link_label: "dual-player.html", link: "https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/extensions/dual-player.html" }

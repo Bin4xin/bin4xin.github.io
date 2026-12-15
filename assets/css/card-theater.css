@@ -317,6 +317,33 @@
     .ct-stage{margin-left:0;height:70vh}
     .ct-wrapper{flex-direction:column}
     .ct-swiper .swiper-slide{width:260px;height:360px}
+    /* 侧栏堆叠后备注和模式按钮贴死：给间距，按钮收成左对齐胶囊 */
+    .ct-info-desc{margin-bottom:12px}
+    .ct-info-note{margin-bottom:16px;padding:7px 10px;font-size:.7rem;line-height:1.55}
+    .ct-mode-btn{width:auto;align-self:flex-start;margin-top:0;padding:9px 14px;font-size:.68rem}
+  }
+
+  /* ── 全站导航接入 theater 页 ────────────────────────────────
+     舞台恒定纯黑，导航不跟随系统亮/暗主题；
+     桌面端导航改 fixed 脱离文档流，侧栏 / 舞台让出 53px，避免多出一条滚动条。
+     选择器带 :root:has() 是为了压过 style.scss 里 :root:not([data-theme]) 的亮色规则。 */
+  :root:has(.ct-wrapper) body{background:#000}
+  :root:has(.ct-wrapper) body .sentinel-nav{background:rgba(0,0,0,.55);border-bottom-color:rgba(255,255,255,.08)}
+  :root:has(.ct-wrapper) body .sentinel-nav-name{color:#f0f0f0}
+  :root:has(.ct-wrapper) body .sentinel-nav-item a{color:rgba(255,255,255,.55)}
+  :root:has(.ct-wrapper) body .sentinel-nav-item a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  :root:has(.ct-wrapper) body .sentinel-nav-item.active a{color:#fff;background:rgba(191,90,242,.15)}
+  :root:has(.ct-wrapper) body .sentinel-nav-sep{background:rgba(255,255,255,.08)}
+  :root:has(.ct-wrapper) body .sentinel-nav-right a{color:rgba(255,255,255,.5)}
+  :root:has(.ct-wrapper) body .sentinel-nav-right a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  :root:has(.ct-wrapper) body .sentinel-nav-toggle{border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+
+  @media(min-width:901px){
+    :root:has(.ct-wrapper) body .sentinel-nav{position:fixed;inset:0 0 auto 0}
+    /* padding-top 而不是 margin-top：margin 会和 body 的上外边距折叠，把整页顶下去 53px */
+    :root:has(.ct-wrapper) .ct-wrapper{box-sizing:border-box;padding-top:53px;min-height:100vh}
+    :root:has(.ct-wrapper) .ct-sidebar{top:53px;height:calc(100vh - 53px)}
+    :root:has(.ct-wrapper) .ct-stage{height:calc(100vh - 53px)}
   }
 
   /* ── Wrapper ── */

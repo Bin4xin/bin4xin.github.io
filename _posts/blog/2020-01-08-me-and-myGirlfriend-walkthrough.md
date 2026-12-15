@@ -8,7 +8,7 @@ categories:
   - blog
   - 漏洞复现
   - 渗透
-  - vulnhub
+  - Vulnhub
 permalink: /blog/2020/vulnhub-me-and-myGirlfriend/
 ---
 

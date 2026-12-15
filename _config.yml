@@ -6,7 +6,7 @@ brand: SENTINEL SECURITY, LAB
 description: 哨兵安全实验室
 baseurl: "" #important: start with /
 url: "https://bin4xin.github.io"
-web_version: ver 3.2.0
+web_version: ver 4.0.0
 script_version: ver 1.0.2
 timezone: Asia/Shanghai #set timezone to display build time correctly
 highlighter: rouge
@@ -19,21 +19,7 @@ kramdown:
 permalink: "/:categories/:year/:title/"
 
 excerpt_separator: <!--more--> #use this in posts to define how long the excerpt of the post (that is shown on the Blog page) is
-plugins: ["jekyll-paginate-v2", "jekyll-toc", "jekyll-roman"]
-
-# jekyll-paginate-v2 配置，只对 blog 分类分页
-pagination:
-  enabled: true
-  per_page: 3
-  permalink: '/page/:num/'
-  title: ':title - 第 :num 页'
-  limit: 0
-  sort_field: 'date'
-  sort_reverse: true
-  trail:
-    before: 2
-    after: 2
-  category: 'blog'
+plugins: [ "jekyll-toc", "jekyll-roman"]
 
 #--[toc plugin], while run jekyll to build sites, jekyll-toc could define some to display:
 #--the toc class

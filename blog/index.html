@@ -299,9 +299,13 @@ permalink: /blog/
 }
 
 .bl-view-switch button {
-    padding: 3px 12px;
-    font-size: .75rem;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;              /* 两个字形宽度不同，固定宽才对称 */
+    padding: 5px 0;
+    font-size: .85rem;
+    line-height: 1;
     color: var(--c-fg);
     background: transparent;
     border: 0;
@@ -311,6 +315,7 @@ permalink: /blog/
 .bl-view-switch button + button { border-left: 2px solid var(--c-edge); }
 .bl-view-switch button:hover { background: var(--c-hover); }
 .bl-view-switch button.is-on { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+.bl-view-switch button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
 
 /* ==========================================================================
    年份分组 + 文章行
@@ -584,9 +589,9 @@ permalink: /blog/
             <div class="bl-tools-row">
                 <span class="bl-tools-label">年份</span>
                 {% for y in years %}<a class="bl-year-link" href="#y{{ y }}">{{ y }}</a>{% endfor %}
-                <span class="bl-view-switch" role="group" aria-label="列表视图切换">
-                    <button type="button" data-view-btn="list" class="is-on" aria-pressed="true">列表</button>
-                    <button type="button" data-view-btn="cards" aria-pressed="false">卡片</button>
+                <span class="bl-view-switch" role="group" aria-label="视图切换：列表 / 卡片">
+                    <button type="button" data-view-btn="list" class="is-on" aria-pressed="true" title="列表" aria-label="列表"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button>
+                    <button type="button" data-view-btn="cards" aria-pressed="false" title="卡片" aria-label="卡片"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button>
                 </span>
             </div>
         </div>

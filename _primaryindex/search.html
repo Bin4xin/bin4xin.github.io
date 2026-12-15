@@ -11,21 +11,67 @@ permalink: /search
     <div class="sp-search">
         {% include search.html %}
     </div>
+    <div class="sp-hot" id="sp-hot" role="group" aria-label="热门搜索 Trending">
+        <span class="sp-hot-list">
+            {%- assign hot = "" | split: "" -%}
+            {%- for tag in site.tags -%}
+                {%- comment -%} 计数补零到 5 位，sort 才能按数字大小排 {%- endcomment -%}
+                {%- assign n = tag[1].size | prepend: "00000" | slice: -5, 5 -%}
+                {%- assign item = n | append: "|" | append: tag[0] -%}
+                {%- assign hot = hot | push: item -%}
+            {%- endfor -%}
+            {%- assign hot = hot | sort | reverse -%}
+            {%- for item in hot limit: 8 -%}
+                {%- assign parts = item | split: "|" -%}
+                {%- assign tagname = parts[1] -%}
+                {%- assign count = parts[0] | plus: 0 -%}
+                {%- comment -%} 卡片只有四分之一宽，太长的标签名缩写显示，悬停 title 看全名 {%- endcomment -%}
+                {%- assign shown = tagname -%}
+                {%- if tagname == "Android Reverse" -%}{%- assign shown = "Android" -%}{%- endif -%}
+                {%- assign ico = "fa-solid fa-tag" -%}
+                {%- case tagname -%}
+                    {%- when "笔记" -%}{%- assign ico = "fa-solid fa-note-sticky" -%}
+                    {%- when "Web" -%}{%- assign ico = "fa-solid fa-globe" -%}
+                    {%- when "渗透" -%}{%- assign ico = "fa-solid fa-user-secret" -%}
+                    {%- when "Android Reverse" -%}{%- assign ico = "fa-brands fa-android" -%}
+                    {%- when "漏洞复现" -%}{%- assign ico = "fa-solid fa-bug" -%}
+                    {%- when "信息搜集" -%}{%- assign ico = "fa-solid fa-magnifying-glass-chart" -%}
+                    {%- when "Vulnhub" -%}{%- assign ico = "fa-solid fa-box-open" -%}
+                    {%- when "安全工具" -%}{%- assign ico = "fa-solid fa-screwdriver-wrench" -%}
+                    {%- when "CVE" -%}{%- assign ico = "fa-solid fa-triangle-exclamation" -%}
+                    {%- when "CTF" -%}{%- assign ico = "fa-solid fa-flag" -%}
+                    {%- when "Python" -%}{%- assign ico = "fa-brands fa-python" -%}
+                    {%- when "Frida" -%}{%- assign ico = "fa-solid fa-code" -%}
+                {%- endcase -%}
+                <button type="button" class="sp-hot-card" data-q="{{ tagname | escape }}" title="{{ tagname | escape }}">
+                    <span class="sp-hot-ico" aria-hidden="true"><i class="{{ ico }}"></i></span>
+                    <span class="sp-hot-txt">
+                        <span class="sp-hot-name">{{ shown | escape }}</span>
+                        <span class="sp-hot-meta"><span class="i18n-zh">{{ count }} 篇文章</span><span class="i18n-en">{{ count }} posts</span></span>
+                    </span>
+                </button>
+            {%- endfor -%}
+        </span>
+    </div>
     <div class="sp-footer">
-        <div class="sp-lang">
-            提供：<strong>中文CN</strong><span class="sp-sep">|</span><a href="#">英文EN</a>
+        <div class="sp-lang" role="group" aria-label="语言 / Language">
+            <span class="sp-lang-lbl"><span class="i18n-zh">提供：</span><span class="i18n-en">Available:</span></span>
+            <span class="sp-seg">
+                <button type="button" class="sp-lang-btn is-on" data-lang-btn="zh" aria-pressed="true" title="中文" aria-label="中文"><i class="fa-solid fa-language" aria-hidden="true"></i></button>
+                <button type="button" class="sp-lang-btn" data-lang-btn="en" aria-pressed="false" title="English" aria-label="English"><i class="fa-solid fa-font" aria-hidden="true"></i></button>
+            </span>
         </div>
         <div class="sp-links">
             <a class="sp-link" href="/changelog/" target="_blank">
-                查看更新日志
+                <span class="i18n-zh">查看更新日志</span><span class="i18n-en">Changelog</span>
                 <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
             </a>
             <a class="sp-link" href="{{site.githubAccess}}/{{site.githubRepos}}/issues/new?labels=Search+feedback&template=2-bug_report.yaml&title={{page.path}}反馈搜索结果/feedback" target="_blank">
-                无关搜索结果反馈
+                <span class="i18n-zh">无关搜索结果反馈</span><span class="i18n-en">Report</span>
                 <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
             </a>
             <a class="sp-link" href="{{site.githubAccess}}/{{site.githubRepos}}/edit/{{site.githubRepos-Branch}}/{{page.path}}" target="_blank">
-                帮助我们完善此页
+                <span class="i18n-zh">帮助我们完善此页</span><span class="i18n-en">Help improve</span>
                 <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
             </a>
         </div>
@@ -61,27 +107,287 @@ function base64Decode(str) {
 }
 
 $.getJSON("search.json", function (json) {
-    console.log("加载 search.json 成功，条目数:", json.length);
+    /* search.json 里的 content 是 base64（外面还套了一层 jsonify），
+       而库是拿原串去匹配的 —— 不解码的话「正文检索」等于没开。
+       这里先解码成纯文本再喂给库；limit 放开到全量，
+       相关性排序和「只显示前 20 条」交给 initDecorate。 */
+    const data = json.map(function (it) {
+        let content = it.content;
+        if (typeof content === "string" && content) {
+            const decoded = base64Decode(content);
+            try {
+                const parsed = JSON.parse(decoded);
+                content = typeof parsed === "string" ? parsed : decoded;
+            } catch (e) {
+                content = decoded;
+            }
+        }
+        return {
+            title: it.title,
+            category: it.category,
+            tags: it.tags,
+            url: it.url,
+            date: it.date,
+            content: content
+        };
+    });
+
     const sjs = SimpleJekyllSearch({
         searchInput: sbox,
         resultsContainer: document.getElementById("results-container"),
-        json: json,
+        json: data,
         searchResultTemplate:
             '{% include search-provider/results-container.html mode="searchResultTemplate" %}',
         noResultsText:
             '{% include search-provider/results-container.html mode="noResultsText" %}',
-        limit: 8,
-        templateMiddleware: function (prop, value, template) {
-            if (prop === "content" && value && typeof value === "string") {
-                console.log(value.substring(0, 50));
-                const decoded = base64Decode(value);
-                if (decoded !== value) return decoded;
-            }
-            return undefined;
-        },
+        limit: data.length
     });
-    if (mykeyword) sjs.search(mykeyword);
+    if (mykeyword) {
+        sjs.search(mykeyword);
+        /* 旧链接 /search?keyword=xxx 进来直接展开结果，不然渲染了也看不见 */
+        var dd0 = document.getElementById("s-dropdown");
+        if (dd0 && document.getElementById("results-container").children.length > 0) {
+            dd0.classList.add("open");
+            sbox.setAttribute("aria-expanded", "true");
+        }
+    }
+    initDecorate(data);
     }).fail(function (jqXHR, textStatus, errorThrown) {
     console.error("Load search.json failed:", textStatus, errorThrown);
 });
+
+/* ── 结果装饰 ──
+   SimpleJekyllSearch 每次按键都重绘 innerHTML，模板里放不了类型图标、高亮和排序，
+   所以在渲染完成后统一补：类型图标 / 关键词高亮 / 命中字段 / 相关性排序 / 结果计数 / 无结果建议。 */
+function initDecorate(data) {
+    var input = document.getElementById('search-input');
+    var rc = document.getElementById('results-container');
+    var head = document.getElementById('s-head');
+    if (!input || !rc) return;
+
+    var LIMIT = 20;
+    /* 命中字段的优先级：标题 > 标签 > 分类 > 链接 > 日期/正文 */
+    var FIELDS = ['title', 'tags', 'category', 'url', 'date', 'content'];
+    var SCORE = { title: 4, tags: 3, category: 2, url: 1, date: 0, content: 0 };
+    var LABEL = {
+        tags: ['标签', 'Tags'],
+        category: ['分类', 'Category'],
+        url: ['链接', 'URL'],
+        date: ['日期', 'Date'],
+        content: ['正文', 'Body']
+    };
+
+    var byUrl = {};
+    data.forEach(function (it) { if (it && it.url) byUrl[it.url] = it; });
+
+    function typeOf(url) {
+        if (!url) return 'any';
+        if (url.indexOf('/blog/') === 0) return 'blog';
+        if (url.indexOf('/daily/') === 0) return 'daily';
+        if (url.indexOf('/about/') === 0) return 'about';
+        if (url.indexOf('/top/') === 0) return 'top';
+        return 'any';
+    }
+
+    function wordsOf(q) {
+        return q.trim().toLowerCase().split(' ').filter(Boolean);
+    }
+
+    /* 与库的 LiteralSearchStrategy 一致：所有词都要在同一个字段里出现 */
+    function matchField(item, ws) {
+        for (var i = 0; i < FIELDS.length; i++) {
+            var v = item[FIELDS[i]];
+            if (typeof v !== 'string' || !v) continue;
+            var s = v.toLowerCase();
+            if (ws.every(function (w) { return s.indexOf(w) >= 0; })) return FIELDS[i];
+        }
+        return null;
+    }
+
+    function countMatches(ws) {
+        if (!ws.length) return 0;
+        return data.filter(function (item) { return matchField(item, ws) !== null; }).length;
+    }
+
+    function highlight(el, re) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+            var parts = node.nodeValue.split(re);
+            if (parts.length < 2) return;
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part, i) {
+                if (!part) return;
+                if (i % 2 === 1) {
+                    var m = document.createElement('mark');
+                    m.className = 's-hit';
+                    m.textContent = part;
+                    frag.appendChild(m);
+                } else {
+                    frag.appendChild(document.createTextNode(part));
+                }
+            });
+            node.parentNode.replaceChild(frag, node);
+        });
+    }
+
+    /* 标题没命中时挂个小徽标，说明这条是靠哪个字段搜出来的 */
+    function addBadge(li, field) {
+        if (!field || field === 'title' || !LABEL[field]) return;
+        var meta = li.querySelector('.s-result-meta');
+        if (!meta || meta.querySelector('.s-result-field')) return;
+        var span = document.createElement('span');
+        span.className = 's-result-field';
+        ['i18n-zh', 'i18n-en'].forEach(function (cls, i) {
+            var t = document.createElement('span');
+            t.className = cls;
+            t.textContent = LABEL[field][i];
+            span.appendChild(t);
+        });
+        meta.appendChild(span);
+    }
+
+    /* 没结果时给几个热门标签，省得再想关键词 */
+    function addSuggest(empty) {
+        if (!empty || empty.querySelector('.s-empty-sug')) return;
+        var cards = document.querySelectorAll('.sp-hot-card');
+        var box = document.createElement('div');
+        box.className = 's-empty-sug';
+        var lbl = document.createElement('span');
+        lbl.className = 's-empty-sug-lbl';
+        lbl.innerHTML = '<span class="i18n-zh">试试这些</span><span class="i18n-en">Try these</span>';
+        box.appendChild(lbl);
+        var list = document.createElement('span');
+        list.className = 's-empty-sug-list';
+        Array.prototype.forEach.call(cards, function (c, i) {
+            if (i >= 5) return;
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 's-sug';
+            b.setAttribute('data-q', c.getAttribute('data-q'));
+            b.textContent = c.getAttribute('data-q');
+            list.appendChild(b);
+        });
+        box.appendChild(list);
+        empty.appendChild(box);
+    }
+
+    function decorate() {
+        var q = input.value.trim();
+        var items = rc.querySelectorAll('.s-result-item');
+        if (!q) { if (head) head.hidden = true; return; }
+
+        var ws = wordsOf(q);
+        var re = ws.length ? new RegExp('(' + ws.map(function (w) {
+            return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('|') + ')', 'gi') : null;
+
+        var arr = [];
+        Array.prototype.forEach.call(items, function (li, i) {
+            var urlEl = li.querySelector('.s-result-url');
+            var url = urlEl ? urlEl.textContent : '';
+            /* 排序会再次触发 observer，所以每条只装饰一次 */
+            if (!li.hasAttribute('data-deco')) {
+                li.setAttribute('data-deco', '1');
+                li.setAttribute('data-type', typeOf(url));
+                var t = li.querySelector('.s-result-title');
+                if (re) {
+                    if (t) highlight(t, re);
+                    if (urlEl) highlight(urlEl, re);
+                }
+            }
+            var item = byUrl[url];
+            var f = item ? matchField(item, ws) : null;
+            addBadge(li, f);
+            arr.push({ li: li, score: f ? SCORE[f] : -1, i: i });
+        });
+
+        /* 相关性排序 + 只留前 LIMIT 条（库那边 limit 是全量） */
+        arr.sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+        arr.slice(LIMIT).forEach(function (o) {
+            if (o.li.parentNode) o.li.parentNode.removeChild(o.li);
+        });
+        var keep = arr.slice(0, LIMIT);
+        if (keep.some(function (o, idx) { return rc.children[idx] !== o.li; })) {
+            keep.forEach(function (o) { rc.appendChild(o.li); });
+        }
+
+        if (!head) return;
+        var shown = keep.length;
+        if (!shown) {
+            head.hidden = true;
+            addSuggest(rc.querySelector('.s-result-empty'));
+            return;
+        }
+        var total = countMatches(ws);
+        Array.prototype.forEach.call(head.querySelectorAll('.s-count-num'), function (n) {
+            n.textContent = total;
+        });
+        Array.prototype.forEach.call(head.querySelectorAll('.s-count-cap'), function (c, i) {
+            c.textContent = total > shown
+                ? (i === 0 ? '，仅显示前 ' + shown + ' 条' : ', showing first ' + shown)
+                : '';
+        });
+        head.hidden = false;
+    }
+
+    new MutationObserver(decorate).observe(rc, { childList: true });
+    decorate();
+
+    /* 热门卡片 / 无结果建议：点一下填进搜索框并立刻搜 */
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.sp-hot-card, .s-sug') : null;
+        if (!b) return;
+        input.focus();
+        input.value = b.getAttribute('data-q');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+}
+
+/* ── 中英切换 ──
+   可见文字走 CSS（.i18n-zh / .i18n-en，靠 html[lang] 显隐），
+   这里的 JS 只负责 CSS 改不了的属性：placeholder / aria-label / title。 */
+(function () {
+    var KEY = 'sp-lang';
+    var root = document.documentElement;
+
+    function applyLang(lang) {
+        root.setAttribute('lang', lang);
+        document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+            var v = el.getAttribute('data-' + lang);
+            if (el.hasAttribute('data-i18n-attr')) {
+                el.setAttribute('aria-label', v);
+                el.setAttribute('title', v);
+                if (el.tagName === 'INPUT') el.setAttribute('placeholder', v);
+            } else {
+                el.textContent = v;
+            }
+        });
+        document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+            var on = b.getAttribute('data-lang-btn') === lang;
+            b.classList.toggle('is-on', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.title = lang === 'en' ? 'Search' : '搜索';
+    }
+
+    var lang = 'zh';
+    try { lang = localStorage.getItem(KEY) || 'zh'; } catch (e) {}
+    if (lang !== 'zh' && lang !== 'en') lang = 'zh';
+    applyLang(lang);
+
+    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var l = b.getAttribute('data-lang-btn');
+            applyLang(l);
+            try { localStorage.setItem(KEY, l); } catch (e) {}
+            /* 下拉开着时把焦点还给搜索框，ESC / 方向键才能继续用 */
+            var dd = document.getElementById('s-dropdown');
+            var input = document.getElementById('search-input');
+            if (dd && input && dd.classList.contains('open')) input.focus();
+        });
+    });
+})();
+
 </script>

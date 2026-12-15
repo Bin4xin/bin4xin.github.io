@@ -16,6 +16,15 @@
 
 | 日期 | 变更内容 | 备注 |
 |:---|:---|:---|
+| 2026/12/16 | 🎉🎉 WEB大版本更新到4.0.0 🎉🎉 | [_config.yml](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L9) |
+| 2026/12/16 | feat: /search 热门搜索改为卡片：图标 + 标签名 + 文章数，删除「热门搜索」字样；桌面 4 列 / 移动 2 列，搜索时自动收起 | [search.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html) |
+| 2026/12/16 | feat: /search 版式重排：内容组在导航与底栏之间居中、卡片与搜索框同宽、页脚改为底栏（语言切换 + 链接） | [style.scss](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss) |
+| 2026/12/16 | fix: 修复全文检索失效：search.json 的 base64 正文解码后再参与匹配；按 标题 > 标签 > 分类 > 链接 > 正文 排序，只显示前 20 条 | [search.json](https://github.com/Bin4xin/bin4xin.github.io/blob/main/search.json) |
+| 2026/12/16 | feat: 搜索结果新增命中字段徽标（标签 / 分类 / 正文 / 链接 / 日期），无结果时给出热门标签建议 | [search.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html) |
+| 2026/12/16 | feat: 搜索框新增 ⌘K / Ctrl+K 聚焦；ESC 收起后点击输入框可重新展开；/search?keyword= 旧链接直接展开结果 | [oh-sentry.js](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/js/oh-sentry.js) |
+| 2026/12/16 | feat: /blog/ 视图切换与 /search 语言切换改为图标按钮（保留 title / aria-label / aria-pressed） | [blog/index.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/blog/index.html) |
+| 2026/12/16 | chore: 删除搜索页配色预览面板与 5 套预览配色（CSS 341 行 + JS 73 行），保留默认配色 | [style.scss](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss) |
+| 2026/12/16 | chore: 标签规范化（vulnhub → Vulnhub、python → Python、FRIDA → Frida）；修复 daily 文章图片 | [_posts](https://github.com/Bin4xin/bin4xin.github.io/tree/main/_posts) |
 | 2026/12/15 | feat: 新增站点设计基线页：主色 #82318E、四套大字报撞色、海报卡 / 时间线 / 诗句墙 / 图标规范 | [sentinel-design.md](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/sentinel-design.md) |
 | 2026/12/15 | 通知组新增「Sentinel Design」卡片指向设计基线页；修正 svg_link / display_bg_link 缺省时渲染空 img 的问题 | [notes.yml](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_data/notes.yml) |
 | 2026/12/15 | dual-player 视频源切换条重做：链接改为 button、主色描边、当前源 is-active 高亮并支持键盘操作；修复 fab fa-youtube-play 图标不显示 | [dual-player.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/extensions/dual-player.html) |

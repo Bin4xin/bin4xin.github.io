@@ -6,7 +6,7 @@ author: Bin4xin
 categories:
     - blog
 tags:
-    - vulnhub
+    - Vulnhub
     - 漏洞复现
     - CVE
     - 笔记
