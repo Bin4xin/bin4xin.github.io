@@ -443,9 +443,13 @@
 }
 
 .bl-view-switch button {
-    padding: 3px 12px;
-    font-size: .75rem;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;              /* 两个字形宽度不同，固定宽才对称 */
+    padding: 5px 0;
+    font-size: .85rem;
+    line-height: 1;
     color: var(--c-fg);
     background: transparent;
     border: 0;
@@ -455,6 +459,7 @@
 .bl-view-switch button + button { border-left: 2px solid var(--c-edge); }
 .bl-view-switch button:hover { background: var(--c-hover); }
 .bl-view-switch button.is-on { color: var(--c-hot-fg); background: var(--c-hot-bg); }
+.bl-view-switch button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
 
 /* ==========================================================================
    年份分组 + 文章行
@@ -944,9 +949,9 @@
             <div class="bl-tools-row">
                 <span class="bl-tools-label">年份</span>
                 <a class="bl-year-link" href="#y2026">2026</a><a class="bl-year-link" href="#y2025">2025</a><a class="bl-year-link" href="#y2024">2024</a><a class="bl-year-link" href="#y2022">2022</a><a class="bl-year-link" href="#y2021">2021</a><a class="bl-year-link" href="#y2020">2020</a><a class="bl-year-link" href="#y2019">2019</a>
-                <span class="bl-view-switch" role="group" aria-label="列表视图切换">
-                    <button type="button" data-view-btn="list" class="is-on" aria-pressed="true">列表</button>
-                    <button type="button" data-view-btn="cards" aria-pressed="false">卡片</button>
+                <span class="bl-view-switch" role="group" aria-label="视图切换：列表 / 卡片">
+                    <button type="button" data-view-btn="list" class="is-on" aria-pressed="true" title="列表" aria-label="列表"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button>
+                    <button type="button" data-view-btn="cards" aria-pressed="false" title="卡片" aria-label="卡片"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button>
                 </span>
             </div>
         </div>
@@ -1435,7 +1440,7 @@
                                 <a class="bl-row" href="/blog/2025/Android-Frida-Learning/">
                                     <span class="bl-row-title">AndroidFRIDA脚本系列</span>
                                     <span class="bl-row-tags">
-                                        <span class="bl-token">Android</span><span class="bl-token">FRIDA</span>
+                                        <span class="bl-token">Android</span><span class="bl-token">Frida</span>
                                         
                                     </span>
                                     <span class="bl-row-date">2025/03/11</span>
@@ -3053,7 +3058,7 @@
                                 <a class="bl-row" href="/blog/2020/inside-internet-walk-through/">
                                     <span class="bl-row-title">「信息搜集」:漫谈一些在内网的信息搜集技巧</span>
                                     <span class="bl-row-tags">
-                                        <span class="bl-token">vulnhub</span><span class="bl-token">内网</span>
+                                        <span class="bl-token">Vulnhub</span><span class="bl-token">内网</span>
                                         <span class="bl-token bl-token--upd" title="最后更新 2021/03/19">↻</span>
                                     </span>
                                     <span class="bl-row-date">2020/06/8</span>
@@ -3070,7 +3075,7 @@
                                 <a class="bl-row" href="/blog/2020/howto-use-docker-elegantly/">
                                     <span class="bl-row-title">「Docker」:use docker elegant:)</span>
                                     <span class="bl-row-tags">
-                                        <span class="bl-token">vulnhub</span><span class="bl-token">漏洞复现</span>
+                                        <span class="bl-token">Vulnhub</span><span class="bl-token">漏洞复现</span>
                                         
                                     </span>
                                     <span class="bl-row-date">2020/05/27</span>
@@ -3087,7 +3092,7 @@
                                 <a class="bl-row" href="/blog/2020/structs-2-vuln-poc/">
                                     <span class="bl-row-title">「Struts2」:Apache-Struts2框架漏洞复现</span>
                                     <span class="bl-row-tags">
-                                        <span class="bl-token">vulnhub</span><span class="bl-token">漏洞复现</span>
+                                        <span class="bl-token">Vulnhub</span><span class="bl-token">漏洞复现</span>
                                         
                                     </span>
                                     <span class="bl-row-date">2020/05/26</span>
@@ -3240,7 +3245,7 @@
                                 <a class="bl-row" href="/blog/2020/pip-unknown-encoding/">
                                     <span class="bl-row-title">「Terminal」:pip报错'unkown-encoding'</span>
                                     <span class="bl-row-tags">
-                                        <span class="bl-token">python</span><span class="bl-token">Terminal</span>
+                                        <span class="bl-token">Python</span><span class="bl-token">Terminal</span>
                                         
                                     </span>
                                     <span class="bl-row-date">2020/04/1</span>
@@ -4451,7 +4456,7 @@
       <div class="ftr-tertiary-inner">
         <ul class="ftr-nav-list">
           <li>
-            <span>© 2019-2026 </span>
+            <span>© 2019-2026</span>
           </li>
           
           <li>

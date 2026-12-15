@@ -87,7 +87,7 @@
       <div class="cl-stat">
         
         
-        <span class="cl-stat-num">162+</span>
+        <span class="cl-stat-num">171+</span>
         <span class="cl-stat-label">Changes</span>
       </div>
     </div>
@@ -171,7 +171,7 @@
   <div class="cl-year-card">
     <i class="fa-solid fa-bolt cl-year-icon" style="color: #30D158; --icon-glow: #30D15880;"></i>
     <div class="cl-year-num">2026</div>
-    <p class="cl-year-count">57 条变更</p>
+    <p class="cl-year-count">66 条变更</p>
     <div class="cl-year-highlight" style="color: #30D158; border-color: #30D15840; background: #30D15810;">活跃开发</div>
   </div>
 </div>
@@ -483,6 +483,24 @@
       icon:     "fa-solid fa-bolt",
       highlight:"活跃开发",
       entries:  [
+        
+        { date:"12/16", text:"🎉🎉 WEB大版本更新到4.0.0 🎉🎉", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L9", linkLabel:"_config.yml" },
+        
+        { date:"12/16", text:"feat: /search 热门搜索改为卡片：图标 + 标签名 + 文章数，删除「热门搜索」字样；桌面 4 列 / 移动 2 列，搜索时自动收起", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html", linkLabel:"search.html" },
+        
+        { date:"12/16", text:"feat: /search 版式重排：内容组在导航与底栏之间居中、卡片与搜索框同宽、页脚改为底栏（语言切换 + 链接）", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss", linkLabel:"style.scss" },
+        
+        { date:"12/16", text:"fix: 修复全文检索失效：search.json 的 base64 正文解码后再参与匹配；按 标题 > 标签 > 分类 > 链接 > 正文 排序，只显示前 20 条", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/search.json", linkLabel:"search.json" },
+        
+        { date:"12/16", text:"feat: 搜索结果新增命中字段徽标（标签 / 分类 / 正文 / 链接 / 日期），无结果时给出热门标签建议", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html", linkLabel:"search.html" },
+        
+        { date:"12/16", text:"feat: 搜索框新增 ⌘K / Ctrl+K 聚焦；ESC 收起后点击输入框可重新展开；/search?keyword= 旧链接直接展开结果", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/js/oh-sentry.js", linkLabel:"oh-sentry.js" },
+        
+        { date:"12/16", text:"feat: /blog/ 视图切换与 /search 语言切换改为图标按钮（保留 title / aria-label / aria-pressed）", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/blog/index.html", linkLabel:"blog/index.html" },
+        
+        { date:"12/16", text:"chore: 删除搜索页配色预览面板与 5 套预览配色（CSS 341 行 + JS 73 行），保留默认配色", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss", linkLabel:"style.scss" },
+        
+        { date:"12/16", text:"chore: 标签规范化（vulnhub → Vulnhub、python → Python、FRIDA → Frida）；修复 daily 文章图片", link:"https://github.com/Bin4xin/bin4xin.github.io/tree/main/_posts", linkLabel:"_posts" },
         
         { date:"12/15", text:"feat: 新增站点设计基线页：主色 #82318E、四套大字报撞色、海报卡 / 时间线 / 诗句墙 / 图标规范", link:"https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/sentinel-design.md", linkLabel:"sentinel-design.md" },
         
