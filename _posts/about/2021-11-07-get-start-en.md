@@ -6,7 +6,6 @@ permalink: /about/en/
 Researchname: en
 desc: 「get-started」
 author: Bin4xin
-rederictlink: /about/get-started/
 description: 我的研究 | Git | Jekyll
 ---
 
