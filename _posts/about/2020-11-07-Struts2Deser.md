@@ -30,7 +30,7 @@ desc: 「反序列化」
 
 ---
 
-本文初次记于 2020/05/26（原始 POC 记录见 [「Struts2」:Apache-Struts2框架漏洞复现](https://bin4xin.github.io/blog/2020/structs-2-vuln-poc/)）；
+本文初次记于 2020/05/26（原始 POC 记录见 [「Struts2」:Apache-Struts2框架漏洞复现](/blog/2020/structs-2-vuln-poc/)）；
 一次修改于 2026/12/08：
 
 * 将原本只有提纲的内容补全为完整文章；
@@ -321,8 +321,8 @@ uid=0(root) gid=0(root) groups=0(root)
 
 ## 参考
 
-- [Apache Struts 官方安全公告](https://struts.apache.org/security/)（{:target="_blank"}）
-- [S2-001 官方说明](https://struts.apache.org/docs/s2-001.html)（{:target="_blank"}）
-- [Java 框架代码动态调试分析](/about/Dynamic-analysis-of-java-framework-code/)（{:target="_blank"}）
-- [Java 反序列化基础](/about/javaDeser/)（{:target="_blank"}）
-- [原始 POC 记录：Apache-Struts2框架漏洞复现](https://bin4xin.github.io/blog/2020/structs-2-vuln-poc/)（{:target="_blank"}）
+- [Apache Struts 官方安全公告](https://struts.apache.org/security/){:target="_blank"}
+- [S2-001 官方说明](https://struts.apache.org/docs/s2-001.html){:target="_blank"}
+- [Java 框架代码动态调试分析](/about/Dynamic-analysis-of-java-framework-code/){:target="_blank"}
+- [Java 反序列化基础](/about/javaDeser/){:target="_blank"}
+- [原始 POC 记录：Apache-Struts2框架漏洞复现](/blog/2020/structs-2-vuln-poc/){:target="_blank"}
