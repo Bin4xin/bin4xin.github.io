@@ -3623,14 +3623,14 @@
                             
                             <li class="bl-item" data-tags="|笔记|">
                                 <a class="bl-row" href="/blog/2019/scrcpy-android-in-linux/">
-                                    <span class="bl-row-title">「scrcpy」:Linux中优秀的投屏软件～</span>
+                                    <span class="bl-row-title">「scrcpy」:Linux 与 macOS 投屏折腾记～</span>
                                     <span class="bl-row-tags">
                                         <span class="bl-token">笔记</span>
-                                        <span class="bl-token bl-token--upd" title="最后更新 2022/03/30">↻</span>
+                                        <span class="bl-token bl-token--upd" title="最后更新 2026/12/20">↻</span>
                                     </span>
                                     <span class="bl-row-date">2019/12/31</span>
                                 </a>
-                                <p class="bl-row-excerpt">macOS 2022/03/30/17:13:08 添加macOS用法 用scrcpy主要是因为开源且干净，先上效果图。 安装也很简单： brew install scrcpy 不过当时我一直报错： Error: python@3.9: …</p>
+                                <p class="bl-row-excerpt">下面这段是 2022 年的 brew install scrcpy 记录，照抄已会失败——Homebrew 5.0（2025-11）起不再支持 macOS Catalina。现行可行方案见下文《macOS Catalina 安装 scrc…</p>
                             </li>
                         
                     
@@ -4751,6 +4751,12 @@ if(document.readyState === 'loading'){
       var codeEl = pre.querySelector('code');
       if(!codeEl) return;
 
+      // 原样展示：容器带 data-no-hl 的代码块直接跳过（用于演示魔法注释本身）
+      if(pre.closest('[data-no-hl]')){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
       var rawHTML = codeEl.innerHTML;
       var htmlLines = rawHTML.split('\n');
 
@@ -4782,10 +4788,15 @@ if(document.readyState === 'loading'){
 
       if(hlLines.size === 0 && addLines.size === 0 && delLines.size === 0) return;
 
-      pre.dataset.hlDone = '1';
-
       // Remove magic comment line
       var codeHTMLLines = htmlLines.slice(1);
+      // 只有魔法注释一行时不处理，避免把整个块吃空
+      if(codeHTMLLines.length === 0){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
+      pre.dataset.hlDone = '1';
 
       // Wrap lines
       var result = codeHTMLLines.map(function(lineHTML, i){

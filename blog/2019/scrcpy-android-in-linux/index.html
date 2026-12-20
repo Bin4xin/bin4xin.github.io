@@ -20,11 +20,11 @@
 
 <!-- Open Graph metadata -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="「scrcpy」:Linux中优秀的投屏软件～ | © 哨兵" />
+<meta property="og:title" content="「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵" />
 <meta property="og:description" content="本站由哨兵安全实验室支持创办" />
 <meta property="og:image" content="https://bin4xin.github.io/assets/img/logo-share.png" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
 <meta property="og:url" content="https://bin4xin.github.io/blog/2019/scrcpy-android-in-linux/" />
-<title> 「scrcpy」:Linux中优秀的投屏软件～ | © 哨兵 | SENTINEL SECURITY, LAB</title>
+<title> 「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵 | SENTINEL SECURITY, LAB</title>
 <link rel="stylesheet" href="/assets/css/cate-document.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
@@ -151,7 +151,7 @@
         <!-- SINGLE POST -->
         <div class="markdown-body-img flex-column">
             <!-- Blog Post  -->
-            <h1 class="ctitle">「scrcpy」:Linux中优秀的投屏软件～</h1>
+            <h1 class="ctitle">「scrcpy」:Linux 与 macOS 投屏折腾记～</h1>
             <div class="post-meta-row">
                 <!--article author end-->
 
@@ -178,7 +178,12 @@
 
     <span class="ymh-time-badge">
         
-            Jan 4, 51966
+            
+                
+                    9h
+                
+                edited
+            
         
     </span>
 </span>
@@ -201,15 +206,29 @@
 
 
     
+
+
+
+
+
+
+
+<section class="gh-banner success" aria-labelledby="banner-title-写于-strong-今天-strong-墨迹未干" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
         
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+        </svg>
+        
+    </div>
 
+    <div class="banner-content">
+        <span class="banner-text">写于 <strong>今天</strong>，墨迹未干</span>
+    </div>
+</section>
 
-
-
-
-
-
-<section class="gh-banner error" aria-labelledby="banner-title-上次修改距今已-strong-1725-strong-天-建议确认内容是否仍然成立" role="region" data-dismissible="true">
+                
+<section class="gh-banner warn" aria-labelledby="banner-title-下面这段是-2022-年的-code-brew-install-scrcpy-code-记录-strong-照抄已会失败-strong-homebrew-5-0-2025-11-起不再支持-macos-catalina-现行可行方案见下文-macos-catalina-安装-scrcpy-完整踩坑记" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
         
         <svg viewBox="0 0 16 16" fill="currentColor">
@@ -219,41 +238,9 @@
     </div>
 
     <div class="banner-content">
-        <span class="banner-text">上次修改距今已 <strong>1725</strong> 天，建议确认内容是否仍然成立</span>
+        <span class="banner-text">下面这段是 2022 年的 <code>brew install scrcpy</code> 记录，<strong>照抄已会失败</strong>——Homebrew 5.0（2025-11）起不再支持 macOS Catalina。现行可行方案见下文《macOS Catalina 安装 scrcpy 完整踩坑记》。</span>
     </div>
 </section>
-    
-    
-
-
-
-
-
-
-
-<section class="gh-banner warn" aria-labelledby="banner-title-上次动笔在-strong-4-年前-strong-放了一阵了" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text">上次动笔在 <strong>4 年前</strong>，放了一阵了</span>
-    </div>
-</section>
-
-                <h3 id="macos">macOS</h3>
-
-<hr />
-
-<blockquote>
-  <p>2022/03/30/17:13:08 添加macOS用法</p>
-</blockquote>
-
-<hr />
 
 <p>用scrcpy主要是因为开源且干净，先上效果图。</p>
 
@@ -303,7 +290,334 @@ From: https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/scrcpy.rb
 License: Apache-2.0
 </code></pre></div></div>
 
-<h3 id="linux">Linux</h3>
+<h2 id="macos-catalina-安装-scrcpy-完整踩坑记从-homebrew-到-macports-源码编译">macOS Catalina 安装 scrcpy 完整踩坑记：从 Homebrew 到 MacPorts 源码编译</h2>
+
+<blockquote>
+  <p>2026/12/20 补充：记录在 macOS Catalina (10.15.7) 上安装 scrcpy 3.3.4 的完整过程——从走不通的路、踩过的坑，到最终跑通。目标读者是还在用 Intel Mac + Catalina、想给 Android 手机投屏的老设备用户。</p>
+</blockquote>
+
+<h2 id="0-tldr-结论先行">0. TL;DR 结论先行</h2>
+
+<p>在 macOS Catalina 上装 scrcpy 3.3.4，一句话结论：<strong>Catalina 被 Homebrew 官方抛弃、官方预编译包也不兼容，唯一稳路是 MacPorts 装依赖 + 源码编译 scrcpy v3.3.4（SDL2 时代的最后一个版本）</strong>。请注意，这是一套”能用”的老系统续命方案，不是长期正解——设备和系统允许的话，还是建议升级。</p>
+
+<p>本文所有踩坑都在下面这个环境里复现过，环境事实如下（严格照抄，别自行替换版本号）：</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>项目</th>
+      <th>值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>系统</td>
+      <td>macOS 10.15.7 (19H1323)，Intel x86_64，16GB 内存，zsh (iTerm2)</td>
+    </tr>
+    <tr>
+      <td>投屏设备</td>
+      <td>Nexus 6P（Android 8.1），USB 连接</td>
+    </tr>
+    <tr>
+      <td>网络</td>
+      <td>GitHub 需走本地代理 localhost:7890</td>
+    </tr>
+    <tr>
+      <td>最终组合</td>
+      <td>scrcpy 3.3.4（源码编译）+ libsdl2 2.32.x（MacPorts）+ FFmpeg 9.x（MacPorts）+ adb（Android Debug Bridge 1.0.41 / 36.0.2-14143358）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="1-第一条死路homebrew--国内源失败">1. 第一条死路：Homebrew + 国内源（失败）</h2>
+
+<p><strong>现象</strong>：配好 USTC 镜像（<code class="language-plaintext highlighter-rouge">HOMEBREW_API_DOMAIN</code>、<code class="language-plaintext highlighter-rouge">HOMEBREW_BOTTLE_DOMAIN</code>、<code class="language-plaintext highlighter-rouge">HOMEBREW_BREW_GIT_REMOTE</code>）后执行 <code class="language-plaintext highlighter-rouge">brew install scrcpy</code>，接连吃了两轮报错。</p>
+
+<p>第一轮：</p>
+
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">✘ JSON API packages.x86_64_dunno.jws.json
+</span></code></pre></div></div>
+
+<p><strong>排查</strong>：分别拿 USTC 镜像和官方 <code class="language-plaintext highlighter-rouge">formulae.brew.sh</code> 去请求这个文件，双双 404。</p>
+
+<p><strong>原因</strong>：文件名里的 <code class="language-plaintext highlighter-rouge">dunno</code> 是 Homebrew 认不出系统版本时填的占位符——它压根不知道 Catalina 是什么版本。这个 API 文件在任何服务器上都不存在，换镜像、换网络都没用。</p>
+
+<p>第二轮：</p>
+
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">Unable to automatically install a working Git. Minimum required version: 2.30.0
+Your Git version: 2.24.3
+</span></code></pre></div></div>
+
+<p><strong>原因</strong>：Homebrew 5.0（2025-11）起不再支持 macOS Catalina 及更早版本，官方文档原话是 “macOS 10.15 (Catalina) and older will not run Homebrew at all”；Intel Mac 同时被降为 Tier 3，不再构建新 bottles。系统自带 Git 2.24.3 也够不到最低要求 2.30.0。</p>
+
+<p><strong>附带小坑（简写）</strong>：USTC 自 2026-06 起停供 homebrew-core 的 git 镜像，<code class="language-plaintext highlighter-rouge">HOMEBREW_CORE_GIT_REMOTE</code> 会报 <code class="language-plaintext highlighter-rouge">repository not found</code>，这个变量直接删掉即可——但它救不了上面两个问题。</p>
+
+<p><strong>解法</strong>：没有解法。这不是镜像配置问题，是系统版本问题，放弃 Homebrew。</p>
+
+<h2 id="2-第二条路macports可行">2. 第二条路：MacPorts（可行）</h2>
+
+<p><strong>现象/背景</strong>：MacPorts 至今仍为 Catalina 提供安装包，去 <a href="https://packages.macports.org/">MacPorts packages 下载页</a> 找 <code class="language-plaintext highlighter-rouge">MacPorts-2.x-10.15-Catalina.pkg</code> 安装即可。</p>
+
+<p><strong>换源踩坑</strong>：编辑 <code class="language-plaintext highlighter-rouge">/opt/local/etc/macports/sources.conf</code>，把最后一行 rsync 源换掉，<code class="language-plaintext highlighter-rouge">[default]</code> 标签必须保留。</p>
+
+<section class="gh-banner warn" aria-labelledby="banner-title-修改-code-sources-conf-code-前先备份-code-sudo-cp-opt-local-etc-macports-sources-conf-opt-local-etc-macports-sources-conf-bak-code-code-default-code-标签丢了会导致-code-port-code-直接不可用" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text">修改 <code>sources.conf</code> 前先备份：<code>sudo cp /opt/local/etc/macports/sources.conf /opt/local/etc/macports/sources.conf.bak</code>；<code>[default]</code> 标签丢了会导致 <code>port</code> 直接不可用。</span>
+    </div>
+</section>
+
+<p>错误示范（清华旧路径）：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://mirrors.tuna.tsinghua.edu.cn/macports/release/ports/ [default]
+</code></pre></div></div>
+
+<p><strong>现象</strong>：<code class="language-plaintext highlighter-rouge">rsync: [sender] change_dir "/release/ports" (in macports) failed</code>——该路径早已不存在。</p>
+
+<p><strong>解法（推荐）</strong>：换成 MacPorts 官方北京 rsync 节点：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://pek.cn.rsync.macports.org/macports/release/tarballs/ports.tar [default]
+</code></pre></div></div>
+
+<p>备选清华源：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://mirrors.tuna.tsinghua.edu.cn/macports/macports-ports/ [default]
+</code></pre></div></div>
+
+<p>其他地区镜像见 <a href="https://trac.macports.org/wiki/Mirrors">MacPorts 官方镜像列表</a>。</p>
+
+<p><strong>小警告</strong>：出现 “Xcode Command Line Tools receipt appears to be missing” 警告时，按 <a href="https://trac.macports.org/wiki/ProblemHotlist#reinstall-clt">MacPorts ProblemHotlist#reinstall-clt</a> 重装 CLT：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo rm</span> <span class="nt">-rf</span> /Library/Developer/CommandLineTools
+xcode-select <span class="nt">--install</span>
+</code></pre></div></div>
+
+<p>本案例中它不是致命问题，可以先往下走。</p>
+
+<h2 id="3-三条死路每个都要写清为什么不行这是教程的核心价值">3. 三条死路（每个都要写清”为什么不行”，这是教程的核心价值）</h2>
+
+<h3 id="31-官方-macos-预编译包">3.1 官方 macOS 预编译包</h3>
+
+<p><strong>现象</strong>：v2.0 及更早版本根本没有 macOS 资产（只有 win32/win64/scrcpy-server/源码包）；网上流传的 scrcpy-macos-v1.25.zip、scrcpy-macos-v2.0.zip 等链接全是 404。</p>
+
+<p><strong>排查</strong>：去 <a href="https://github.com/Genymobile/scrcpy/releases">scrcpy GitHub Releases</a> 逐个版本看 Assets 就明白了——macOS 资产是 v3.x 起才有的，文件名格式也变了：<code class="language-plaintext highlighter-rouge">scrcpy-macos-x86_64-vX.Y.Z.tar.gz</code>，是 tar.gz 不是 zip。</p>
+
+<p><strong>原因</strong>：就算下到 v3.x 的 tar.gz 也跑不了，这些二进制按新 SDK 构建，Catalina 上启动即崩：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Symbol not found: _kIOMainPortDefault
+</code></pre></div></div>
+
+<p><strong>解法</strong>：没有。预编译包这条路对 Catalina 是死的。</p>
+
+<h3 id="32-macports-直接装-scrcpy连带-sdl3-编译失败">3.2 MacPorts 直接装 scrcpy（连带 SDL3 编译失败）</h3>
+
+<p><strong>现象</strong>：<code class="language-plaintext highlighter-rouge">sudo port install scrcpy</code> 跑到 SDL3 编译阶段报错，日志关键行：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>property 'physicalInputProfile' not found on object of type 'GCController *'
+'UniformTypeIdentifiers/UniformTypeIdentifiers.h' file not found
+use of undeclared identifier 'GCSystemGestureStateDisabled'
+</code></pre></div></div>
+
+<p><strong>排查</strong>：三条报错都指向 GameController / UniformTypeIdentifiers 相关 API，属于 SDK 缺失而非配置错误。</p>
+
+<p><strong>原因</strong>：新版 scrcpy 依赖 SDL3，SDL3 的 Cocoa/手柄代码用了 macOS 11+ 的 API 和 framework，Catalina 的 10.15 SDK 里根本没有。这是硬性编译失败，与工具链、镜像都无关，对应 MacPorts 官方 ticket <a href="https://trac.macports.org/ticket/72761">#72761</a>《Ports depending on SDL3 can’t be installed on &lt; macOS 11》。</p>
+
+<p><strong>关键转折（破局点）</strong>：scrcpy v4.0 才从 SDL2 迁移到 SDL3，所以 <strong>v3.3.4 是最后一个纯 SDL2 版本</strong>，而 SDL2 在 Catalina 上编译毫无问题——这就是本文的破局点。</p>
+
+<h3 id="33-想升级到-scrcpy-4x5x-修复问题">3.3 想升级到 scrcpy 4.x/5.x 修复问题</h3>
+
+<p><strong>现象</strong>：遇到 bug 第一反应是升版本。</p>
+
+<p><strong>原因</strong>：不可行。4.x 起必须 SDL3，回到 3.2 的死路；上游修复除零 bug 的版本也在 SDL3 时代。别指望”升个版本就好了”，在 Catalina 上升版本只会把路堵死。</p>
+
+<h2 id="4-依赖安装小坑">4. 依赖安装小坑</h2>
+
+<p><strong>现象一</strong>：<code class="language-plaintext highlighter-rouge">sudo port install sdl2 ffmpeg</code> 报 <code class="language-plaintext highlighter-rouge">Port sdl2 not found</code>。</p>
+
+<p><strong>排查</strong>：<code class="language-plaintext highlighter-rouge">port search sdl2</code> 一看便知。</p>
+
+<p><strong>原因</strong>：MacPorts 端口改名了，SDL2 现在叫 <code class="language-plaintext highlighter-rouge">libsdl2</code>。</p>
+
+<p><strong>解法</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>port <span class="nb">install </span>libsdl2 ffmpeg
+</code></pre></div></div>
+
+<p><strong>现象二</strong>：<code class="language-plaintext highlighter-rouge">port installed</code> 显示两个 libsdl2（一新一旧），像是装重了。</p>
+
+<p><strong>原因/解法</strong>：不是故障，旧版本是 inactive 备份，只有带 <code class="language-plaintext highlighter-rouge">(active)</code> 的生效；想清爽可以清理：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>port uninstall inactive
+</code></pre></div></div>
+
+<h2 id="5-源码编译-scrcpy-v334成功路径命令要完整">5. 源码编译 scrcpy v3.3.4（成功路径，命令要完整）</h2>
+
+<p>GitHub 一律走本地代理。先下载预编译 server（用它可以免去 JDK / Android SDK 环境）：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-x</span> http://localhost:7890 <span class="nt">-LO</span> <span class="se">\</span>
+  https://github.com/Genymobile/scrcpy/releases/download/v3.3.4/scrcpy-server-v3.3.4
+</code></pre></div></div>
+
+<p>拉源码并切到 v3.3.4（<strong>client 与 server 版本必须严格一致</strong>）：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-c</span> http.proxy<span class="o">=</span>http://localhost:7890 <span class="se">\</span>
+    <span class="nt">-c</span> https.proxy<span class="o">=</span>http://localhost:7890 <span class="se">\</span>
+    clone https://github.com/Genymobile/scrcpy.git
+<span class="nb">cd </span>scrcpy
+git checkout v3.3.4
+</code></pre></div></div>
+
+<p>配置、编译、安装（<code class="language-plaintext highlighter-rouge">/绝对路径/</code> 换成你放 server 的实际路径）：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>meson setup build <span class="nt">--buildtype</span><span class="o">=</span>release <span class="se">\</span>
+  <span class="nt">-Dprebuilt_server</span><span class="o">=</span>/绝对路径/scrcpy-server-v3.3.4
+ninja <span class="nt">-C</span> build
+<span class="nb">sudo </span>ninja <span class="nt">-C</span> build <span class="nb">install</span>
+</code></pre></div></div>
+
+<p>验证：</p>
+
+<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span>scrcpy <span class="nt">--version</span>
+<span class="go">scrcpy 3.3.4
+SDL 2.32.10
+libavcodec 63.x
+</span></code></pre></div></div>
+
+<p>显示 SDL 2.32.10 / libavcodec 63.x 即成功。</p>
+
+<section class="gh-banner success" aria-labelledby="banner-title-走到这里-编译安装环节全部通过-剩下的都是运行期问题-见下文第-6-7-节" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text">走到这里，编译安装环节全部通过，剩下的都是运行期问题，见下文第 6、7 节。</span>
+    </div>
+</section>
+
+<h2 id="6-adb">6. adb</h2>
+
+<p><strong>现象</strong>：编译完发现 <code class="language-plaintext highlighter-rouge">adb: command not found</code>，第一反应是安装过程把 adb 搞没了。</p>
+
+<p><strong>排查</strong>：手动找一下，adb 好端端在原地：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls</span> /usr/local/adb-google-1.0.41/bin/adb
+/usr/local/adb-google-1.0.41/bin/adb version
+<span class="c"># Android Debug Bridge version 1.0.41</span>
+<span class="c"># Version 36.0.2-14143358</span>
+</code></pre></div></div>
+
+<p><strong>原因</strong>：编译安装根本不会动 adb；adb 一直在 <code class="language-plaintext highlighter-rouge">/usr/local/adb-google-1.0.41/bin/adb</code>（Android Debug Bridge 1.0.41 / 36.0.2-14143358），只是该目录不在 PATH 里。</p>
+
+<p><strong>解法</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">echo</span> <span class="s1">'export PATH="/usr/local/adb-google-1.0.41/bin:$PATH"'</span> <span class="o">&gt;&gt;</span> ~/.zshrc
+<span class="nb">source</span> ~/.zshrc
+</code></pre></div></div>
+
+<section class="gh-banner info" aria-labelledby="banner-title-strong-延伸阅读-站内-strong-把-adb-的-path-配好只是起点-往深了走可以看这几篇-br-基础-a-href-blog-2019-android-debug-brige-安卓渗透-天之骄子adb-a-adb-常用命令-调试技巧与投屏之外的用法-br-进阶-a-href-blog-2019-android-drozer-scan-安卓渗透-amazing-drozer-scanning-frame-a-基于-adb-端口转发的-drozer-组件扫描与攻击面枚举-br-进阶-a-href-about-wechat-miniapp-reverse-beginner-微信小程序逆向入门-a-a-href-about-wechat-miniapp-reverse-intermediate-frida-hook-frida-hook-抓加密明文-a-miniapp-从解包到动态-hook-的完整链路" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text"><strong>延伸阅读（站内）</strong>：把 adb 的 PATH 配好只是起点，往深了走可以看这几篇——<br />
+基础：<a href="/blog/2019/android-debug-brige/">「安卓渗透」：天之骄子ADB</a>，adb 常用命令、调试技巧与投屏之外的用法<br />
+进阶：<a href="/blog/2019/android-drozer-scan/">「安卓渗透」:Amazing drozer Scanning frame</a>，基于 adb 端口转发的 drozer 组件扫描与攻击面枚举<br />
+进阶：<a href="/about/wechat-miniapp-reverse-beginner/">微信小程序逆向入门</a> → <a href="/about/wechat-miniapp-reverse-intermediate-frida-hook/">Frida Hook 抓加密明文</a>，miniapp 从解包到动态 Hook 的完整链路</span>
+    </div>
+</section>
+
+<h2 id="7-运行期崩溃第二次关键踩坑">7. 运行期崩溃（第二次关键踩坑）</h2>
+
+<p><strong>现象</strong>：scrcpy 能识别设备、推送 server、建立 Texture 1440x2560，随后：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>zsh: floating point exception
+</code></pre></div></div>
+
+<p>（注：日志里 <code class="language-plaintext highlighter-rouge">WARN: Audio disabled: it is not supported before Android 11</code> 是正常提示，Nexus 6P 是 Android 8.1，本就不支持音频转发，别被它带偏排查方向。）</p>
+
+<p><strong>排查</strong>：崩溃报告证据——Exception Type <code class="language-plaintext highlighter-rouge">EXC_ARITHMETIC (SIGFPE)</code>，代码 <code class="language-plaintext highlighter-rouge">EXC_I386_DIV (divide by zero)</code>；崩溃栈 <code class="language-plaintext highlighter-rouge">sc_screen_convert_window_to_frame_coords</code> → <code class="language-plaintext highlighter-rouge">sc_input_manager_handle_event</code>。再用只读模式对照：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrcpy <span class="nt">--no-control</span>
+</code></pre></div></div>
+
+<p>稳定运行 → 证明崩溃只在输入路径上，与投屏本身无关。</p>
+
+<p><strong>原因</strong>：上游已知 bug——<a href="https://github.com/Genymobile/scrcpy/issues/6568">scrcpy Issue #6568</a>《Divide by zero exception at start》，环境同样是 macOS Catalina + scrcpy 3.3.x：SDL 在首帧创建之前就派发鼠标事件，坐标换算函数的分母（内容矩形尺寸）还是 0，直接除零。</p>
+
+<p><strong>解法一（规避，立即可用）</strong>：启动瞬间鼠标不要停在 scrcpy 窗口上，例如把窗口挪开再启动：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrcpy <span class="nt">--window-x</span> 1400 <span class="nt">--window-y</span> 800
+</code></pre></div></div>
+
+<p>等首帧画面出现后再操作。</p>
+
+<p><strong>解法二（根治，可选进阶）</strong>：在 <code class="language-plaintext highlighter-rouge">app/src/screen.c</code> 的坐标换算函数开头加 0 保护——内容矩形宽高为 0 时直接返回屏幕外坐标（服务端会忽略），重新安装：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ninja <span class="nt">-C</span> build <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>ninja <span class="nt">-C</span> build <span class="nb">install</span>
+</code></pre></div></div>
+
+<section class="gh-banner warn" aria-labelledby="banner-title-解法二是-strong-本地补丁-strong-重新-git-pull-或重新-clone-会丢-建议自己留一份-patch-文件" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text">解法二是<strong>本地补丁</strong>，重新 git pull 或重新 clone 会丢，建议自己留一份 patch 文件。</span>
+    </div>
+</section>
+
+<h2 id="8-收尾">8. 收尾</h2>
+
+<p><strong>最终验证清单</strong>：</p>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">scrcpy --version</code> 正常，显示 scrcpy 3.3.4 / SDL 2.32.10 / libavcodec 63.x</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">adb devices</code> 识别到 Nexus 6P</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">scrcpy</code> 投屏正常，键鼠控制可用</li>
+</ul>
+
+<p><strong>常见疑问 FAQ</strong>：</p>
+
+<ol>
+  <li><strong>为什么不升 scrcpy 4.x/5.x？</strong> 4.x 起强依赖 SDL3，Catalina 的 10.15 SDK 编不过（见 3.2/3.3）。v3.3.4 是 SDL2 时代的终点，也是 Catalina 的天花板。</li>
+  <li><strong>为什么不修 Homebrew？</strong> Homebrew 5.0 起明确不支持 Catalina，<code class="language-plaintext highlighter-rouge">dunno</code> 占位符和 Git 版本报错都无解，继续折腾是浪费时间。</li>
+  <li><strong>音频为什么没有？</strong> 音频转发要求 Android 11 以上，Nexus 6P 停在 Android 8.1，<code class="language-plaintext highlighter-rouge">Audio disabled</code> 提示属正常。</li>
+  <li><strong>为什么不用官方预编译包？</strong> 早期版本没有 macOS 资产，v3.x 的包按新 SDK 构建，Catalina 上启动即崩（见 3.1）。</li>
+  <li><strong>MacPorts 换源报 rsync 错误？</strong> <code class="language-plaintext highlighter-rouge">release/ports</code> 旧路径已失效，换成官方北京节点或清华 <code class="language-plaintext highlighter-rouge">macports-ports</code> 路径（见上文第 2 节）。</li>
+</ol>
+
+<p><strong>不推荐 / 不要做清单</strong>：</p>
+
+<ul>
+  <li>不要为 scrcpy 升级到 4.x/5.x，会直接撞上 SDL3 编译死路</li>
+  <li>不要在 Catalina 上继续折腾 Homebrew，官方已明确放弃</li>
+  <li>不要轻信网上 v1.x/v2.x 的 macOS 预编译包下载链接，基本全是 404 或跑不起来</li>
+</ul>
+
+<p>最后说句实话：这套「MacPorts 装依赖 + 源码编译 v3.3.4」的方案是老系统续命，能用、稳定，但它是被上游版本节奏逼出来的妥协。长期看，升级 macOS 或换设备才是正解；在那之前，先让手头的 Intel Mac + Catalina 多干几年活吧。</p>
+
+<h2 id="linux">Linux</h2>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># apt install snapd</span>
 正在读取软件包列表... 完成
@@ -364,7 +678,7 @@ adb: error: failed to get feature <span class="nb">set</span>: no devices/emulat
 ERROR: <span class="s2">"adb push"</span> returned with value 1
 </code></pre></div></div>
 
-<h4 id="0x01-其他报错">0x01 其他报错</h4>
+<h2 id="其他报错">其他报错</h2>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/snap/bin# ./scrcpy
 cannot change profile <span class="k">for </span>the next <span class="nb">exec </span>call: No such file or directory
@@ -387,7 +701,7 @@ kernel  5.3.0-kali3-amd64
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/var/lib/snapd/apparmor/profiles# apparmor_parser <span class="nt">-r</span> /var/lib/snapd/apparmor/profiles/
 </code></pre></div></div>
 
-<h3 id="参考">参考</h3>
+<h2 id="参考">参考</h2>
 
 <ul>
   <li><a href="https://kuricat.com/gist/snap-install-too-slow-zmbjy" target="_blank">snapInstall.md;snap安装过慢解决方案</a></li>
@@ -466,7 +780,7 @@ kernel  5.3.0-kali3-amd64
 					<div class="fa fa-thumbs-o-up"></div>
 				</span>
 			</a>
-			<a href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,research&template=2-bug_report.yaml&title=_posts/blog/2019-12-31-scrcpy-android-in-linux.md&nbsp; 「scrcpy」:Linux中优秀的投屏软件～ | © 哨兵 | SENTINEL SECURITY, LAB" target="_blank">
+			<a href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,research&template=2-bug_report.yaml&title=_posts/blog/2019-12-31-scrcpy-android-in-linux.md&nbsp; 「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵 | SENTINEL SECURITY, LAB" target="_blank">
 				<span class="btn mr-1 color-border-accent-emphasis" title="本文档有问题?">
 					<div class="fa fa-thumbs-o-down"></div>
 				</span>
@@ -534,6 +848,19 @@ kernel  5.3.0-kali3-amd64
         <h2 class="toc-heading" id="in-this-article">在本文中</h2>
         <nav class="toc-nav" aria-labelledby="in-this-article">
             <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#macos-catalina-安装-scrcpy-完整踩坑记从-homebrew-到-macports-源码编译">macOS Catalina 安装 scrcpy 完整踩坑记：从 Homebrew 到 MacPorts 源码编译</a></li>
+<li class="toc-entry toc-h2"><a href="#0-tldr-结论先行">0. TL;DR 结论先行</a></li>
+<li class="toc-entry toc-h2"><a href="#1-第一条死路homebrew--国内源失败">1. 第一条死路：Homebrew + 国内源（失败）</a></li>
+<li class="toc-entry toc-h2"><a href="#2-第二条路macports可行">2. 第二条路：MacPorts（可行）</a></li>
+<li class="toc-entry toc-h2"><a href="#3-三条死路每个都要写清为什么不行这是教程的核心价值">3. 三条死路（每个都要写清”为什么不行”，这是教程的核心价值）</a></li>
+<li class="toc-entry toc-h2"><a href="#4-依赖安装小坑">4. 依赖安装小坑</a></li>
+<li class="toc-entry toc-h2"><a href="#5-源码编译-scrcpy-v334成功路径命令要完整">5. 源码编译 scrcpy v3.3.4（成功路径，命令要完整）</a></li>
+<li class="toc-entry toc-h2"><a href="#6-adb">6. adb</a></li>
+<li class="toc-entry toc-h2"><a href="#7-运行期崩溃第二次关键踩坑">7. 运行期崩溃（第二次关键踩坑）</a></li>
+<li class="toc-entry toc-h2"><a href="#8-收尾">8. 收尾</a></li>
+<li class="toc-entry toc-h2"><a href="#linux">Linux</a></li>
+<li class="toc-entry toc-h2"><a href="#其他报错">其他报错</a></li>
+<li class="toc-entry toc-h2"><a href="#参考">参考</a></li>
 </ul>
         </nav>
     </div>
@@ -1409,6 +1736,12 @@ if(document.readyState === 'loading'){
       var codeEl = pre.querySelector('code');
       if(!codeEl) return;
 
+      // 原样展示：容器带 data-no-hl 的代码块直接跳过（用于演示魔法注释本身）
+      if(pre.closest('[data-no-hl]')){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
       var rawHTML = codeEl.innerHTML;
       var htmlLines = rawHTML.split('\n');
 
@@ -1440,10 +1773,15 @@ if(document.readyState === 'loading'){
 
       if(hlLines.size === 0 && addLines.size === 0 && delLines.size === 0) return;
 
-      pre.dataset.hlDone = '1';
-
       // Remove magic comment line
       var codeHTMLLines = htmlLines.slice(1);
+      // 只有魔法注释一行时不处理，避免把整个块吃空
+      if(codeHTMLLines.length === 0){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
+      pre.dataset.hlDone = '1';
 
       // Wrap lines
       var result = codeHTMLLines.map(function(lineHTML, i){

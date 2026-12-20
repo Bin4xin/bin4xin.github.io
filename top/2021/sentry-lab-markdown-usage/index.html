@@ -713,9 +713,9 @@
 
 <tbody>
 <tr>
-<td>2022/03/30<br /><del>2019/12/31</del> </td>
+<td>2026/12/20<br /><del>2019/12/31</del> </td>
 <td><font size="3" color="red"><em>*NEW</em></font><center><kbd><i class="fa fa-plus-circle"></i></kbd><kbd><i class="fa fa-wrench"></i></kbd></center></td>
-<td><a href="/blog/2019/scrcpy-android-in-linux/" target="_blank"><i class="fa fa-link"></i>《 「scrcpy」:Linux中优秀的投屏软件～ 》</a></td>
+<td><a href="/blog/2019/scrcpy-android-in-linux/" target="_blank"><i class="fa fa-link"></i>《 「scrcpy」:Linux 与 macOS 投屏折腾记～ 》</a></td>
 </tr>
 </tbody>
 
@@ -1452,6 +1452,12 @@ if(document.readyState === 'loading'){
       var codeEl = pre.querySelector('code');
       if(!codeEl) return;
 
+      // 原样展示：容器带 data-no-hl 的代码块直接跳过（用于演示魔法注释本身）
+      if(pre.closest('[data-no-hl]')){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
       var rawHTML = codeEl.innerHTML;
       var htmlLines = rawHTML.split('\n');
 
@@ -1483,10 +1489,15 @@ if(document.readyState === 'loading'){
 
       if(hlLines.size === 0 && addLines.size === 0 && delLines.size === 0) return;
 
-      pre.dataset.hlDone = '1';
-
       // Remove magic comment line
       var codeHTMLLines = htmlLines.slice(1);
+      // 只有魔法注释一行时不处理，避免把整个块吃空
+      if(codeHTMLLines.length === 0){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
+      pre.dataset.hlDone = '1';
 
       // Wrap lines
       var result = codeHTMLLines.map(function(lineHTML, i){

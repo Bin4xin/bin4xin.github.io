@@ -179,7 +179,10 @@
     <span class="ymh-time-badge">
         
             
-                Sep 21
+                
+                    9h
+                
+                edited
             
         
     </span>
@@ -210,22 +213,22 @@
 
 
 
-<section class="gh-banner info" aria-labelledby="banner-title-更新于-strong-3-个月前-strong-时效尚可" role="region" data-dismissible="true">
+<section class="gh-banner success" aria-labelledby="banner-title-写于-strong-今天-strong-墨迹未干" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
         
         <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
         </svg>
         
     </div>
 
     <div class="banner-content">
-        <span class="banner-text">更新于 <strong>3 个月前</strong>，时效尚可</span>
+        <span class="banner-text">写于 <strong>今天</strong>，墨迹未干</span>
     </div>
 </section>
 
                 <blockquote>
-  <p>Jekyll 博客维护与远程开发技能手册。覆盖文章编写规范、栏目路由、组件使用、远程开发环境、Git 工作流、GitHub Actions 部署与常见问题排查。</p>
+  <p>Jekyll 博客维护与远程开发技能手册。覆盖文章编写规范、栏目路由、基础与进阶组件、站内数据文件、远程开发环境、Git 工作流、GitHub Actions 部署与常见问题排查。</p>
 </blockquote>
 
 <h2 id="适用场景">适用场景</h2>
@@ -234,6 +237,8 @@
   <li>在 Jekyll 站点中新建/编辑博客文章（<code class="language-plaintext highlighter-rouge">layout: post</code>）</li>
   <li>在 Jekyll 站点中新建/编辑分类文档（<code class="language-plaintext highlighter-rouge">layout: document</code>）</li>
   <li>使用 <code class="language-plaintext highlighter-rouge">common-index</code> 提示框组件嵌入文章</li>
+  <li>使用进阶组件：<code class="language-plaintext highlighter-rouge">details</code> 折叠块、代码行高亮、双播放器、下载面板、Lightbox 等（第七章）</li>
+  <li>维护站内数据文件（<code class="language-plaintext highlighter-rouge">_data/</code>：作者、页脚链接、changelog、镜像源）</li>
   <li>通过 VMware Ubuntu + VS Code Remote-SSH 进行远程开发</li>
   <li>配置 SSH 密钥免密登录</li>
   <li>排查 Ruby / Jekyll / Git 相关问题</li>
@@ -302,11 +307,25 @@ bundle <span class="nb">install</span>
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 博客文章（按日期命名）</span>
 <span class="nb">touch </span>_posts/blog/2026-09-03-my-new-post.md
 
-<span class="c"># 分类文档</span>
-<span class="nb">touch </span>_docs/my-new-doc.md
+<span class="c"># 分类文档（document 集合，按主题分组存放）</span>
+<span class="nb">touch </span>_document/00_ctf/my-new-doc.md
 </code></pre></div></div>
 
 <p>编辑文件，填写 Front Matter 和正文，保存后浏览器自动刷新即可看到。</p>
+
+<section class="gh-banner info" aria-labelledby="banner-title-code-document-code-集合由-code-config-yml-code-的-code-collections-document-code-定义-固定目录名是-code-document-code-不是-code-docs-code-url-规则为-code-collection-path-code-文档中心首页在-code-primaryindex-document-md-code-侧边导航-code-common-index-doc-nav-html-code-会按分组目录自动生成" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text"><code>document</code> 集合由 <code>_config.yml</code> 的 <code>collections.document</code> 定义，固定目录名是 <code>_document/</code>（不是 <code>_docs/</code>），URL 规则为 <code>/:collection/:path/</code>。文档中心首页在 <code>_primaryindex/document.md</code>，侧边导航 <code>common-index/doc-nav.html</code> 会按分组目录自动生成。</span>
+    </div>
+</section>
 
 <h3 id="05-提交发布">0.5 提交发布</h3>
 
@@ -405,10 +424,15 @@ git push origin main
       <td><code class="language-plaintext highlighter-rouge">_posts/about</code></td>
       <td>个人研究</td>
     </tr>
+    <tr>
+      <td><a href="/document/">DOCS</a></td>
+      <td><code class="language-plaintext highlighter-rouge">_document</code></td>
+      <td>分类文档集合（按 <code class="language-plaintext highlighter-rouge">00_ctf</code> 等主题分组，详见 0.4）</td>
+    </tr>
   </tbody>
 </table>
 
-<section class="gh-banner warn" aria-labelledby="banner-title-文件必须放在对应栏目的子目录下-不要直接放在-code-posts-code-根目录-放错目录会导致文章出现在错误的栏目列表中" role="region" data-dismissible="true">
+<section class="gh-banner warn" aria-labelledby="banner-title-文件必须放在对应栏目的子目录下-不要直接放在-code-posts-code-根目录-放错目录会导致文章出现在错误的栏目列表中-code-document-code-则是独立的-document-集合-不属于-code-posts-code" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
         
         <svg viewBox="0 0 16 16" fill="currentColor">
@@ -418,7 +442,7 @@ git push origin main
     </div>
 
     <div class="banner-content">
-        <span class="banner-text">文件必须放在对应栏目的子目录下，不要直接放在 <code>_posts/</code> 根目录。放错目录会导致文章出现在错误的栏目列表中。</span>
+        <span class="banner-text">文件必须放在对应栏目的子目录下，不要直接放在 <code>_posts/</code> 根目录。放错目录会导致文章出现在错误的栏目列表中。<code>_document/</code> 则是独立的 document 集合，不属于 <code>_posts/</code>。</span>
     </div>
 </section>
 
@@ -451,8 +475,72 @@ git push origin main
 <ul>
   <li><strong>新闻-公告</strong>窗口相互绑定 <code class="language-plaintext highlighter-rouge">/news</code>，<code class="language-plaintext highlighter-rouge">readmore</code> 功能同样跳转</li>
   <li><strong>帮助-个人</strong>栏目用于展示近期研究（如 <code class="language-plaintext highlighter-rouge">struts2</code>、<code class="language-plaintext highlighter-rouge">shiro</code>）</li>
-  <li><code class="language-plaintext highlighter-rouge">_data/options.yml</code> 可配置 <code class="language-plaintext highlighter-rouge">force_redirect_help</code>（强制路由跳转）和 <code class="language-plaintext highlighter-rouge">unlist</code>（隐藏栏目）、<code class="language-plaintext highlighter-rouge">new</code> 显示等选项</li>
+  <li><code class="language-plaintext highlighter-rouge">_posts/about</code> 的文章用 <code class="language-plaintext highlighter-rouge">desc</code> 字段分组（如 <code class="language-plaintext highlighter-rouge">desc: 「反序列化」</code>），面包屑与左侧导航按此归类</li>
 </ul>
+
+<p>站内固定页面集中在 <code class="language-plaintext highlighter-rouge">_primaryindex/</code>（目录带 <code class="language-plaintext highlighter-rouge">_</code> 前缀，靠 <code class="language-plaintext highlighter-rouge">_config.yml</code> 的 <code class="language-plaintext highlighter-rouge">include: ['_pages','_primaryindex']</code> 才会被发布）：</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>路径</th>
+      <th>源文件</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">index.html</code></td>
+      <td>首页</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/search</code></td>
+      <td><code class="language-plaintext highlighter-rouge">search.html</code></td>
+      <td>全站搜索（索引由 <code class="language-plaintext highlighter-rouge">search.json</code> 生成）</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/categories/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">categories.html</code></td>
+      <td>分类聚合页</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/newest/</code>、<code class="language-plaintext highlighter-rouge">/daily/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">newest.html</code>、<code class="language-plaintext highlighter-rouge">daily.html</code></td>
+      <td>最新 / 日常列表</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/top/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">top.html</code></td>
+      <td>置顶文章</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/changelog/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">changelog.md</code></td>
+      <td>构建历程时间线（<code class="language-plaintext highlighter-rouge">_data/changelog.yml</code> 驱动）</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/document/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">document.md</code></td>
+      <td>文档中心首页</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/usage/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">usage.md</code></td>
+      <td>本手册</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/feed.xml</code></td>
+      <td><code class="language-plaintext highlighter-rouge">feed.xml</code></td>
+      <td>RSS 订阅源，随构建更新，导航栏有入口</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/time</code>、<code class="language-plaintext highlighter-rouge">/privacy/</code>、<code class="language-plaintext highlighter-rouge">/404.html</code></td>
+      <td>同名文件</td>
+      <td>时间轴 / 隐私声明 / 404</td>
+    </tr>
+  </tbody>
+</table>
 
 <section class="gh-banner info" aria-labelledby="banner-title-code-category-code-配置与-code-layout-code-布局绑定-例如-code-layout-help-code-的文章会出现在-近期研究-左侧导航栏中" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
@@ -536,10 +624,20 @@ git push origin main
       <td>否</td>
       <td>访问链接，一般为 <code class="language-plaintext highlighter-rouge">$root-url/$permalink</code></td>
     </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>否</td>
+      <td>SEO meta description，<code class="language-plaintext highlighter-rouge">head.html</code> 读取 <code class="language-plaintext highlighter-rouge">page.description</code> 生成 <code class="language-plaintext highlighter-rouge">&lt;meta&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sitemap</code></td>
+      <td>否</td>
+      <td>设为 <code class="language-plaintext highlighter-rouge">false</code> 时不进 sitemap（列表页、工具页常用）</td>
+    </tr>
   </tbody>
 </table>
 
-<section class="gh-banner info" aria-labelledby="banner-title-strong-date-vs-wrench-strong-code-date-code-是首次发布时间-不变-code-wrench-code-是最后修改时间-每次修改时更新-两者共同决定了文章的时间展示" role="region" data-dismissible="true">
+<section class="gh-banner info" aria-labelledby="banner-title-strong-date-vs-wrench-strong-code-date-code-是首次发布时间-不变-code-wrench-code-是最后修改时间-每次修改时更新-两者共同决定了文章的时间展示-页面上的-n-天前-n-个月前-由-code-includes-wrench-inject-html-code-根据-code-wrench-code-无则用-code-date-code-自动计算" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
         
         <svg viewBox="0 0 16 16" fill="currentColor">
@@ -549,7 +647,21 @@ git push origin main
     </div>
 
     <div class="banner-content">
-        <span class="banner-text"><strong>date vs wrench</strong>：<code>date</code> 是首次发布时间，不变；<code>wrench</code> 是最后修改时间，每次修改时更新。两者共同决定了文章的时间展示。</span>
+        <span class="banner-text"><strong>date vs wrench</strong>：<code>date</code> 是首次发布时间，不变；<code>wrench</code> 是最后修改时间，每次修改时更新。两者共同决定了文章的时间展示，页面上的「N 天前 / N 个月前」由 <code>_includes/wrench-inject.html</code> 根据 <code>wrench</code>（无则用 <code>date</code>）自动计算。</span>
+    </div>
+</section>
+
+<section class="gh-banner info" aria-labelledby="banner-title-strong-author-与头像-strong-code-author-code-必须与-code-data-writer-yml-code-里的键名一致-如-code-bin4xin-code-code-sentrycybersec-code-才能解析出-code-display-name-code-和-github-头像-未注册的作者回退为姓名首字母徽章-新增投稿人时在-code-writer-yml-code-追加一条-code-display-name-code-code-gh-avatars-code-即可" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text"><strong>author 与头像</strong>：<code>author</code> 必须与 <code>_data/writer.yml</code> 里的键名一致（如 <code>Bin4xin</code>、<code>sentryCyberSec</code>），才能解析出 <code>display_name</code> 和 GitHub 头像；未注册的作者回退为姓名首字母徽章。新增投稿人时在 <code>writer.yml</code> 追加一条 <code>display_name</code> + <code>gh_avatars</code> 即可。</span>
     </div>
 </section>
 
@@ -773,11 +885,35 @@ git push origin main
 
 <hr />
 
+<h3 id="34-layout-about个人研究栏目">3.4 <code class="language-plaintext highlighter-rouge">layout: about</code>（个人研究栏目）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_posts/about/</code> 下的文章使用独立的 about 布局，Front Matter 在 3.1 基础上需要额外字段：</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">about</span>
+<span class="na">category</span><span class="pi">:</span> <span class="s">about</span>
+<span class="na">Researchname</span><span class="pi">:</span> <span class="s">Struts2Deser</span>      <span class="c1"># 左侧导航显示名，导航按它判断当前高亮</span>
+<span class="na">desc</span><span class="pi">:</span> <span class="s">「反序列化」</span>               <span class="c1"># 面包屑分组名，导航按它分组</span>
+<span class="na">permalink</span><span class="pi">:</span> <span class="s">/about/Struts2Deser/</span>
+<span class="na">toc</span><span class="pi">:</span> <span class="no">true</span>
+<span class="na">author</span><span class="pi">:</span> <span class="s">Bin4xin</span>
+<span class="na">wrench</span><span class="pi">:</span> <span class="s">2026-12-08</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Researchname</code>：导航条目名，<code class="language-plaintext highlighter-rouge">about-nav.html</code> 按它匹配 <code class="language-plaintext highlighter-rouge">active</code>，并由 <code class="language-plaintext highlighter-rouge">jekyll-roman</code> 插件自动加罗马数字编号</li>
+  <li><code class="language-plaintext highlighter-rouge">desc</code>：面包屑「研究 /」之后的分组名，左侧导航按它归组（如 <code class="language-plaintext highlighter-rouge">「反序列化」</code>、<code class="language-plaintext highlighter-rouge">「其他研究」</code>）</li>
+  <li>置顶与日常栏目同理：<code class="language-plaintext highlighter-rouge">_posts/top</code> 用 <code class="language-plaintext highlighter-rouge">layout: top</code>，<code class="language-plaintext highlighter-rouge">_posts/daily</code> 用 <code class="language-plaintext highlighter-rouge">layout: daily</code>，不确定时参考对应目录下已有文件的值</li>
+</ul>
+
+<hr />
+
 <h2 id="四标题层级与排版">四、标题层级与排版</h2>
 
 <h3 id="41-标题层级说明">4.1 标题层级说明</h3>
 
-<section class="gh-banner warn" aria-labelledby="banner-title-本仓库内-title-为全局定义-ctitle-属性-默认为-html-h3-大小-建议-markdown-内容中所有标题前均加上两个-否则会出现布局混乱" role="region" data-dismissible="true">
+<section class="gh-banner warn" aria-labelledby="banner-title-本仓库内-title-为全局定义-ctitle-属性-默认为-html-h3-大小-建议-markdown-内容中所有标题前均加上两个-否则会出现布局混乱-strong-同时注意-右侧目录只收录-h1-h2-strong-code-config-yml-code-中-code-toc-max-level-2-code-所以需要出现在目录里的主章节必须写成-code-code-code-code-及更深层级只做视觉分组-不会进目录" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
         
         <svg viewBox="0 0 16 16" fill="currentColor">
@@ -787,11 +923,11 @@ git push origin main
     </div>
 
     <div class="banner-content">
-        <span class="banner-text">本仓库内 title 为全局定义 ctitle 属性，默认为 HTML h3 大小，建议 Markdown 内容中所有标题前均加上两个 #，否则会出现布局混乱。</span>
+        <span class="banner-text">本仓库内 title 为全局定义 ctitle 属性，默认为 HTML h3 大小，建议 Markdown 内容中所有标题前均加上两个 #，否则会出现布局混乱。<strong>同时注意：右侧目录只收录 h1/h2</strong>（<code>_config.yml</code> 中 <code>toc.max_level: 2</code>），所以需要出现在目录里的主章节必须写成 <code>##</code>，<code>###</code> 及更深层级只做视觉分组、不会进目录。</span>
     </div>
 </section>
 
-<p>例如，一级标题 <code class="language-plaintext highlighter-rouge"># 虚函数表</code> 应写为三级标题 <code class="language-plaintext highlighter-rouge">### 虚函数表</code>，这样整体大小较为平均美观：</p>
+<p>例如，一级标题 <code class="language-plaintext highlighter-rouge"># 虚函数表</code> 应写为 <code class="language-plaintext highlighter-rouge">## 虚函数表</code>，这样整体大小较为平均美观，且能被目录收录；子章节再降一级用 <code class="language-plaintext highlighter-rouge">###</code>：</p>
 
 <p><img src="https://s2.loli.net/2022/01/09/b1yYzColZqBPO7N.png" alt="标题层级对比" /></p>
 
@@ -803,6 +939,7 @@ git push origin main
       <th>语义层级</th>
       <th>Markdown 写法</th>
       <th>实际渲染</th>
+      <th>进右侧目录</th>
     </tr>
   </thead>
   <tbody>
@@ -810,26 +947,30 @@ git push origin main
       <td>文章大标题</td>
       <td>由 Front Matter <code class="language-plaintext highlighter-rouge">title</code> 生成</td>
       <td>h3（ctitle 全局定义）</td>
+      <td>否</td>
     </tr>
     <tr>
       <td>主要章节</td>
-      <td><code class="language-plaintext highlighter-rouge">### 章节名</code></td>
-      <td>h3</td>
+      <td><code class="language-plaintext highlighter-rouge">## 章节名</code></td>
+      <td>h2</td>
+      <td><strong>是</strong></td>
     </tr>
     <tr>
       <td>子章节</td>
-      <td><code class="language-plaintext highlighter-rouge">#### 子章节名</code></td>
-      <td>h4</td>
+      <td><code class="language-plaintext highlighter-rouge">### 章节名</code></td>
+      <td>h3</td>
+      <td>否</td>
     </tr>
     <tr>
       <td>细分步骤</td>
-      <td><code class="language-plaintext highlighter-rouge">##### 细分步骤</code></td>
-      <td>h5</td>
+      <td><code class="language-plaintext highlighter-rouge">#### 细分步骤</code></td>
+      <td>h4</td>
+      <td>否</td>
     </tr>
   </tbody>
 </table>
 
-<p>层级不跳级，保持 TOC 结构清晰。</p>
+<p>层级不跳级，保持 TOC 结构清晰。文档（<code class="language-plaintext highlighter-rouge">layout: document</code>）同理：分组标题用 <code class="language-plaintext highlighter-rouge">##</code>，细节用 <code class="language-plaintext highlighter-rouge">###</code>。</p>
 
 <h3 id="42-图片与图床">4.2 图片与图床</h3>
 
@@ -914,6 +1055,20 @@ git push origin main
     </tr>
   </tbody>
 </table>
+
+<section class="gh-banner info" aria-labelledby="banner-title-strong-两个参数都有默认值-strong-code-level-code-省略时默认为-code-warn-code-code-msg-code-省略时显示组件内置文案-code-info-code-code-warn-code-为免责声明-code-error-code-为未授权访问警告-code-success-code-为-操作已成功完成-写文章时务必显式传-code-msg-code-避免漏出默认免责声明" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text"><strong>两个参数都有默认值</strong>：<code>level</code> 省略时默认为 <code>warn</code>；<code>msg</code> 省略时显示组件内置文案（<code>info</code>/<code>warn</code> 为免责声明，<code>error</code> 为未授权访问警告，<code>success</code> 为「操作已成功完成」）。写文章时务必显式传 <code>msg</code>，避免漏出默认免责声明。</span>
+    </div>
+</section>
 
 <h3 id="html-嵌入重要">HTML 嵌入（重要）</h3>
 
@@ -1077,7 +1232,278 @@ git push origin main
 
 <hr />
 
-<h2 id="七远程开发环境">七、远程开发环境</h2>
+<h2 id="七进阶组件与站内功能postdocument-通用">七、进阶组件与站内功能（post/document 通用）</h2>
+
+<blockquote>
+  <p>第五、六章之外，仓库还内置了一批开箱即用的组件与站内服务，全部在实际文章中使用过，直接 include 即可。</p>
+</blockquote>
+
+<h3 id="71--details--折叠块自定义插件">7.1 <code class="language-plaintext highlighter-rouge">{% details %}</code> 折叠块（自定义插件）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_plugins/details_tag.rb</code> 提供的自定义标签，把长命令、长日志折叠起来，保持正文清爽：</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">details</span><span class="w"> </span>👉<span class="w"> </span>Shiro<span class="w"> </span>源码克隆与构建命令<span class="w"> </span><span class="p">%}</span>
+git clone https://github.com/apache/shiro.git
+cd shiro &amp;&amp; mvn clean install -DskipTests
+<span class="p">{%</span><span class="w"> </span><span class="nt">enddetails</span><span class="w"> </span><span class="p">%}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">{% details %}</code> 后面的标题支持 Markdown，块内正文同样按 Markdown 渲染。站内 Shiro 系列文章大量使用。</p>
+
+<h3 id="72-代码行高亮魔法注释">7.2 代码行高亮（魔法注释）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_includes/components/code-line-highlight.html</code> 已由 post/document 布局默认引入。在代码块<strong>第一行</strong>写魔法注释即可标行：</p>
+
+<div data-no-hl="1" class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># @hl 1 @add 2-3 @del 4</span>
+  echo 'hello world!'
+  add: echo someting
+  add: export someting
+  del: something
+</code></pre></div></div>
+
+<p>效果如下或<a href="/document/00_ctf/01_de5er1um_wp/#3-完整-poc"><strong>专为document设计的实例展示</strong></a>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># @hl 1 @add 2-3 @del 4</span>
+  <span class="nb">echo</span> <span class="s1">'hello world!'</span>
+  add: <span class="nb">echo </span>someting
+  add: <span class="nb">export </span>someting
+  del: something
+</code></pre></div></div>
+<p><strong>为什么上面这个块没有被处理</strong>：代码块下方紧跟的 <code class="language-plaintext highlighter-rouge">{: data-no-hl="1"}</code> 是 kramdown 的 IAL，会给外层容器打上 <code class="language-plaintext highlighter-rouge">data-no-hl</code>，组件扫描时直接跳过。组件会处理页面上<strong>所有</strong> <code class="language-plaintext highlighter-rouge">&lt;pre&gt;</code>，第一行匹配魔法注释就删行 + 套高亮——所以教学示例必须加这个标记，否则你想展示的原始写法会被当成真指令吃掉（`` 只防 Liquid 解析，防不了这个 JS）。</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>指令</th>
+      <th>效果</th>
+      <th>示例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">@hl</code></td>
+      <td>高亮（紫色底）</td>
+      <td><code class="language-plaintext highlighter-rouge">@hl 3</code>、<code class="language-plaintext highlighter-rouge">@hl 1,3,5</code>、<code class="language-plaintext highlighter-rouge">@hl 2-5</code>、<code class="language-plaintext highlighter-rouge">@hl 1,3-5,8</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">@add</code></td>
+      <td>标记新增行</td>
+      <td><code class="language-plaintext highlighter-rouge">@add 2-4</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">@del</code></td>
+      <td>标记删除行（红色删除线）</td>
+      <td><code class="language-plaintext highlighter-rouge">@del 2,4</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>注释符号跟随语言：<code class="language-plaintext highlighter-rouge">#</code>（Python/Bash/YAML）、<code class="language-plaintext highlighter-rouge">//</code>（JS/Java/Go）、<code class="language-plaintext highlighter-rouge">/* */</code>（CSS）、<code class="language-plaintext highlighter-rouge">&lt;!-- --&gt;</code>（HTML）、<code class="language-plaintext highlighter-rouge">--</code>（SQL/Lua）、<code class="language-plaintext highlighter-rouge">;</code>（INI/ASM）</li>
+  <li>同一行多个指令时优先级：<code class="language-plaintext highlighter-rouge">del</code> &gt; <code class="language-plaintext highlighter-rouge">add</code> &gt; <code class="language-plaintext highlighter-rouge">hl</code></li>
+  <li>只有魔法注释一行的空块不会被处理（组件已加保护，不会吃空）</li>
+  <li>需要原样展示魔法注释时，代码块后加 <code class="language-plaintext highlighter-rouge">{: data-no-hl="1"}</code>；不加则该行会被移除、行号按剩余内容重新对齐</li>
+  <li>示例见 <code class="language-plaintext highlighter-rouge">_document/00_ctf/</code> 下的几篇 WP</li>
+</ul>
+
+<h3 id="73-图片-lightbox默认启用">7.3 图片 Lightbox（默认启用）</h3>
+
+<p>post/document 布局自动引入 <code class="language-plaintext highlighter-rouge">components/lightbox.html</code>：正文图片点击即可放大，支持缩放、翻页、计数。</p>
+
+<ul>
+  <li>排除规则：带 <code class="language-plaintext highlighter-rouge">data-lb-ignore</code> 的图片，以及 <code class="language-plaintext highlighter-rouge">width</code>/<code class="language-plaintext highlighter-rouge">height</code> 小于 60px 的图标不参与</li>
+  <li>手动加入：给任意 <code class="language-plaintext highlighter-rouge">&lt;img&gt;</code> 加 <code class="language-plaintext highlighter-rouge">class="lb-clickable"</code> 也能被收集</li>
+</ul>
+
+<h3 id="74-双播放器youtube--bilibili">7.4 双播放器（YouTube + Bilibili）</h3>
+
+<p>一个组件同时挂 YouTube 与 B 站源，播放器顶部可切换：</p>
+
+<p>{% raw %}</p>
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>extensions/dual-player.html<span class="w"> </span><span class="na">id_y</span><span class="o">=</span><span class="s1">'mQrGYHKD8pk'</span><span class="w"> </span><span class="na">id_b</span><span class="o">=</span><span class="s1">'BV1YW4y1E7vx'</span><span class="w"> </span><span class="p">%}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">id_y</code> 传 YouTube 视频 ID（11 位），<code class="language-plaintext highlighter-rouge">id_b</code> 传完整 BV 号（<code class="language-plaintext highlighter-rouge">BV</code> 开头）。</p>
+
+<h3 id="75-下载面板download-panel">7.5 下载面板（download-panel）</h3>
+
+<p>带镜像切换、分平台命令、完整性校验的下载卡片：</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>components/download-panel.html<span class="err">
+</span><span class="w">  </span><span class="na">title</span><span class="o">=</span><span class="s2">"下载 Ubuntu 22.04.5 LTS Server"</span><span class="err">
+</span><span class="w">  </span><span class="na">version</span><span class="o">=</span><span class="s2">"22.04.5"</span><span class="err">
+</span><span class="w">  </span><span class="na">mirrors</span><span class="o">=</span>site.data.downloads.ubuntu-2204<span class="err">
+</span><span class="w">  </span><span class="na">verify</span><span class="o">=</span>site.data.verify.ubuntu-2204<span class="err">
+</span><span class="p">%}</span>
+</code></pre></div></div>
+
+<p>数据文件成对维护：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">_data/downloads/&lt;id&gt;.yml</code>：每个镜像源一条，含 <code class="language-plaintext highlighter-rouge">windows</code> / <code class="language-plaintext highlighter-rouge">linux</code> / <code class="language-plaintext highlighter-rouge">mac</code> 三组 <code class="language-plaintext highlighter-rouge">arch</code>、<code class="language-plaintext highlighter-rouge">filename</code>、<code class="language-plaintext highlighter-rouge">cmd</code></li>
+  <li><code class="language-plaintext highlighter-rouge">_data/verify/&lt;id&gt;.yml</code>：校验命令列表，含 <code class="language-plaintext highlighter-rouge">prompt</code>（如 <code class="language-plaintext highlighter-rouge">$</code>、<code class="language-plaintext highlighter-rouge">&gt;</code>）与 <code class="language-plaintext highlighter-rouge">cmd</code></li>
+</ul>
+
+<p>可选参数：<code class="language-plaintext highlighter-rouge">id</code>（DOM id，多面板时防冲突）、<code class="language-plaintext highlighter-rouge">note</code>（顶部说明）。</p>
+
+<h3 id="76-站内图片-includepichtml">7.6 站内图片 include（pic.html）</h3>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>pic.html<span class="w"> </span><span class="na">name</span><span class="o">=</span><span class="s2">"logo-small"</span><span class="w"> </span><span class="p">%}</span>
+</code></pre></div></div>
+
+<p>按 <code class="language-plaintext highlighter-rouge">assets/img/&lt;name&gt;.png</code> 输出 <code class="language-plaintext highlighter-rouge">&lt;picture&gt;</code> 标签：自动附带暗色变体（<code class="language-plaintext highlighter-rouge">-dark</code>）与 <code class="language-plaintext highlighter-rouge">@2x</code>~<code class="language-plaintext highlighter-rouge">@4x</code> 的 srcset，深色模式下自动切换；文件缺失时由自定义 <code class="language-plaintext highlighter-rouge">iffileexists</code> 插件（<code class="language-plaintext highlighter-rouge">_plugins/if_file_exists.rb</code>）静默跳过，不会 404。</p>
+
+<h3 id="77-右侧目录工具栏">7.7 右侧目录工具栏</h3>
+
+<p><code class="language-plaintext highlighter-rouge">toc: true</code> 时，右侧目录顶部自带操作按钮（<code class="language-plaintext highlighter-rouge">_includes/article-index.html</code>）：</p>
+
+<ul>
+  <li><strong>复制为 Markdown</strong>：<code class="language-plaintext highlighter-rouge">copyAsMarkdown()</code> 把当前页正文转成 md 存入剪贴板，方便二次引用</li>
+  <li><strong>获取原始 Markdown</strong>：跳转 <code class="language-plaintext highlighter-rouge">raw.githubusercontent.com</code> 上的源文件（按 <code class="language-plaintext highlighter-rouge">_config.yml</code> 的 <code class="language-plaintext highlighter-rouge">githubAccess</code> / <code class="language-plaintext highlighter-rouge">githubRepos</code> / <code class="language-plaintext highlighter-rouge">githubRepos-Branch</code> 拼接）</li>
+  <li><strong>询问 Copilot</strong>：带上下文跳转 GitHub Copilot 对话页</li>
+</ul>
+
+<h3 id="78-全站搜索search">7.8 全站搜索（<code class="language-plaintext highlighter-rouge">/search</code>）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_primaryindex/search.html</code> 提供搜索页，索引由 <code class="language-plaintext highlighter-rouge">search.json</code> 在构建时用 Liquid 生成：正文 <code class="language-plaintext highlighter-rouge">strip_html</code> 后经自定义 <code class="language-plaintext highlighter-rouge">base64_encode</code> 过滤器（<code class="language-plaintext highlighter-rouge">_plugins/base64.rb</code>）压缩存储，并自动跳过 <code class="language-plaintext highlighter-rouge">encrypt</code> 布局的文章；页首还会按标签数量给出「热门搜索」。</p>
+
+<section class="gh-banner info" aria-labelledby="banner-title-code-search-json-code-依赖构建产物-新增或修改文章后要重新-code-bundle-exec-jekyll-build-code-才会进入索引" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text"><code>search.json</code> 依赖构建产物，新增或修改文章后要重新 <code>bundle exec jekyll build</code> 才会进入索引。</span>
+    </div>
+</section>
+
+<h3 id="79-构建历程时间线changelog">7.9 构建历程时间线（<code class="language-plaintext highlighter-rouge">/changelog/</code>）</h3>
+
+<p>内容全部由 <code class="language-plaintext highlighter-rouge">_data/changelog.yml</code> 驱动：按 <code class="language-plaintext highlighter-rouge">years</code> 分组，每年配 <code class="language-plaintext highlighter-rouge">color</code>、<code class="language-plaintext highlighter-rouge">icon</code>、<code class="language-plaintext highlighter-rouge">highlight</code> 主题词与 <code class="language-plaintext highlighter-rouge">entries</code> 条目（<code class="language-plaintext highlighter-rouge">{ date, text }</code>），<code class="language-plaintext highlighter-rouge">layout: changelog-timeline</code> 自动渲染。配套脚本 <code class="language-plaintext highlighter-rouge">scripts/gen-changelog-md.js</code> 可生成 Markdown 版。</p>
+
+<h3 id="710-数学公式mathjax">7.10 数学公式（MathJax）</h3>
+
+<p>Front Matter 加 <code class="language-plaintext highlighter-rouge">math: true</code> 才会在该页按需加载 MathJax，公式写作 <code class="language-plaintext highlighter-rouge">$$...$$</code>；不加该字段的页面完全不加载 MathJax，零开销。</p>
+
+<h3 id="711-复用片段include-md">7.11 复用片段（include <code class="language-plaintext highlighter-rouge">.md</code>）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_includes/</code> 下的 Markdown 片段可直接 include 进文章，实现”一段内容、多处复用”：</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>shiro-common/shiro-common.md<span class="w"> </span><span class="p">%}</span>
+</code></pre></div></div>
+
+<p>站内多篇 Shiro 文章共用同一段部署/调试说明，改一处全部生效；<code class="language-plaintext highlighter-rouge">_includes/bug.md</code> 同理。</p>
+
+<h3 id="712-站内数据文件一览_data">7.12 站内数据文件一览（<code class="language-plaintext highlighter-rouge">_data/</code>）</h3>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>文件</th>
+      <th>作用</th>
+      <th>被谁使用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">writer.yml</code></td>
+      <td>作者显示名 + GitHub 头像 ID</td>
+      <td>作者徽章、文档申明模块</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">footer_define.yml</code></td>
+      <td>页脚社交链接（名称/链接/图标）</td>
+      <td>页脚 FlipClock 条</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nerd_urls.yml</code></td>
+      <td>页脚分组链接（<code class="language-plaintext highlighter-rouge">name</code>/<code class="language-plaintext highlighter-rouge">meta</code>/<code class="language-plaintext highlighter-rouge">data</code>）</td>
+      <td><code class="language-plaintext highlighter-rouge">data_links.html</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">notes.yml</code></td>
+      <td>首页笔记卡片（标题/链接/配图）</td>
+      <td>搜索页提示与首页</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">changelog.yml</code></td>
+      <td>构建历程条目</td>
+      <td><code class="language-plaintext highlighter-rouge">/changelog/</code> 时间线</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">repo-sources.yml</code></td>
+      <td>各发行版换源数据</td>
+      <td><code class="language-plaintext highlighter-rouge">source-panel.html</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">downloads/</code>、<code class="language-plaintext highlighter-rouge">verify/</code></td>
+      <td>下载镜像与校验命令</td>
+      <td><code class="language-plaintext highlighter-rouge">download-panel.html</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="713-写作提示词与-pdf-导出_prompts">7.13 写作提示词与 PDF 导出（<code class="language-plaintext highlighter-rouge">_prompts/</code>）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_prompts/</code> 存放本站文档系列的提示词，写新文章或导出时整段投喂：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">PROMPT_article.md</code>：撰写符合本系列版式与口径的文章（system prompt）</li>
+  <li><code class="language-plaintext highlighter-rouge">PROMPT_pdf_export.md</code>：本系列文章导出 PDF 并归档打包</li>
+  <li><code class="language-plaintext highlighter-rouge">PROMPT_pdf_export_generic.md</code> + <code class="language-plaintext highlighter-rouge">pdf-export/</code>：通用 PDF 导出工具集，可脱离本站使用</li>
+</ul>
+
+<p>目录带 <code class="language-plaintext highlighter-rouge">_</code> 前缀，不会发布到站点；详见 <code class="language-plaintext highlighter-rouge">_prompts/README.md</code>。</p>
+
+<h3 id="714-仓库维护脚本scripts">7.14 仓库维护脚本（<code class="language-plaintext highlighter-rouge">scripts/</code>）</h3>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>脚本</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">gen-changelog-md.js</code></td>
+      <td>从 <code class="language-plaintext highlighter-rouge">_data/changelog.yml</code> 生成 <code class="language-plaintext highlighter-rouge">_includes/CHANGELOG.md</code>；<code class="language-plaintext highlighter-rouge">--check</code> 只比对不写文件，差异时退出码 1（给 CI 用）</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">css-optimize.js</code></td>
+      <td>用 Critters 对 <code class="language-plaintext highlighter-rouge">_site/</code> 产物做关键 CSS 内联优化</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">extract_topic_from_filename.py</code></td>
+      <td>用 nltk 对目录下 Markdown 分词，辅助提取文章主题词/标签</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">snippets.sh</code></td>
+      <td><code class="language-plaintext highlighter-rouge">version_check</code> 把 <code class="language-plaintext highlighter-rouge">_config.yml</code> 的 <code class="language-plaintext highlighter-rouge">web_version</code> 同步进 README</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>node scripts/gen-changelog-md.js          <span class="c"># 改完 changelog.yml 后重新生成</span>
+node scripts/gen-changelog-md.js <span class="nt">--check</span>  <span class="c"># CI 校验是否有未生成的改动</span>
+</code></pre></div></div>
+
+<h3 id="715-ctf-可视化组件common-indexctf">7.15 CTF 可视化组件（<code class="language-plaintext highlighter-rouge">common-index/ctf/</code>）</h3>
+
+<p><code class="language-plaintext highlighter-rouge">_includes/common-index/ctf/</code> 下是为特定题解定制的交互可视化卡片（如 <code class="language-plaintext highlighter-rouge">changsanjiao-de5er1um.html</code>、<code class="language-plaintext highlighter-rouge">changsanjiao-echo-server.html</code>），在 document 里直接 include、无需传参：</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>common-index/ctf/changsanjiao-echo-server.html<span class="w"> </span><span class="p">%}</span>
+</code></pre></div></div>
+
+<p>站内用例见 <code class="language-plaintext highlighter-rouge">_document/00_ctf/02_de5er1um_jar_analysis.md</code> 与 <code class="language-plaintext highlighter-rouge">03_echo_server_pwn_wp.md</code>；组件样式在 <code class="language-plaintext highlighter-rouge">assets/css/cate-document.css</code> 中维护。新题解要复用时，复制一份改内容与 class 前缀即可。</p>
+
+<hr />
+
+<h2 id="八远程开发环境">八、远程开发环境</h2>
 
 <h3 id="架构">架构</h3>
 
@@ -1128,6 +1554,13 @@ VMware Ubuntu 22.04 Server
 </table>
 
 <h3 id="软件镜像换源">软件镜像换源</h3>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>components/source-panel.html<span class="err">
+</span><span class="w">  </span><span class="na">title</span><span class="o">=</span><span class="s2">"Linux 软件源切换"</span><span class="err">
+</span><span class="w">  </span><span class="na">config</span><span class="o">=</span><span class="s2">"Ubuntu| Centos-7| Fedora| Redhat| suse| Linux"</span><span class="err">
+</span><span class="w">  </span><span class="na">distros</span><span class="o">=</span>site.data.repo-sources<span class="err">
+</span><span class="p">%}</span>
+</code></pre></div></div>
 
 <div class="sp-panel" id="sp-panel">
   <div class="sp-panel-head">
@@ -2428,6 +2861,26 @@ VMware Ubuntu 22.04 Server
 })();
 </script>
 
+<p>数据源是 <code class="language-plaintext highlighter-rouge">_data/repo-sources.yml</code>，新增发行版或镜像按以下结构追加（面板按 <code class="language-plaintext highlighter-rouge">steps</code> 顺序渲染命令）：</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">ubuntu-2204"</span>             <span class="c1"># 面板条目 id</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Ubuntu</span><span class="nv"> </span><span class="s">22.04"</span>
+  <span class="na">icon</span><span class="pi">:</span> <span class="s2">"</span><span class="s">fa-brands</span><span class="nv"> </span><span class="s">fa-ubuntu"</span>   <span class="c1"># Font Awesome 类名</span>
+  <span class="na">color</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#e95420"</span>              <span class="c1"># 主题色</span>
+  <span class="na">config_file</span><span class="pi">:</span> <span class="s2">"</span><span class="s">/etc/apt/sources.list"</span>
+  <span class="na">mirrors</span><span class="pi">:</span>                      <span class="c1"># 镜像列表</span>
+    <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">tuna"</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">清华</span><span class="nv"> </span><span class="s">TUNA"</span>
+      <span class="na">tag</span><span class="pi">:</span> <span class="s2">"</span><span class="s">TUNA"</span>               <span class="c1"># 可选角标</span>
+      <span class="na">steps</span><span class="pi">:</span>                    <span class="c1"># 分步命令</span>
+        <span class="pi">-</span> <span class="na">label</span><span class="pi">:</span> <span class="s2">"</span><span class="s">备份原有配置"</span>
+          <span class="na">cmd</span><span class="pi">:</span> <span class="s2">"</span><span class="s">sudo</span><span class="nv"> </span><span class="s">cp</span><span class="nv"> </span><span class="s">/etc/apt/sources.list</span><span class="nv"> </span><span class="s">/etc/apt/sources.list.bak"</span>
+        <span class="pi">-</span> <span class="na">label</span><span class="pi">:</span> <span class="s2">"</span><span class="s">替换为清华源"</span>
+          <span class="na">cmd</span><span class="pi">:</span> <span class="s2">"</span><span class="s">sudo</span><span class="nv"> </span><span class="s">sed</span><span class="nv"> </span><span class="s">-i</span><span class="nv"> </span><span class="s">'s|https://mirrors.</span><span class="se">\\</span><span class="s">S*ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g'</span><span class="nv"> </span><span class="s">/etc/apt/sources.list"</span>
+</code></pre></div></div>
+
+<p>可选参数：<code class="language-plaintext highlighter-rouge">id</code>（多面板时防 DOM id 冲突）、<code class="language-plaintext highlighter-rouge">note</code>（面板顶部说明）、<code class="language-plaintext highlighter-rouge">verify</code>（校验命令列表，结构同 <code class="language-plaintext highlighter-rouge">_data/verify/&lt;id&gt;.yml</code>）。</p>
+
 <h3 id="基础依赖">基础依赖</h3>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> build-essential git curl <span class="se">\</span>
@@ -2437,7 +2890,7 @@ VMware Ubuntu 22.04 Server
 
 <hr />
 
-<h2 id="八ruby-环境配置">八、Ruby 环境配置</h2>
+<h2 id="九ruby-环境配置">九、Ruby 环境配置</h2>
 
 <h3 id="rbenv-安装">rbenv 安装</h3>
 
@@ -2508,7 +2961,7 @@ gem <span class="nb">install </span>build
 
 <hr />
 
-<h2 id="九_configyml-关键配置">九、<code class="language-plaintext highlighter-rouge">_config.yml</code> 关键配置</h2>
+<h2 id="十_configyml-关键配置">十、<code class="language-plaintext highlighter-rouge">_config.yml</code> 关键配置</h2>
 
 <blockquote>
   <p>Jekyll 站点的核心配置文件，影响构建行为、URL 结构和部署。</p>
@@ -2519,19 +2972,48 @@ gem <span class="nb">install </span>build
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># 站点基础信息</span>
 <span class="na">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">你的站点标题"</span>
 <span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">站点描述"</span>
-<span class="na">url</span><span class="pi">:</span> <span class="s2">"</span><span class="s">https://用户名.github.io"</span>
-<span class="na">baseurl</span><span class="pi">:</span> <span class="s2">"</span><span class="s">/仓库名"</span>                  <span class="c1"># 项目站点必填；用户站点留空 ""</span>
+<span class="na">url</span><span class="pi">:</span> <span class="s2">"</span><span class="s">https://bin4xin.github.io"</span>
+<span class="na">baseurl</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>                        <span class="c1"># 项目站点必填；用户站点留空 ""</span>
 
-<span class="c1"># URL 结构</span>
-<span class="na">permalink</span><span class="pi">:</span> <span class="s">/:categories/:year/:month/:day/:title/</span>
+<span class="c1"># URL 结构（本仓库实际值，URL 不含月/日）</span>
+<span class="na">permalink</span><span class="pi">:</span> <span class="s2">"</span><span class="s">/:categories/:year/:title/"</span>
+
+<span class="c1"># 摘要分隔符：正文写 &lt;!--more--&gt; 之前的内容作为列表页摘要</span>
+<span class="na">excerpt_separator</span><span class="pi">:</span> <span class="s">&lt;!--more--&gt;</span>
 
 <span class="c1"># 构建</span>
 <span class="na">markdown</span><span class="pi">:</span> <span class="s">kramdown</span>
 <span class="na">highlighter</span><span class="pi">:</span> <span class="s">rouge</span>
-<span class="na">plugins</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="s">jekyll-feed</span>
-  <span class="pi">-</span> <span class="s">jekyll-sitemap</span>
+<span class="na">plugins</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">jekyll-toc</span><span class="pi">,</span> <span class="nv">jekyll-roman</span><span class="pi">]</span> <span class="c1"># 右侧目录 + 导航罗马数字编号</span>
+<span class="na">future</span><span class="pi">:</span> <span class="no">true</span>                        <span class="c1"># 允许发布日期在未来的文章，到点自动上线</span>
+
+<span class="c1"># 右侧目录收录范围（jekyll-toc）</span>
+<span class="na">toc</span><span class="pi">:</span>
+  <span class="na">min_level</span><span class="pi">:</span> <span class="m">1</span>
+  <span class="na">max_level</span><span class="pi">:</span> <span class="m">2</span>                       <span class="c1"># 只收录 h1/h2，见 4.1</span>
+  <span class="na">ordered</span><span class="pi">:</span> <span class="no">true</span>
+
+<span class="c1"># 集合与特殊目录</span>
+<span class="na">collections</span><span class="pi">:</span>
+  <span class="na">document</span><span class="pi">:</span>
+    <span class="na">output</span><span class="pi">:</span> <span class="no">true</span>
+    <span class="na">permalink</span><span class="pi">:</span> <span class="s">/:collection/:path/</span>
+<span class="na">include</span><span class="pi">:</span> <span class="pi">[</span><span class="s1">'</span><span class="s">_pages'</span><span class="pi">,</span> <span class="s1">'</span><span class="s">_primaryindex'</span><span class="pi">]</span> <span class="c1"># 带 _ 前缀也会被发布的目录</span>
 </code></pre></div></div>
+
+<section class="gh-banner info" aria-labelledby="banner-title-strong-url-与摘要-strong-文章-url-code-categories-code-年份-文件名-slug-code-permalink-categories-year-title-code-strong-不含月-日-strong-改文件名即改-url-旧链接会-404-想在列表页只显示摘要-在正文用-code-lt-more-gt-code-分隔" role="region" data-dismissible="true">
+    <div class="banner-icon" aria-hidden="true">
+        
+        <svg viewBox="0 0 16 16" fill="currentColor">
+            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
+        </svg>
+        
+    </div>
+
+    <div class="banner-content">
+        <span class="banner-text"><strong>URL 与摘要</strong>：文章 URL = <code>categories</code> + 年份 + 文件名 slug（<code>permalink: /:categories/:year/:title/</code>），<strong>不含月/日</strong>，改文件名即改 URL，旧链接会 404；想在列表页只显示摘要，在正文用 <code>&lt;!--more--&gt;</code> 分隔。</span>
+    </div>
+</section>
 
 <h3 id="baseurl-与-url-的关系"><code class="language-plaintext highlighter-rouge">baseurl</code> 与 <code class="language-plaintext highlighter-rouge">url</code> 的关系</h3>
 
@@ -2593,7 +3075,7 @@ gem <span class="nb">install </span>build
 
 <hr />
 
-<h2 id="十构建与部署">十、构建与部署</h2>
+<h2 id="十一构建与部署">十一、构建与部署</h2>
 
 <h3 id="本地构建生成静态文件">本地构建（生成静态文件）</h3>
 
@@ -2683,7 +3165,7 @@ gem <span class="nb">install </span>build
 
 <hr />
 
-<h2 id="十一git-工作流">十一、Git 工作流</h2>
+<h2 id="十二git-工作流">十二、Git 工作流</h2>
 
 <h3 id="基础配置">基础配置</h3>
 
@@ -2837,7 +3319,7 @@ git push origin feat/new-theme
 
 <hr />
 
-<h2 id="十二ssh-密钥配置">十二、SSH 密钥配置</h2>
+<h2 id="十三ssh-密钥配置">十三、SSH 密钥配置</h2>
 
 <h3 id="windows-端生成密钥">Windows 端生成密钥</h3>
 
@@ -2892,7 +3374,7 @@ git push origin feat/new-theme
 
 <hr />
 
-<h2 id="十三常见问题速查">十三、常见问题速查</h2>
+<h2 id="十四常见问题速查">十四、常见问题速查</h2>
 
 <section class="gh-banner error" aria-labelledby="banner-title-遇到问题时-strong-先看错误信息最后-3-行-strong-通常包含真正的错误原因-90-的问题可以用本节方法解决" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
@@ -2908,7 +3390,7 @@ git push origin feat/new-theme
     </div>
 </section>
 
-<h3 id="131-环境与权限问题">13.1 环境与权限问题</h3>
+<h3 id="141-环境与权限问题">14.1 环境与权限问题</h3>
 
 <table class="table">
   <thead>
@@ -2942,7 +3424,7 @@ git push origin feat/new-theme
   </tbody>
 </table>
 
-<h3 id="132-依赖与构建问题">13.2 依赖与构建问题</h3>
+<h3 id="142-依赖与构建问题">14.2 依赖与构建问题</h3>
 
 <table class="table">
   <thead>
@@ -2981,7 +3463,7 @@ git push origin feat/new-theme
   </tbody>
 </table>
 
-<h3 id="133-预览与部署问题">13.3 预览与部署问题</h3>
+<h3 id="143-预览与部署问题">14.3 预览与部署问题</h3>
 
 <table class="table">
   <thead>
@@ -3025,7 +3507,7 @@ git push origin feat/new-theme
   </tbody>
 </table>
 
-<h3 id="134-网络与连接问题">13.4 网络与连接问题</h3>
+<h3 id="144-网络与连接问题">14.4 网络与连接问题</h3>
 
 <table class="table">
   <thead>
@@ -3054,7 +3536,7 @@ git push origin feat/new-theme
   </tbody>
 </table>
 
-<h3 id="135-文章内容问题">13.5 文章内容问题</h3>
+<h3 id="145-文章内容问题">14.5 文章内容问题</h3>
 
 <table class="table">
   <thead>
@@ -3086,6 +3568,16 @@ git push origin feat/new-theme
       <td>在 Front Matter 中手动指定 <code class="language-plaintext highlighter-rouge">permalink: /short-url/</code></td>
     </tr>
     <tr>
+      <td>右侧目录缺章节 / 为空</td>
+      <td>标题层级超过 h2，或未开 <code class="language-plaintext highlighter-rouge">toc</code></td>
+      <td>主章节写成 <code class="language-plaintext highlighter-rouge">##</code>（<code class="language-plaintext highlighter-rouge">toc.max_level: 2</code> 只收录 h1/h2），确认 <code class="language-plaintext highlighter-rouge">toc: true</code></td>
+    </tr>
+    <tr>
+      <td>搜索不到新文章</td>
+      <td><code class="language-plaintext highlighter-rouge">search.json</code> 索引未重建</td>
+      <td>重新 <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code> 后再搜</td>
+    </tr>
+    <tr>
       <td>document 短标题显示异常</td>
       <td><code class="language-plaintext highlighter-rouge">short_title</code> 过长或含特殊字符</td>
       <td>控制在 2-6 个字，避免使用 <code class="language-plaintext highlighter-rouge">\|</code>、<code class="language-plaintext highlighter-rouge">/</code>、<code class="language-plaintext highlighter-rouge">&lt;</code>、<code class="language-plaintext highlighter-rouge">&gt;</code> 等字符</td>
@@ -3100,7 +3592,7 @@ git push origin feat/new-theme
 
 <hr />
 
-<h2 id="十四文章质量检查清单">十四、文章质量检查清单</h2>
+<h2 id="十五文章质量检查清单">十五、文章质量检查清单</h2>
 
 <h3 id="通用检查post--document">通用检查（post + document）</h3>
 
@@ -3110,6 +3602,8 @@ git push origin feat/new-theme
   <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />行内命令/路径/变量均用反引号包裹</li>
   <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />common-index 提示框级别与内容匹配，msg 中命令用 <code class="language-plaintext highlighter-rouge">&lt;code&gt;</code> 嵌入</li>
   <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />标题层级不跳级（注意 h3 偏移规则），TOC 结构清晰</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />需要出现在右侧目录的主章节写成 <code class="language-plaintext highlighter-rouge">##</code>（<code class="language-plaintext highlighter-rouge">toc.max_level: 2</code> 只收录 h1/h2）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">author</code> 已在 <code class="language-plaintext highlighter-rouge">_data/writer.yml</code> 注册，能解析出显示名与 GitHub 头像</li>
   <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />无 <code class="language-plaintext highlighter-rouge">Copy</code> / <code class="language-plaintext highlighter-rouge">Download</code> 等网页复制残留</li>
   <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />占位符（如 <code class="language-plaintext highlighter-rouge">你的用户名</code>、<code class="language-plaintext highlighter-rouge">虚拟机IP</code>）标注明确，未遗漏</li>
 </ul>
@@ -3140,7 +3634,7 @@ git push origin feat/new-theme
 
 <hr />
 
-<section class="gh-banner success" aria-labelledby="banner-title-写于-strong-2021-07-07-strong-最后更新于-strong-2026-09-03-strong" role="region" data-dismissible="true">
+<section class="gh-banner success" aria-labelledby="banner-title-写于-strong-2021-07-07-strong-最后更新于-strong-2026-12-20-strong-补充-进阶组件与站内功能-document-集合-toc-收录规则-about-栏目字段" role="region" data-dismissible="true">
     <div class="banner-icon" aria-hidden="true">
         
         <svg viewBox="0 0 16 16" fill="currentColor">
@@ -3150,7 +3644,7 @@ git push origin feat/new-theme
     </div>
 
     <div class="banner-content">
-        <span class="banner-text">写于 <strong>2021-07-07</strong>，最后更新于 <strong>2026-09-03</strong></span>
+        <span class="banner-text">写于 <strong>2021-07-07</strong>，最后更新于 <strong>2026-12-20</strong>（补充：进阶组件与站内功能、`_document` 集合、TOC 收录规则、about 栏目字段）</span>
     </div>
 </section>
 
@@ -3300,14 +3794,15 @@ git push origin feat/new-theme
 <li class="toc-entry toc-h2"><a href="#四标题层级与排版">四、标题层级与排版</a></li>
 <li class="toc-entry toc-h2"><a href="#五common-index-提示框组件">五、common-index 提示框组件</a></li>
 <li class="toc-entry toc-h2"><a href="#六document-布局可用组件">六、document 布局可用组件</a></li>
-<li class="toc-entry toc-h2"><a href="#七远程开发环境">七、远程开发环境</a></li>
-<li class="toc-entry toc-h2"><a href="#八ruby-环境配置">八、Ruby 环境配置</a></li>
-<li class="toc-entry toc-h2"><a href="#九_configyml-关键配置">九、_config.yml 关键配置</a></li>
-<li class="toc-entry toc-h2"><a href="#十构建与部署">十、构建与部署</a></li>
-<li class="toc-entry toc-h2"><a href="#十一git-工作流">十一、Git 工作流</a></li>
-<li class="toc-entry toc-h2"><a href="#十二ssh-密钥配置">十二、SSH 密钥配置</a></li>
-<li class="toc-entry toc-h2"><a href="#十三常见问题速查">十三、常见问题速查</a></li>
-<li class="toc-entry toc-h2"><a href="#十四文章质量检查清单">十四、文章质量检查清单</a></li>
+<li class="toc-entry toc-h2"><a href="#七进阶组件与站内功能postdocument-通用">七、进阶组件与站内功能（post/document 通用）</a></li>
+<li class="toc-entry toc-h2"><a href="#八远程开发环境">八、远程开发环境</a></li>
+<li class="toc-entry toc-h2"><a href="#九ruby-环境配置">九、Ruby 环境配置</a></li>
+<li class="toc-entry toc-h2"><a href="#十_configyml-关键配置">十、_config.yml 关键配置</a></li>
+<li class="toc-entry toc-h2"><a href="#十一构建与部署">十一、构建与部署</a></li>
+<li class="toc-entry toc-h2"><a href="#十二git-工作流">十二、Git 工作流</a></li>
+<li class="toc-entry toc-h2"><a href="#十三ssh-密钥配置">十三、SSH 密钥配置</a></li>
+<li class="toc-entry toc-h2"><a href="#十四常见问题速查">十四、常见问题速查</a></li>
+<li class="toc-entry toc-h2"><a href="#十五文章质量检查清单">十五、文章质量检查清单</a></li>
 </ul>
         </nav>
     </div>
@@ -4183,6 +4678,12 @@ if(document.readyState === 'loading'){
       var codeEl = pre.querySelector('code');
       if(!codeEl) return;
 
+      // 原样展示：容器带 data-no-hl 的代码块直接跳过（用于演示魔法注释本身）
+      if(pre.closest('[data-no-hl]')){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
       var rawHTML = codeEl.innerHTML;
       var htmlLines = rawHTML.split('\n');
 
@@ -4214,10 +4715,15 @@ if(document.readyState === 'loading'){
 
       if(hlLines.size === 0 && addLines.size === 0 && delLines.size === 0) return;
 
-      pre.dataset.hlDone = '1';
-
       // Remove magic comment line
       var codeHTMLLines = htmlLines.slice(1);
+      // 只有魔法注释一行时不处理，避免把整个块吃空
+      if(codeHTMLLines.length === 0){
+        pre.dataset.hlDone = '1';
+        return;
+      }
+
+      pre.dataset.hlDone = '1';
 
       // Wrap lines
       var result = codeHTMLLines.map(function(lineHTML, i){
