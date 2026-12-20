@@ -5,17 +5,19 @@ toc: true
 categories: [blog,wiki,skill]
 author: Bin4xin
 date: 2021-07-07
-wrench: 2026-09-03
+wrench: 2026-12-20
 permalink: /usage/
 ---
 
-> Jekyll 博客维护与远程开发技能手册。覆盖文章编写规范、栏目路由、组件使用、远程开发环境、Git 工作流、GitHub Actions 部署与常见问题排查。
+> Jekyll 博客维护与远程开发技能手册。覆盖文章编写规范、栏目路由、基础与进阶组件、站内数据文件、远程开发环境、Git 工作流、GitHub Actions 部署与常见问题排查。
 
 ## 适用场景
 
 - 在 Jekyll 站点中新建/编辑博客文章（`layout: post`）
 - 在 Jekyll 站点中新建/编辑分类文档（`layout: document`）
 - 使用 `common-index` 提示框组件嵌入文章
+- 使用进阶组件：`details` 折叠块、代码行高亮、双播放器、下载面板、Lightbox 等（第七章）
+- 维护站内数据文件（`_data/`：作者、页脚链接、changelog、镜像源）
 - 通过 VMware Ubuntu + VS Code Remote-SSH 进行远程开发
 - 配置 SSH 密钥免密登录
 - 排查 Ruby / Jekyll / Git 相关问题
@@ -62,11 +64,13 @@ bundle exec jekyll serve --host 0.0.0.0 -P 4000
 # 博客文章（按日期命名）
 touch _posts/blog/2026-09-03-my-new-post.md
 
-# 分类文档
-touch _docs/my-new-doc.md
+# 分类文档（document 集合，按主题分组存放）
+touch _document/00_ctf/my-new-doc.md
 ```
 
 编辑文件，填写 Front Matter 和正文，保存后浏览器自动刷新即可看到。
+
+{% include common-index/index-preset.html level="info" msg="<code>document</code> 集合由 <code>_config.yml</code> 的 <code>collections.document</code> 定义，固定目录名是 <code>_document/</code>（不是 <code>_docs/</code>），URL 规则为 <code>/:collection/:path/</code>。文档中心首页在 <code>_primaryindex/document.md</code>，侧边导航 <code>common-index/doc-nav.html</code> 会按分组目录自动生成。" %}
 
 ### 0.5 提交发布
 
@@ -114,8 +118,9 @@ GitHub Pages 会自动触发构建，通常 1-3 分钟后生效。
 | [TOPS](/top/) | `_posts/top` | 置顶文章 |
 | [DAILY](/newest/) | `_posts/daily` | 日常闲谈（已并入「最新 · 日常」页） |
 | [ABOUT](/about/) | `_posts/about` | 个人研究 |
+| [DOCS](/document/) | `_document` | 分类文档集合（按 `00_ctf` 等主题分组，详见 0.4） |
 
-{% include common-index/index-preset.html level="warn" msg="文件必须放在对应栏目的子目录下，不要直接放在 <code>_posts/</code> 根目录。放错目录会导致文章出现在错误的栏目列表中。" %}
+{% include common-index/index-preset.html level="warn" msg="文件必须放在对应栏目的子目录下，不要直接放在 <code>_posts/</code> 根目录。放错目录会导致文章出现在错误的栏目列表中。<code>_document/</code> 则是独立的 document 集合，不属于 <code>_posts/</code>。" %}
 
 ### 2.2 文件命名规范
 
@@ -144,7 +149,23 @@ YYYY-MM-DD-英文标题用横杠连接.md
 
 - **新闻-公告**窗口相互绑定 `/news`，`readmore` 功能同样跳转
 - **帮助-个人**栏目用于展示近期研究（如 `struts2`、`shiro`）
-- `_data/options.yml` 可配置 `force_redirect_help`（强制路由跳转）和 `unlist`（隐藏栏目）、`new` 显示等选项
+- `_posts/about` 的文章用 `desc` 字段分组（如 `desc: 「反序列化」`），面包屑与左侧导航按此归类
+
+站内固定页面集中在 `_primaryindex/`（目录带 `_` 前缀，靠 `_config.yml` 的 `include: ['_pages','_primaryindex']` 才会被发布）：
+
+{: .table}
+| 路径 | 源文件 | 说明 |
+|------|--------|------|
+| `/` | `index.html` | 首页 |
+| `/search` | `search.html` | 全站搜索（索引由 `search.json` 生成） |
+| `/categories/` | `categories.html` | 分类聚合页 |
+| `/newest/`、`/daily/` | `newest.html`、`daily.html` | 最新 / 日常列表 |
+| `/top/` | `top.html` | 置顶文章 |
+| `/changelog/` | `changelog.md` | 构建历程时间线（`_data/changelog.yml` 驱动） |
+| `/document/` | `document.md` | 文档中心首页 |
+| `/usage/` | `usage.md` | 本手册 |
+| `/feed.xml` | `feed.xml` | RSS 订阅源，随构建更新，导航栏有入口 |
+| `/time`、`/privacy/`、`/404.html` | 同名文件 | 时间轴 / 隐私声明 / 404 |
 
 {% include common-index/index-preset.html level="info" msg="<code>category</code> 配置与 <code>layout</code> 布局绑定。例如 <code>layout: help</code> 的文章会出现在「近期研究」左侧导航栏中。" %}
 
@@ -179,8 +200,12 @@ permalink: /blog/2022/Learning-process-about-virtual-function-table/
 | `toc` | 是 | 文章目录，不为 `true` 则不显示目录 |
 | `categories` | 是 | 分类，可提取文章相关关键词 |
 | `permalink` | 否 | 访问链接，一般为 `$root-url/$permalink` |
+| `description` | 否 | SEO meta description，`head.html` 读取 `page.description` 生成 `<meta>` |
+| `sitemap` | 否 | 设为 `false` 时不进 sitemap（列表页、工具页常用） |
 
-{% include common-index/index-preset.html level="info" msg="<strong>date vs wrench</strong>：<code>date</code> 是首次发布时间，不变；<code>wrench</code> 是最后修改时间，每次修改时更新。两者共同决定了文章的时间展示。" %}
+{% include common-index/index-preset.html level="info" msg="<strong>date vs wrench</strong>：<code>date</code> 是首次发布时间，不变；<code>wrench</code> 是最后修改时间，每次修改时更新。两者共同决定了文章的时间展示，页面上的「N 天前 / N 个月前」由 <code>_includes/wrench-inject.html</code> 根据 <code>wrench</code>（无则用 <code>date</code>）自动计算。" %}
+
+{% include common-index/index-preset.html level="info" msg="<strong>author 与头像</strong>：<code>author</code> 必须与 <code>_data/writer.yml</code> 里的键名一致（如 <code>Bin4xin</code>、<code>sentryCyberSec</code>），才能解析出 <code>display_name</code> 和 GitHub 头像；未注册的作者回退为姓名首字母徽章。新增投稿人时在 <code>writer.yml</code> 追加一条 <code>display_name</code> + <code>gh_avatars</code> 即可。" %}
 
 ### 3.2 `layout: document`（分类文档）
 
@@ -253,27 +278,50 @@ date: "2026-09-03"
 
 ---
 
+### 3.4 `layout: about`（个人研究栏目）
+
+`_posts/about/` 下的文章使用独立的 about 布局，Front Matter 在 3.1 基础上需要额外字段：
+
+```yaml
+---
+layout: about
+category: about
+Researchname: Struts2Deser      # 左侧导航显示名，导航按它判断当前高亮
+desc: 「反序列化」               # 面包屑分组名，导航按它分组
+permalink: /about/Struts2Deser/
+toc: true
+author: Bin4xin
+wrench: 2026-12-08
+---
+```
+
+- `Researchname`：导航条目名，`about-nav.html` 按它匹配 `active`，并由 `jekyll-roman` 插件自动加罗马数字编号
+- `desc`：面包屑「研究 /」之后的分组名，左侧导航按它归组（如 `「反序列化」`、`「其他研究」`）
+- 置顶与日常栏目同理：`_posts/top` 用 `layout: top`，`_posts/daily` 用 `layout: daily`，不确定时参考对应目录下已有文件的值
+
+---
+
 ## 四、标题层级与排版
 
 ### 4.1 标题层级说明
 
-{% include common-index/index-preset.html level="warn" msg="本仓库内 title 为全局定义 ctitle 属性，默认为 HTML h3 大小，建议 Markdown 内容中所有标题前均加上两个 #，否则会出现布局混乱。" %}
+{% include common-index/index-preset.html level="warn" msg="本仓库内 title 为全局定义 ctitle 属性，默认为 HTML h3 大小，建议 Markdown 内容中所有标题前均加上两个 #，否则会出现布局混乱。<strong>同时注意：右侧目录只收录 h1/h2</strong>（<code>_config.yml</code> 中 <code>toc.max_level: 2</code>），所以需要出现在目录里的主章节必须写成 <code>##</code>，<code>###</code> 及更深层级只做视觉分组、不会进目录。" %}
 
-例如，一级标题 `# 虚函数表` 应写为三级标题 `### 虚函数表`，这样整体大小较为平均美观：
+例如，一级标题 `# 虚函数表` 应写为 `## 虚函数表`，这样整体大小较为平均美观，且能被目录收录；子章节再降一级用 `###`：
 
 ![标题层级对比](https://s2.loli.net/2022/01/09/b1yYzColZqBPO7N.png)
 
 **层级对应关系：**
 
 {: .table}
-| 语义层级 | Markdown 写法 | 实际渲染 |
-|----------|--------------|----------|
-| 文章大标题 | 由 Front Matter `title` 生成 | h3（ctitle 全局定义） |
-| 主要章节 | `### 章节名` | h3 |
-| 子章节 | `#### 子章节名` | h4 |
-| 细分步骤 | `##### 细分步骤` | h5 |
+| 语义层级 | Markdown 写法 | 实际渲染 | 进右侧目录 |
+|----------|--------------|----------|------------|
+| 文章大标题 | 由 Front Matter `title` 生成 | h3（ctitle 全局定义） | 否 |
+| 主要章节 | `## 章节名` | h2 | **是** |
+| 子章节 | `### 章节名` | h3 | 否 |
+| 细分步骤 | `#### 细分步骤` | h4 | 否 |
 
-层级不跳级，保持 TOC 结构清晰。
+层级不跳级，保持 TOC 结构清晰。文档（`layout: document`）同理：分组标题用 `##`，细节用 `###`。
 
 ### 4.2 图片与图床
 
@@ -333,6 +381,8 @@ sudo apt install -y build-essential git curl \
 | `warn` | 警告 | 操作前注意事项、备份提醒、风险提示 |
 | `error` | 错误 | 报错排查方向、严重问题说明 |
 | `success` | 成功 | 配置完成确认、服务启动成功 |
+
+{% include common-index/index-preset.html level="info" msg="<strong>两个参数都有默认值</strong>：<code>level</code> 省略时默认为 <code>warn</code>；<code>msg</code> 省略时显示组件内置文案（<code>info</code>/<code>warn</code> 为免责声明，<code>error</code> 为未授权访问警告，<code>success</code> 为「操作已成功完成」）。写文章时务必显式传 <code>msg</code>，避免漏出默认免责声明。" %}
 
 ### HTML 嵌入（重要）
 
@@ -476,7 +526,203 @@ document 中适合用于：文档开头的简介说明、引用法规条文原�
 
 ---
 
-## 七、远程开发环境
+## 七、进阶组件与站内功能（post/document 通用）
+
+> 第五、六章之外，仓库还内置了一批开箱即用的组件与站内服务，全部在实际文章中使用过，直接 include 即可。
+
+### 7.1 `{% raw %}{% details %}{% endraw %}` 折叠块（自定义插件）
+
+`_plugins/details_tag.rb` 提供的自定义标签，把长命令、长日志折叠起来，保持正文清爽：
+
+{% raw %}
+```liquid
+{% details 👉 Shiro 源码克隆与构建命令 %}
+git clone https://github.com/apache/shiro.git
+cd shiro && mvn clean install -DskipTests
+{% enddetails %}
+```
+{% endraw %}
+
+{% raw %}`{% details %}`{% endraw %} 后面的标题支持 Markdown，块内正文同样按 Markdown 渲染。站内 Shiro 系列文章大量使用。
+
+### 7.2 代码行高亮（魔法注释）
+
+`_includes/components/code-line-highlight.html` 已由 post/document 布局默认引入。在代码块**第一行**写魔法注释即可标行：
+
+{% raw %}
+
+```markdown
+# @hl 1 @add 2-3 @del 4
+  echo 'hello world!'
+  add: echo someting
+  add: export someting
+  del: something
+```
+{: data-no-hl="1"}
+{% endraw %}
+
+效果如下或[**专为document设计的实例展示**](/document/00_ctf/01_de5er1um_wp/#3-完整-poc)：
+
+```bash
+# @hl 1 @add 2-3 @del 4
+  echo 'hello world!'
+  add: echo someting
+  add: export someting
+  del: something
+```
+**为什么上面这个块没有被处理**：代码块下方紧跟的 `{: data-no-hl="1"}` 是 kramdown 的 IAL，会给外层容器打上 `data-no-hl`，组件扫描时直接跳过。组件会处理页面上**所有** `<pre>`，第一行匹配魔法注释就删行 + 套高亮——所以教学示例必须加这个标记，否则你想展示的原始写法会被当成真指令吃掉（`{% raw %}` 只防 Liquid 解析，防不了这个 JS）。
+
+{: .table}
+| 指令 | 效果 | 示例 |
+|------|------|------|
+| `@hl` | 高亮（紫色底） | `@hl 3`、`@hl 1,3,5`、`@hl 2-5`、`@hl 1,3-5,8` |
+| `@add` | 标记新增行 | `@add 2-4` |
+| `@del` | 标记删除行（红色删除线） | `@del 2,4` |
+
+- 注释符号跟随语言：`#`（Python/Bash/YAML）、`//`（JS/Java/Go）、`/* */`（CSS）、`<!-- -->`（HTML）、`--`（SQL/Lua）、`;`（INI/ASM）
+- 同一行多个指令时优先级：`del` > `add` > `hl`
+- 只有魔法注释一行的空块不会被处理（组件已加保护，不会吃空）
+- 需要原样展示魔法注释时，代码块后加 `{: data-no-hl="1"}`；不加则该行会被移除、行号按剩余内容重新对齐
+- 示例见 `_document/00_ctf/` 下的几篇 WP
+
+### 7.3 图片 Lightbox（默认启用）
+
+post/document 布局自动引入 `components/lightbox.html`：正文图片点击即可放大，支持缩放、翻页、计数。
+
+- 排除规则：带 `data-lb-ignore` 的图片，以及 `width`/`height` 小于 60px 的图标不参与
+- 手动加入：给任意 `<img>` 加 `class="lb-clickable"` 也能被收集
+
+### 7.4 双播放器（YouTube + Bilibili）
+
+一个组件同时挂 YouTube 与 B 站源，播放器顶部可切换：
+
+{% raw %}
+```liquid
+{% include extensions/dual-player.html id_y='mQrGYHKD8pk' id_b='BV1YW4y1E7vx' %}
+```
+{% endraw %}
+
+`id_y` 传 YouTube 视频 ID（11 位），`id_b` 传完整 BV 号（`BV` 开头）。
+
+### 7.5 下载面板（download-panel）
+
+带镜像切换、分平台命令、完整性校验的下载卡片：
+
+{% raw %}
+```liquid
+{% include components/download-panel.html
+  title="下载 Ubuntu 22.04.5 LTS Server"
+  version="22.04.5"
+  mirrors=site.data.downloads.ubuntu-2204
+  verify=site.data.verify.ubuntu-2204
+%}
+```
+{% endraw %}
+
+数据文件成对维护：
+
+- `_data/downloads/<id>.yml`：每个镜像源一条，含 `windows` / `linux` / `mac` 三组 `arch`、`filename`、`cmd`
+- `_data/verify/<id>.yml`：校验命令列表，含 `prompt`（如 `$`、`>`）与 `cmd`
+
+可选参数：`id`（DOM id，多面板时防冲突）、`note`（顶部说明）。
+
+### 7.6 站内图片 include（pic.html）
+
+{% raw %}
+```liquid
+{% include pic.html name="logo-small" %}
+```
+{% endraw %}
+
+按 `assets/img/<name>.png` 输出 `<picture>` 标签：自动附带暗色变体（`-dark`）与 `@2x`~`@4x` 的 srcset，深色模式下自动切换；文件缺失时由自定义 `iffileexists` 插件（`_plugins/if_file_exists.rb`）静默跳过，不会 404。
+
+### 7.7 右侧目录工具栏
+
+`toc: true` 时，右侧目录顶部自带操作按钮（`_includes/article-index.html`）：
+
+- **复制为 Markdown**：`copyAsMarkdown()` 把当前页正文转成 md 存入剪贴板，方便二次引用
+- **获取原始 Markdown**：跳转 `raw.githubusercontent.com` 上的源文件（按 `_config.yml` 的 `githubAccess` / `githubRepos` / `githubRepos-Branch` 拼接）
+- **询问 Copilot**：带上下文跳转 GitHub Copilot 对话页
+
+### 7.8 全站搜索（`/search`）
+
+`_primaryindex/search.html` 提供搜索页，索引由 `search.json` 在构建时用 Liquid 生成：正文 `strip_html` 后经自定义 `base64_encode` 过滤器（`_plugins/base64.rb`）压缩存储，并自动跳过 `encrypt` 布局的文章；页首还会按标签数量给出「热门搜索」。
+
+{% include common-index/index-preset.html level="info" msg="<code>search.json</code> 依赖构建产物，新增或修改文章后要重新 <code>bundle exec jekyll build</code> 才会进入索引。" %}
+
+### 7.9 构建历程时间线（`/changelog/`）
+
+内容全部由 `_data/changelog.yml` 驱动：按 `years` 分组，每年配 `color`、`icon`、`highlight` 主题词与 `entries` 条目（`{ date, text }`），`layout: changelog-timeline` 自动渲染。配套脚本 `scripts/gen-changelog-md.js` 可生成 Markdown 版。
+
+### 7.10 数学公式（MathJax）
+
+Front Matter 加 `math: true` 才会在该页按需加载 MathJax，公式写作 `$$...$$`；不加该字段的页面完全不加载 MathJax，零开销。
+
+### 7.11 复用片段（include `.md`）
+
+`_includes/` 下的 Markdown 片段可直接 include 进文章，实现"一段内容、多处复用"：
+
+{% raw %}
+```liquid
+{% include shiro-common/shiro-common.md %}
+```
+{% endraw %}
+
+站内多篇 Shiro 文章共用同一段部署/调试说明，改一处全部生效；`_includes/bug.md` 同理。
+
+### 7.12 站内数据文件一览（`_data/`）
+
+{: .table}
+| 文件 | 作用 | 被谁使用 |
+|------|------|----------|
+| `writer.yml` | 作者显示名 + GitHub 头像 ID | 作者徽章、文档申明模块 |
+| `footer_define.yml` | 页脚社交链接（名称/链接/图标） | 页脚 FlipClock 条 |
+| `nerd_urls.yml` | 页脚分组链接（`name`/`meta`/`data`） | `data_links.html` |
+| `notes.yml` | 首页笔记卡片（标题/链接/配图） | 搜索页提示与首页 |
+| `changelog.yml` | 构建历程条目 | `/changelog/` 时间线 |
+| `repo-sources.yml` | 各发行版换源数据 | `source-panel.html` |
+| `downloads/`、`verify/` | 下载镜像与校验命令 | `download-panel.html` |
+
+### 7.13 写作提示词与 PDF 导出（`_prompts/`）
+
+`_prompts/` 存放本站文档系列的提示词，写新文章或导出时整段投喂：
+
+- `PROMPT_article.md`：撰写符合本系列版式与口径的文章（system prompt）
+- `PROMPT_pdf_export.md`：本系列文章导出 PDF 并归档打包
+- `PROMPT_pdf_export_generic.md` + `pdf-export/`：通用 PDF 导出工具集，可脱离本站使用
+
+目录带 `_` 前缀，不会发布到站点；详见 `_prompts/README.md`。
+
+### 7.14 仓库维护脚本（`scripts/`）
+
+{: .table}
+| 脚本 | 用途 |
+|------|------|
+| `gen-changelog-md.js` | 从 `_data/changelog.yml` 生成 `_includes/CHANGELOG.md`；`--check` 只比对不写文件，差异时退出码 1（给 CI 用） |
+| `css-optimize.js` | 用 Critters 对 `_site/` 产物做关键 CSS 内联优化 |
+| `extract_topic_from_filename.py` | 用 nltk 对目录下 Markdown 分词，辅助提取文章主题词/标签 |
+| `snippets.sh` | `version_check` 把 `_config.yml` 的 `web_version` 同步进 README |
+
+```bash
+node scripts/gen-changelog-md.js          # 改完 changelog.yml 后重新生成
+node scripts/gen-changelog-md.js --check  # CI 校验是否有未生成的改动
+```
+
+### 7.15 CTF 可视化组件（`common-index/ctf/`）
+
+`_includes/common-index/ctf/` 下是为特定题解定制的交互可视化卡片（如 `changsanjiao-de5er1um.html`、`changsanjiao-echo-server.html`），在 document 里直接 include、无需传参：
+
+{% raw %}
+```liquid
+{% include common-index/ctf/changsanjiao-echo-server.html %}
+```
+{% endraw %}
+
+站内用例见 `_document/00_ctf/02_de5er1um_jar_analysis.md` 与 `03_echo_server_pwn_wp.md`；组件样式在 `assets/css/cate-document.css` 中维护。新题解要复用时，复制一份改内容与 class 前缀即可。
+
+---
+
+## 八、远程开发环境
 
 ### 架构
 
@@ -505,11 +751,42 @@ VMware Ubuntu 22.04 Server
 
 ### 软件镜像换源
 
+{% raw %}
+```liquid
 {% include components/source-panel.html
   title="Linux 软件源切换"
   config="Ubuntu| Centos-7| Fedora| Redhat| suse| Linux"
   distros=site.data.repo-sources
 %}
+```
+{% endraw %}
+
+{% include components/source-panel.html
+  title="Linux 软件源切换"
+  config="Ubuntu| Centos-7| Fedora| Redhat| suse| Linux"
+  distros=site.data.repo-sources
+%}
+
+数据源是 `_data/repo-sources.yml`，新增发行版或镜像按以下结构追加（面板按 `steps` 顺序渲染命令）：
+
+```yaml
+- id: "ubuntu-2204"             # 面板条目 id
+  name: "Ubuntu 22.04"
+  icon: "fa-brands fa-ubuntu"   # Font Awesome 类名
+  color: "#e95420"              # 主题色
+  config_file: "/etc/apt/sources.list"
+  mirrors:                      # 镜像列表
+    - id: "tuna"
+      name: "清华 TUNA"
+      tag: "TUNA"               # 可选角标
+      steps:                    # 分步命令
+        - label: "备份原有配置"
+          cmd: "sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak"
+        - label: "替换为清华源"
+          cmd: "sudo sed -i 's|https://mirrors.\\S*ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g' /etc/apt/sources.list"
+```
+
+可选参数：`id`（多面板时防 DOM id 冲突）、`note`（面板顶部说明）、`verify`（校验命令列表，结构同 `_data/verify/<id>.yml`）。
 
 ### 基础依赖
 
@@ -521,7 +798,7 @@ sudo apt install -y build-essential git curl \
 
 ---
 
-## 八、Ruby 环境配置
+## 九、Ruby 环境配置
 
 ### rbenv 安装
 
@@ -585,7 +862,7 @@ gem install build
 
 ---
 
-## 九、`_config.yml` 关键配置
+## 十、`_config.yml` 关键配置
 
 > Jekyll 站点的核心配置文件，影响构建行为、URL 结构和部署。
 
@@ -595,19 +872,36 @@ gem install build
 # 站点基础信息
 title: "你的站点标题"
 description: "站点描述"
-url: "https://用户名.github.io"
-baseurl: "/仓库名"                  # 项目站点必填；用户站点留空 ""
+url: "https://bin4xin.github.io"
+baseurl: ""                        # 项目站点必填；用户站点留空 ""
 
-# URL 结构
-permalink: /:categories/:year/:month/:day/:title/
+# URL 结构（本仓库实际值，URL 不含月/日）
+permalink: "/:categories/:year/:title/"
+
+# 摘要分隔符：正文写 <!--more--> 之前的内容作为列表页摘要
+excerpt_separator: <!--more-->
 
 # 构建
 markdown: kramdown
 highlighter: rouge
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
+plugins: [jekyll-toc, jekyll-roman] # 右侧目录 + 导航罗马数字编号
+future: true                        # 允许发布日期在未来的文章，到点自动上线
+
+# 右侧目录收录范围（jekyll-toc）
+toc:
+  min_level: 1
+  max_level: 2                       # 只收录 h1/h2，见 4.1
+  ordered: true
+
+# 集合与特殊目录
+collections:
+  document:
+    output: true
+    permalink: /:collection/:path/
+include: ['_pages', '_primaryindex'] # 带 _ 前缀也会被发布的目录
 ```
+
+{% include common-index/index-preset.html level="info" msg="<strong>URL 与摘要</strong>：文章 URL = <code>categories</code> + 年份 + 文件名 slug（<code>permalink: /:categories/:year/:title/</code>），<strong>不含月/日</strong>，改文件名即改 URL，旧链接会 404；想在列表页只显示摘要，在正文用 <code>&lt;!--more--&gt;</code> 分隔。" %}
 
 ### `baseurl` 与 `url` 的关系
 
@@ -634,7 +928,7 @@ plugins:
 
 ---
 
-## 十、构建与部署
+## 十一、构建与部署
 
 ### 本地构建（生成静态文件）
 
@@ -677,7 +971,7 @@ bundle exec jekyll build
 
 ---
 
-## 十一、Git 工作流
+## 十二、Git 工作流
 
 ### 基础配置
 
@@ -791,7 +1085,7 @@ git config --global core.excludesfile ~/.gitignore_global
 
 ---
 
-## 十二、SSH 密钥配置
+## 十三、SSH 密钥配置
 
 ### Windows 端生成密钥
 
@@ -839,11 +1133,11 @@ ssh jekyll-vm
 
 ---
 
-## 十三、常见问题速查
+## 十四、常见问题速查
 
 {% include common-index/index-preset.html level="error" msg="遇到问题时<strong>先看错误信息最后 3 行</strong>，通常包含真正的错误原因。90% 的问题可以用本节方法解决。" %}
 
-### 13.1 环境与权限问题
+### 14.1 环境与权限问题
 
 {: .table}
 | 问题 | 原因 | 解决方案 |
@@ -853,7 +1147,7 @@ ssh jekyll-vm
 | `ruby: command not found` | rbenv 未正确初始化 | 检查 `~/.bashrc` 中是否有 `eval "$(rbenv init -)"`，执行 `source ~/.bashrc` |
 | `rbenv: version 'x.x.x' not installed` | 项目要求的 Ruby 版本未安装 | `rbenv install x.x.x`，或检查 `.ruby-version` 文件 |
 
-### 13.2 依赖与构建问题
+### 14.2 依赖与构建问题
 
 {: .table}
 | 问题 | 原因 | 解决方案 |
@@ -864,7 +1158,7 @@ ssh jekyll-vm
 | `Could not find gem 'jekyll-x.x.x'` | Gemfile.lock 锁定了不可用版本 | `bundle update jekyll` 或删除 `Gemfile.lock` 重新 `bundle install` |
 | `Liquid Warning: Liquid syntax error` | Liquid 模板语法错误 | 检查 {% raw %}`{% %}`{% endraw %} 和 {% raw %}`{{ }}`{% endraw %} 是否配对，代码块内用 `raw`/`endraw` 标签包裹 |
 
-### 13.3 预览与部署问题
+### 14.3 预览与部署问题
 
 {: .table}
 | 问题 | 原因 | 解决方案 |
@@ -876,7 +1170,7 @@ ssh jekyll-vm
 | `404` 页面 | 文章文件名或 Front Matter 格式错误 | 检查文件名是否符合 `YYYY-MM-DD-title.md`，Front Matter 是否有语法错误 |
 | document 页面不出现在导航中 | `status: draft` 或 `order` 值过大 | 检查 `status` 字段是否为 `draft`，`order` 值是否合理 |
 
-### 13.4 网络与连接问题
+### 14.4 网络与连接问题
 
 {: .table}
 | 问题 | 原因 | 解决方案 |
@@ -885,7 +1179,7 @@ ssh jekyll-vm
 | Git 无法访问 GitHub | 网络限制 | 配置 HTTP/SOCKS5 代理 |
 | `bundle install` 卡住 | RubyGems 源在国外 | `bundle config mirror.https://rubygems.org https://gems.ruby-china.com` |
 
-### 13.5 文章内容问题
+### 14.5 文章内容问题
 
 {: .table}
 | 问题 | 原因 | 解决方案 |
@@ -894,12 +1188,14 @@ ssh jekyll-vm
 | 文章日期显示错误 | 文件名日期格式错误 | 文件名必须是 `YYYY-MM-DD-title.md`，日期与实际不符会排序异常 |
 | 代码块内 {% raw %}`{{ }}`{% endraw %} 被 Liquid 解析 | Liquid 引擎优先解析 | 用 `raw`/`endraw` 包裹代码块 |
 | 中文文章 URL 过长 | permalink 包含中文标题 | 在 Front Matter 中手动指定 `permalink: /short-url/` |
+| 右侧目录缺章节 / 为空 | 标题层级超过 h2，或未开 `toc` | 主章节写成 `##`（`toc.max_level: 2` 只收录 h1/h2），确认 `toc: true` |
+| 搜索不到新文章 | `search.json` 索引未重建 | 重新 `bundle exec jekyll build` 后再搜 |
 | document 短标题显示异常 | `short_title` 过长或含特殊字符 | 控制在 2-6 个字，避免使用 `\|`、`/`、`<`、`>` 等字符 |
 | document `icon` 不显示 | Font Awesome 类名拼写错误 | 检查格式必须为 `fas fa-图标名`，确认站点引入了 Font Awesome |
 
 ---
 
-## 十四、文章质量检查清单
+## 十五、文章质量检查清单
 
 ### 通用检查（post + document）
 
@@ -908,6 +1204,8 @@ ssh jekyll-vm
 - [ ] 行内命令/路径/变量均用反引号包裹
 - [ ] common-index 提示框级别与内容匹配，msg 中命令用 `<code>` 嵌入
 - [ ] 标题层级不跳级（注意 h3 偏移规则），TOC 结构清晰
+- [ ] 需要出现在右侧目录的主章节写成 `##`（`toc.max_level: 2` 只收录 h1/h2）
+- [ ] `author` 已在 `_data/writer.yml` 注册，能解析出显示名与 GitHub 头像
 - [ ] 无 `Copy` / `Download` 等网页复制残留
 - [ ] 占位符（如 `你的用户名`、`虚拟机IP`）标注明确，未遗漏
 
@@ -933,5 +1231,5 @@ ssh jekyll-vm
 
 ---
 
-{% capture _success_msg %}写于 <strong>2021-07-07</strong>，最后更新于 <strong>2026-09-03</strong>{% endcapture %}
+{% capture _success_msg %}写于 <strong>2021-07-07</strong>，最后更新于 <strong>2026-12-20</strong>（补充：进阶组件与站内功能、`_document` 集合、TOC 收录规则、about 栏目字段）{% endcapture %}
 {% include common-index/index-preset.html level="success" msg=_success_msg %}
