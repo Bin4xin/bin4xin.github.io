@@ -1,10 +1,8 @@
-.col-sm-bb {
+.col-sm-bb{
     position: relative;
     min-height: 1px;
 }
-
-/* help-content 内容区域宽度约束 - GitHub 风格 */
-#help-content {
+#help-content{
     width: 100%;
     min-width: 0;
     padding: 0 16px;
@@ -12,91 +10,65 @@
     word-wrap: break-word;
     overflow-wrap: break-word;
 }
-
-/* 确保 help-content 内所有内容不溢出 */
-#help-content * {
+#help-content *{
     max-width: 100%;
     box-sizing: border-box;
 }
-
-#help-content img {
+#help-content img{
     max-width: 100% !important;
     height: auto !important;
     width: auto;
 }
-
-#help-content pre {
+#help-content pre{
     max-width: 100%;
     overflow-x: auto;
     display: block;
 }
-
-#help-content h1,
-#help-content h2,
-#help-content h3,
-#help-content h4 {
+#help-content h1,#help-content h2,#help-content h3,#help-content h4{
     word-wrap: break-word;
     overflow-wrap: break-word;
 }
-
-/* 侧边栏基础样式 (继承原有结构，并确保折叠时平滑) */
-#sidebar1 {
+#sidebar1{
     transition: width 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), padding 0.2s ease, border 0.2s ease;
     overflow-x: hidden;
     overflow-y: auto;
 }
-
-/* 折叠状态：宽度归零，保留边框，内容自动隐藏 */
-#sidebar1.collapsed {
+#sidebar1.collapsed{
     min-width: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: hidden !important;
 }
-
-/* 侧边栏内部滚动条美化，无功能影响 */
-#sidebar1::-webkit-scrollbar {
+#sidebar1::-webkit-scrollbar{
     width: 4px;
 }
-/* Old toggle button classes removed - now using #sidebar-toggle-btn */
-/* 响应式辅助 */
-@media (min-width: 768px) {
-    #sidebar1.collapsed {
+@media (min-width: 768px){#sidebar1.collapsed{
         flex: 0 0 0 !important;
         max-width: 0 !important;
     }
 }
-
-/* Mobile responsive - help-content full width adaptation */
-@media (max-width: 480px) {
-    #help-content {
+@media (max-width: 480px){#help-content{
         padding: 0 10px;
         width: 100%;
         max-width: 100%;
     }
-
-    #help-content * {
+#help-content *{
         max-width: 100%;
     }
-
-    #help-content img {
+#help-content img{
         max-width: 100% !important;
         height: auto !important;
     }
-
-    #help-content pre {
+#help-content pre{
         max-width: 100%;
         overflow-x: auto;
     }
-
-    #help-content .px-md-6 {
+#help-content .px-md-6{
         padding-left: 0;
         padding-right: 0;
     }
 }
-
-@media (max-width: 768px) {
-    #help-content {
+@media (max-width: 768px){#help-content{
         padding: 0 12px;
     }
 }

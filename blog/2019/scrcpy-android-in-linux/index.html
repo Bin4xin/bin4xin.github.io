@@ -1,138 +1,11 @@
-<!DOCTYPE html>
-<html>
-
-    <head>
-<meta charset="utf-8">
-<!--dev siwtch-->
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name='mobile-web-app-capable' content='yes'/>
-<meta name='full-screen' content='true'/>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!--dev switch end-->
-<meta name="description" content="本站由哨兵安全实验室支持创办">
-
-    <meta name="baidu-site-verification" content="codeva-Bt0LqEvH6L" />
-<link rel="shortcut icon" href="/assets/img/favicon.png">
-<link type="application/atom+xml" rel="alternate" href="/feed.xml" title="© 哨兵" />
-
-
-
-
-<!-- Open Graph metadata -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵" />
-<meta property="og:description" content="本站由哨兵安全实验室支持创办" />
-<meta property="og:image" content="https://bin4xin.github.io/assets/img/logo-share.png" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
-<meta property="og:url" content="https://bin4xin.github.io/blog/2019/scrcpy-android-in-linux/" />
-<title> 「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵 | SENTINEL SECURITY, LAB</title>
-<link rel="stylesheet" href="/assets/css/cate-document.css">
-<link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css">
-<link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
-<!-- Bootstrap core CSS -->
-<link href="/assets/css/bootstrap.css" rel="stylesheet">
-<link href="/assets/css/bilibili_icon.css" rel="stylesheet">
-
-    <!-- Custom styles for this template -->
-<link href="/assets/css/style.css" rel="stylesheet">
-<!-- Font Awesome 6.7.2：all.min.css = solid + regular + brands，v4-shims.min.css 兼容 fa-file-text-o 这类 v4 旧名 -->
-<link href="/assets/css/all.min.css" rel="stylesheet">
-<link href="/assets/css/v4-shims.min.css" rel="stylesheet">
-<link rel="stylesheet" type="text/css" href="/assets/css/card.css">
-
-<script src="/assets/js/jquery.min.js"></script>
-<!-- #### defer load ####################################################################################-->
-<script src="/assets/js/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
-<script defer src="/assets/js/pace.min.js"></script>
-<!-- #### defer load end ################################################################################-->
-
-<script defer src="/assets/js/jquery.sticky/1.0.4/jquery.sticky.js"></script>
-<script src="/assets/js/bootstrap.min.js"></script>
-
-
-</head>
-
-    <body>
-
-                
-
-    <nav class="sentinel-nav">
-        <div class="sentinel-nav-inner">
-          
-          <!-- Brand -->
-          <a class="sentinel-nav-brand" href="/">
-            <i class="fas fa-hat-cowboy-side sentinel-nav-logo"></i>
-            <span class="sentinel-nav-name">SENTINEL SECURITY, LAB</span>
-          </a>
-          
-          <!-- Mobile toggle -->
-          <button class="sentinel-nav-toggle" id="sentinel-nav-toggle" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-          </button>
-
-          <!-- Nav items -->
-          <div class="sentinel-nav-list-wrap" id="sentinel-nav-list-wrap">
-            <ul class="sentinel-nav-list">
-
-              
-
-                <li class="sentinel-nav-item ">
-                  <a href="/">
-                    <i class="fas fa-home"></i> Home
-                  </a>
-                </li>
-                <li class="sentinel-nav-item active">
-                  <a href="/blog/">
-                    <i class="fas fa-pen-nib"></i> Blog
-                  </a>
-                </li>
-                
-                <li class="sentinel-nav-item ">
-                  <a href="/document/">
-                    <i class="fas fa-book-open"></i> Document
-                  </a>
-                </li>
-                
-                <span class="sentinel-nav-sep"></span>
-
-                <li class="sentinel-nav-item ">
-                  <a href="/categories/">
-                    <i class="fas fa-layer-group"></i> Categories
-                  </a>
-                </li>
-                <li class="sentinel-nav-item ">
-                  <a href="/newest/">
-                    <i class="fas fa-bolt"></i> Newest
-                  </a>
-                </li>
-
-                <span class="sentinel-nav-sep"></span>
-
-                <li class="sentinel-nav-item ">
-                  <a href="/about/">
-                    <i class="fas fa-flask"></i> Research
-                  </a>
-                </li>
-                <li class="sentinel-nav-item">
-                  <a href="/feed.xml">
-                    <i class="fas fa-rss"></i> RSS
-                  </a>
-                </li>
-
-              
-
-            </ul>
-          </div>
-
-          <!-- Right side -->
-          <div class="sentinel-nav-right">
-            <a href="/search" title="搜索"><i class="fas fa-search"></i></a>
-            <a href="/changelog/" title="更新日志"><i class="fas fa-book"></i></a>
-          </div>
-
-        </div>
-    </nav>
-
-<script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name='mobile-web-app-capable' content='yes'/><meta name='full-screen' content='true'/><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="本站由哨兵安全实验室支持创办"><meta name="baidu-site-verification" content="codeva-Bt0LqEvH6L" /><link rel="preload" href="/assets/fonts/Lato-Regular-subset.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://image.isisy.com"><link rel="dns-prefetch" href="https://image.isisy.com"><link rel="preconnect" href="https://avatars.githubusercontent.com"><link rel="dns-prefetch" href="https://avatars.githubusercontent.com"><link rel="shortcut icon" href="/assets/img/favicon.png"><link type="application/atom+xml" rel="alternate" href="/feed.xml" title="© 哨兵" /><meta property="og:type" content="website" /><meta property="og:title" content="「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵" /><meta property="og:description" content="本站由哨兵安全实验室支持创办" /><meta property="og:image" content="https://bin4xin.github.io/assets/img/logo-share.png" /><meta property="og:url" content="https://bin4xin.github.io/blog/2019/scrcpy-android-in-linux/" /><title> 「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵 | SENTINEL SECURITY, LAB</title><link rel="stylesheet" href="/assets/css/cate-document.css"><link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css"><link rel="stylesheet" type="text/css" href="/assets/css/footer.css"><link href="/assets/css/bootstrap.css" rel="stylesheet"><link href="/assets/css/bilibili_icon.css" rel="stylesheet"><link href="/assets/css/style.css" rel="stylesheet"><link href="/assets/css/all.min.css" rel="stylesheet"><link href="/assets/css/v4-shims.min.css" rel="stylesheet"><link rel="stylesheet" type="text/css" href="/assets/css/card.css"><script defer src="/assets/js/jquery.min.js"></script> <script defer src="/assets/js/pace.min.js"></script> <script defer src="/assets/js/bootstrap.min.js"></script></head><body><nav class="sentinel-nav"><div class="sentinel-nav-inner"><a class="sentinel-nav-brand" href="/"> <i class="fas fa-hat-cowboy-side sentinel-nav-logo"></i> <span class="sentinel-nav-name">SENTINEL SECURITY, LAB</span> </a> <button class="sentinel-nav-toggle" id="sentinel-nav-toggle" aria-label="Toggle navigation"> <i class="fas fa-bars"></i> </button><div class="sentinel-nav-list-wrap" id="sentinel-nav-list-wrap"><ul class="sentinel-nav-list"><li class="sentinel-nav-item "><a href="/"> <i class="fas fa-home"></i> Home
+                  </a></li><li class="sentinel-nav-item active"><a href="/blog/"> <i class="fas fa-pen-nib"></i> Blog
+                  </a></li><li class="sentinel-nav-item "><a href="/document/"> <i class="fas fa-book-open"></i> Document
+                  </a></li><span class="sentinel-nav-sep"></span><li class="sentinel-nav-item "><a href="/categories/"> <i class="fas fa-layer-group"></i> Categories
+                  </a></li><li class="sentinel-nav-item "><a href="/newest/"> <i class="fas fa-bolt"></i> Newest
+                  </a></li><span class="sentinel-nav-sep"></span><li class="sentinel-nav-item "><a href="/about/"> <i class="fas fa-flask"></i> Research
+                  </a></li><li class="sentinel-nav-item"><a href="/feed.xml"> <i class="fas fa-rss"></i> RSS
+                  </a></li></ul></div><div class="sentinel-nav-right"><a href="/search" title="搜索"><i class="fas fa-search"></i></a> <a href="/changelog/" title="更新日志"><i class="fas fa-book"></i></a></div></div></nav><script>
     (function(){
       var toggle = document.getElementById('sentinel-nav-toggle');
       var wrap   = document.getElementById('sentinel-nav-list-wrap');
@@ -145,141 +18,27 @@
         });
       }
     })();
-</script>
-                
-                <div class="container mtb post-layout">
-        <!-- SINGLE POST -->
-        <div class="markdown-body-img flex-column">
-            <!-- Blog Post  -->
-            <h1 class="ctitle">「scrcpy」:Linux 与 macOS 投屏折腾记～</h1>
-            <div class="post-meta-row">
-                <!--article author end-->
-
-
-
-
-
-
-
-
-<span class="ymh-author-badge">
-    <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank">
-        <span class="ymh-author-avatar">B</span>
+</script><div class="container mtb post-layout"><div class="markdown-body-img flex-column"><h1 class="ctitle">「scrcpy」:Linux 与 macOS 投屏折腾记～</h1><div class="post-meta-row"><span class="ymh-author-badge"> <a class="ymh-author-link" href="https://github.com/Bin4xin" target="_blank"> <span class="ymh-author-avatar">B</span>
         Bin4xin
-    </a>
-
-    
-
-    
-    
-    
-    
-    
-
-    <span class="ymh-time-badge">
+    </a> <span class="ymh-time-badge">
         
             
                 
-                    19h
+                    1d
                 
                 edited
             
         
-    </span>
-</span>
-
-            </div>
-            <div class="post-content">
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-<section class="gh-banner success" aria-labelledby="banner-title-写于-strong-今天-strong-墨迹未干" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text">写于 <strong>今天</strong>，墨迹未干</span>
-    </div>
-</section>
-
-                
-<section class="gh-banner warn" aria-labelledby="banner-title-下面这段是-2022-年的-code-brew-install-scrcpy-code-记录-strong-照抄已会失败-strong-homebrew-5-0-2025-11-起不再支持-macos-catalina-现行可行方案见下文-macos-catalina-安装-scrcpy-完整踩坑记" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text">下面这段是 2022 年的 <code>brew install scrcpy</code> 记录，<strong>照抄已会失败</strong>——Homebrew 5.0（2025-11）起不再支持 macOS Catalina。现行可行方案见下文《macOS Catalina 安装 scrcpy 完整踩坑记》。</span>
-    </div>
-</section>
-
-<p>用scrcpy主要是因为开源且干净，先上效果图。</p>
-
-<p><img src="//image.isisy.com/images/2022/03/30/2022-03-30-5.15.11.png" alt="2022-03-30-5.15.11.png" /></p>
-
-<p>安装也很简单：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>brew <span class="nb">install </span>scrcpy
-</code></pre></div></div>
-
-<p>不过当时我一直报错：</p>
-
-<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">Error: python@3.9: the bottle needs the Apple Command Line Tools to be installed.
+    </span> </span></div><div class="post-content"><section class="gh-banner success" aria-labelledby="banner-title-写于-strong-1-天前-strong-墨迹未干" role="region" data-dismissible="true"><div class="banner-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"> <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path> </svg></div><div class="banner-content"><span class="banner-text">写于 <strong>1 天前</strong>，墨迹未干</span></div></section><section class="gh-banner warn" aria-labelledby="banner-title-下面这段是-2022-年的-code-brew-install-scrcpy-code-记录-strong-照抄已会失败-strong-homebrew-5-0-2025-11-起不再支持-macos-catalina-现行可行方案见下文-macos-catalina-安装-scrcpy-完整踩坑记" role="region" data-dismissible="true"><div class="banner-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"> <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path> </svg></div><div class="banner-content"><span class="banner-text">下面这段是 2022 年的 <code>brew install scrcpy</code> 记录，<strong>照抄已会失败</strong>——Homebrew 5.0（2025-11）起不再支持 macOS Catalina。现行可行方案见下文《macOS Catalina 安装 scrcpy 完整踩坑记》。</span></div></section><p>用scrcpy主要是因为开源且干净，先上效果图。</p><p><img src="//image.isisy.com/images/2022/03/30/2022-03-30-5.15.11.png" alt="2022-03-30-5.15.11.png" loading="lazy" decoding="async" /></p><p>安装也很简单：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>brew <span class="nb">install </span>scrcpy
+</code></pre></div></div><p>不过当时我一直报错：</p><div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">Error: python@3.9: the bottle needs the Apple Command Line Tools to be installed.
 
 Error: scrcpy: Failed to download resource "imath"
-</span></code></pre></div></div>
-<p>来回的报错，而且brew的cache下载文件夹一直在下载，我就很慌；然后在知乎上找到<a href="https://www.zhihu.com/question/38722634/answer/1351407129">@知乎用户</a>的回答：</p>
-
-<blockquote>
-  <p>mac用户使用homebrew安装scrcpy时，请注意如果使用了国内源，则有可能安装不到scrcpy的最新版本（目前是v1.14），如果安装了旧版本，则某些手机可
-能无法使用scrcpy，报segement error。 所以，请确保能安装到最新版本的scrcpy：</p>
-</blockquote>
-
-<ul>
-  <li>1、使用默认源；</li>
-  <li>2、使用地址直接安装特定版本；</li>
-  <li>3、安装完成后，使用 <code class="language-plaintext highlighter-rouge">brew info scrcpy</code> ，确认一下版本。</li>
-</ul>
-
-<p>豁然开朗；直接修改默认源在下载就好了：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-C</span> <span class="s2">"</span><span class="si">$(</span>brew <span class="nt">--repo</span><span class="si">)</span><span class="s2">"</span> remote set-url origin <span class="s1">'https://github.com/Homebrew/brew.git'</span>
+</span></code></pre></div></div><p>来回的报错，而且brew的cache下载文件夹一直在下载，我就很慌；然后在知乎上找到<a href="https://www.zhihu.com/question/38722634/answer/1351407129">@知乎用户</a>的回答：</p><blockquote><p>mac用户使用homebrew安装scrcpy时，请注意如果使用了国内源，则有可能安装不到scrcpy的最新版本（目前是v1.14），如果安装了旧版本，则某些手机可
+能无法使用scrcpy，报segement error。 所以，请确保能安装到最新版本的scrcpy：</p></blockquote><ul><li>1、使用默认源；</li><li>2、使用地址直接安装特定版本；</li><li>3、安装完成后，使用 <code class="language-plaintext highlighter-rouge">brew info scrcpy</code> ，确认一下版本。</li></ul><p>豁然开朗；直接修改默认源在下载就好了：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-C</span> <span class="s2">"</span><span class="si">$(</span>brew <span class="nt">--repo</span><span class="si">)</span><span class="s2">"</span> remote set-url origin <span class="s1">'https://github.com/Homebrew/brew.git'</span>
 git <span class="nt">-C</span> <span class="s2">"</span><span class="si">$(</span>brew <span class="nt">--repo</span> homebrew/core<span class="si">)</span><span class="s2">"</span> remote set-url origin <span class="s1">'https://github.com/Homebrew/homebrew-core.git'</span>
 git <span class="nt">-C</span> <span class="s2">"</span><span class="si">$(</span>brew <span class="nt">--repo</span> homebrew/cask<span class="si">)</span><span class="s2">"</span> remote set-url origin <span class="s1">'https://github.com/Homebrew/homebrew-cask.git'</span>
 brew update
-</code></pre></div></div>
-
-<p>info:</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>brew info scrcpy
+</code></pre></div></div><p>info:</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>brew info scrcpy
 
 scrcpy: stable 1.23 <span class="o">(</span>bottled<span class="o">)</span>
 Display and control your Android device
@@ -288,348 +47,56 @@ https://github.com/Genymobile/scrcpy
   Poured from bottle on 2022-03-30 at 16:51:20
 From: https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/scrcpy.rb
 License: Apache-2.0
-</code></pre></div></div>
-
-<h2 id="macos-catalina-安装-scrcpy-完整踩坑记从-homebrew-到-macports-源码编译">macOS Catalina 安装 scrcpy 完整踩坑记：从 Homebrew 到 MacPorts 源码编译</h2>
-
-<blockquote>
-  <p>2026/12/20 补充：记录在 macOS Catalina (10.15.7) 上安装 scrcpy 3.3.4 的完整过程——从走不通的路、踩过的坑，到最终跑通。目标读者是还在用 Intel Mac + Catalina、想给 Android 手机投屏的老设备用户。</p>
-</blockquote>
-
-<h2 id="0-tldr-结论先行">0. TL;DR 结论先行</h2>
-
-<p>在 macOS Catalina 上装 scrcpy 3.3.4，一句话结论：<strong>Catalina 被 Homebrew 官方抛弃、官方预编译包也不兼容，唯一稳路是 MacPorts 装依赖 + 源码编译 scrcpy v3.3.4（SDL2 时代的最后一个版本）</strong>。请注意，这是一套”能用”的老系统续命方案，不是长期正解——设备和系统允许的话，还是建议升级。</p>
-
-<p>本文所有踩坑都在下面这个环境里复现过，环境事实如下（严格照抄，别自行替换版本号）：</p>
-
-<table class="table">
-  <thead>
-    <tr>
-      <th>项目</th>
-      <th>值</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>系统</td>
-      <td>macOS 10.15.7 (19H1323)，Intel x86_64，16GB 内存，zsh (iTerm2)</td>
-    </tr>
-    <tr>
-      <td>投屏设备</td>
-      <td>Nexus 6P（Android 8.1），USB 连接</td>
-    </tr>
-    <tr>
-      <td>网络</td>
-      <td>GitHub 需走本地代理 localhost:7890</td>
-    </tr>
-    <tr>
-      <td>最终组合</td>
-      <td>scrcpy 3.3.4（源码编译）+ libsdl2 2.32.x（MacPorts）+ FFmpeg 9.x（MacPorts）+ adb（Android Debug Bridge 1.0.41 / 36.0.2-14143358）</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="1-第一条死路homebrew--国内源失败">1. 第一条死路：Homebrew + 国内源（失败）</h2>
-
-<p><strong>现象</strong>：配好 USTC 镜像（<code class="language-plaintext highlighter-rouge">HOMEBREW_API_DOMAIN</code>、<code class="language-plaintext highlighter-rouge">HOMEBREW_BOTTLE_DOMAIN</code>、<code class="language-plaintext highlighter-rouge">HOMEBREW_BREW_GIT_REMOTE</code>）后执行 <code class="language-plaintext highlighter-rouge">brew install scrcpy</code>，接连吃了两轮报错。</p>
-
-<p>第一轮：</p>
-
-<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">✘ JSON API packages.x86_64_dunno.jws.json
-</span></code></pre></div></div>
-
-<p><strong>排查</strong>：分别拿 USTC 镜像和官方 <code class="language-plaintext highlighter-rouge">formulae.brew.sh</code> 去请求这个文件，双双 404。</p>
-
-<p><strong>原因</strong>：文件名里的 <code class="language-plaintext highlighter-rouge">dunno</code> 是 Homebrew 认不出系统版本时填的占位符——它压根不知道 Catalina 是什么版本。这个 API 文件在任何服务器上都不存在，换镜像、换网络都没用。</p>
-
-<p>第二轮：</p>
-
-<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">Unable to automatically install a working Git. Minimum required version: 2.30.0
+</code></pre></div></div><h2 id="macos-catalina-安装-scrcpy-完整踩坑记从-homebrew-到-macports-源码编译">macOS Catalina 安装 scrcpy 完整踩坑记：从 Homebrew 到 MacPorts 源码编译</h2><blockquote><p>2026/12/20 补充：记录在 macOS Catalina (10.15.7) 上安装 scrcpy 3.3.4 的完整过程——从走不通的路、踩过的坑，到最终跑通。目标读者是还在用 Intel Mac + Catalina、想给 Android 手机投屏的老设备用户。</p></blockquote><h2 id="0-tldr-结论先行">0. TL;DR 结论先行</h2><p>在 macOS Catalina 上装 scrcpy 3.3.4，一句话结论：<strong>Catalina 被 Homebrew 官方抛弃、官方预编译包也不兼容，唯一稳路是 MacPorts 装依赖 + 源码编译 scrcpy v3.3.4（SDL2 时代的最后一个版本）</strong>。请注意，这是一套”能用”的老系统续命方案，不是长期正解——设备和系统允许的话，还是建议升级。</p><p>本文所有踩坑都在下面这个环境里复现过，环境事实如下（严格照抄，别自行替换版本号）：</p><table class="table"><thead><tr><th>项目</th><th>值</th></tr></thead><tbody><tr><td>系统</td><td>macOS 10.15.7 (19H1323)，Intel x86_64，16GB 内存，zsh (iTerm2)</td></tr><tr><td>投屏设备</td><td>Nexus 6P（Android 8.1），USB 连接</td></tr><tr><td>网络</td><td>GitHub 需走本地代理 localhost:7890</td></tr><tr><td>最终组合</td><td>scrcpy 3.3.4（源码编译）+ libsdl2 2.32.x（MacPorts）+ FFmpeg 9.x（MacPorts）+ adb（Android Debug Bridge 1.0.41 / 36.0.2-14143358）</td></tr></tbody></table><h2 id="1-第一条死路homebrew--国内源失败">1. 第一条死路：Homebrew + 国内源（失败）</h2><p><strong>现象</strong>：配好 USTC 镜像（<code class="language-plaintext highlighter-rouge">HOMEBREW_API_DOMAIN</code>、<code class="language-plaintext highlighter-rouge">HOMEBREW_BOTTLE_DOMAIN</code>、<code class="language-plaintext highlighter-rouge">HOMEBREW_BREW_GIT_REMOTE</code>）后执行 <code class="language-plaintext highlighter-rouge">brew install scrcpy</code>，接连吃了两轮报错。</p><p>第一轮：</p><div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">✘ JSON API packages.x86_64_dunno.jws.json
+</span></code></pre></div></div><p><strong>排查</strong>：分别拿 USTC 镜像和官方 <code class="language-plaintext highlighter-rouge">formulae.brew.sh</code> 去请求这个文件，双双 404。</p><p><strong>原因</strong>：文件名里的 <code class="language-plaintext highlighter-rouge">dunno</code> 是 Homebrew 认不出系统版本时填的占位符——它压根不知道 Catalina 是什么版本。这个 API 文件在任何服务器上都不存在，换镜像、换网络都没用。</p><p>第二轮：</p><div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="go">Unable to automatically install a working Git. Minimum required version: 2.30.0
 Your Git version: 2.24.3
-</span></code></pre></div></div>
-
-<p><strong>原因</strong>：Homebrew 5.0（2025-11）起不再支持 macOS Catalina 及更早版本，官方文档原话是 “macOS 10.15 (Catalina) and older will not run Homebrew at all”；Intel Mac 同时被降为 Tier 3，不再构建新 bottles。系统自带 Git 2.24.3 也够不到最低要求 2.30.0。</p>
-
-<p><strong>附带小坑（简写）</strong>：USTC 自 2026-06 起停供 homebrew-core 的 git 镜像，<code class="language-plaintext highlighter-rouge">HOMEBREW_CORE_GIT_REMOTE</code> 会报 <code class="language-plaintext highlighter-rouge">repository not found</code>，这个变量直接删掉即可——但它救不了上面两个问题。</p>
-
-<p><strong>解法</strong>：没有解法。这不是镜像配置问题，是系统版本问题，放弃 Homebrew。</p>
-
-<h2 id="2-第二条路macports可行">2. 第二条路：MacPorts（可行）</h2>
-
-<p><strong>现象/背景</strong>：MacPorts 至今仍为 Catalina 提供安装包，去 <a href="https://packages.macports.org/">MacPorts packages 下载页</a> 找 <code class="language-plaintext highlighter-rouge">MacPorts-2.x-10.15-Catalina.pkg</code> 安装即可。</p>
-
-<p><strong>换源踩坑</strong>：编辑 <code class="language-plaintext highlighter-rouge">/opt/local/etc/macports/sources.conf</code>，把最后一行 rsync 源换掉，<code class="language-plaintext highlighter-rouge">[default]</code> 标签必须保留。</p>
-
-<section class="gh-banner warn" aria-labelledby="banner-title-修改-code-sources-conf-code-前先备份-code-sudo-cp-opt-local-etc-macports-sources-conf-opt-local-etc-macports-sources-conf-bak-code-code-default-code-标签丢了会导致-code-port-code-直接不可用" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text">修改 <code>sources.conf</code> 前先备份：<code>sudo cp /opt/local/etc/macports/sources.conf /opt/local/etc/macports/sources.conf.bak</code>；<code>[default]</code> 标签丢了会导致 <code>port</code> 直接不可用。</span>
-    </div>
-</section>
-
-<p>错误示范（清华旧路径）：</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://mirrors.tuna.tsinghua.edu.cn/macports/release/ports/ [default]
-</code></pre></div></div>
-
-<p><strong>现象</strong>：<code class="language-plaintext highlighter-rouge">rsync: [sender] change_dir "/release/ports" (in macports) failed</code>——该路径早已不存在。</p>
-
-<p><strong>解法（推荐）</strong>：换成 MacPorts 官方北京 rsync 节点：</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://pek.cn.rsync.macports.org/macports/release/tarballs/ports.tar [default]
-</code></pre></div></div>
-
-<p>备选清华源：</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://mirrors.tuna.tsinghua.edu.cn/macports/macports-ports/ [default]
-</code></pre></div></div>
-
-<p>其他地区镜像见 <a href="https://trac.macports.org/wiki/Mirrors">MacPorts 官方镜像列表</a>。</p>
-
-<p><strong>小警告</strong>：出现 “Xcode Command Line Tools receipt appears to be missing” 警告时，按 <a href="https://trac.macports.org/wiki/ProblemHotlist#reinstall-clt">MacPorts ProblemHotlist#reinstall-clt</a> 重装 CLT：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo rm</span> <span class="nt">-rf</span> /Library/Developer/CommandLineTools
+</span></code></pre></div></div><p><strong>原因</strong>：Homebrew 5.0（2025-11）起不再支持 macOS Catalina 及更早版本，官方文档原话是 “macOS 10.15 (Catalina) and older will not run Homebrew at all”；Intel Mac 同时被降为 Tier 3，不再构建新 bottles。系统自带 Git 2.24.3 也够不到最低要求 2.30.0。</p><p><strong>附带小坑（简写）</strong>：USTC 自 2026-06 起停供 homebrew-core 的 git 镜像，<code class="language-plaintext highlighter-rouge">HOMEBREW_CORE_GIT_REMOTE</code> 会报 <code class="language-plaintext highlighter-rouge">repository not found</code>，这个变量直接删掉即可——但它救不了上面两个问题。</p><p><strong>解法</strong>：没有解法。这不是镜像配置问题，是系统版本问题，放弃 Homebrew。</p><h2 id="2-第二条路macports可行">2. 第二条路：MacPorts（可行）</h2><p><strong>现象/背景</strong>：MacPorts 至今仍为 Catalina 提供安装包，去 <a href="https://packages.macports.org/">MacPorts packages 下载页</a> 找 <code class="language-plaintext highlighter-rouge">MacPorts-2.x-10.15-Catalina.pkg</code> 安装即可。</p><p><strong>换源踩坑</strong>：编辑 <code class="language-plaintext highlighter-rouge">/opt/local/etc/macports/sources.conf</code>，把最后一行 rsync 源换掉，<code class="language-plaintext highlighter-rouge">[default]</code> 标签必须保留。</p><section class="gh-banner warn" aria-labelledby="banner-title-修改-code-sources-conf-code-前先备份-code-sudo-cp-opt-local-etc-macports-sources-conf-opt-local-etc-macports-sources-conf-bak-code-code-default-code-标签丢了会导致-code-port-code-直接不可用" role="region" data-dismissible="true"><div class="banner-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"> <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path> </svg></div><div class="banner-content"><span class="banner-text">修改 <code>sources.conf</code> 前先备份：<code>sudo cp /opt/local/etc/macports/sources.conf /opt/local/etc/macports/sources.conf.bak</code>；<code>[default]</code> 标签丢了会导致 <code>port</code> 直接不可用。</span></div></section><p>错误示范（清华旧路径）：</p><div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://mirrors.tuna.tsinghua.edu.cn/macports/release/ports/ [default]
+</code></pre></div></div><p><strong>现象</strong>：<code class="language-plaintext highlighter-rouge">rsync: [sender] change_dir "/release/ports" (in macports) failed</code>——该路径早已不存在。</p><p><strong>解法（推荐）</strong>：换成 MacPorts 官方北京 rsync 节点：</p><div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://pek.cn.rsync.macports.org/macports/release/tarballs/ports.tar [default]
+</code></pre></div></div><p>备选清华源：</p><div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rsync://mirrors.tuna.tsinghua.edu.cn/macports/macports-ports/ [default]
+</code></pre></div></div><p>其他地区镜像见 <a href="https://trac.macports.org/wiki/Mirrors">MacPorts 官方镜像列表</a>。</p><p><strong>小警告</strong>：出现 “Xcode Command Line Tools receipt appears to be missing” 警告时，按 <a href="https://trac.macports.org/wiki/ProblemHotlist#reinstall-clt">MacPorts ProblemHotlist#reinstall-clt</a> 重装 CLT：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo rm</span> <span class="nt">-rf</span> /Library/Developer/CommandLineTools
 xcode-select <span class="nt">--install</span>
-</code></pre></div></div>
-
-<p>本案例中它不是致命问题，可以先往下走。</p>
-
-<h2 id="3-三条死路每个都要写清为什么不行这是教程的核心价值">3. 三条死路（每个都要写清”为什么不行”，这是教程的核心价值）</h2>
-
-<h3 id="31-官方-macos-预编译包">3.1 官方 macOS 预编译包</h3>
-
-<p><strong>现象</strong>：v2.0 及更早版本根本没有 macOS 资产（只有 win32/win64/scrcpy-server/源码包）；网上流传的 scrcpy-macos-v1.25.zip、scrcpy-macos-v2.0.zip 等链接全是 404。</p>
-
-<p><strong>排查</strong>：去 <a href="https://github.com/Genymobile/scrcpy/releases">scrcpy GitHub Releases</a> 逐个版本看 Assets 就明白了——macOS 资产是 v3.x 起才有的，文件名格式也变了：<code class="language-plaintext highlighter-rouge">scrcpy-macos-x86_64-vX.Y.Z.tar.gz</code>，是 tar.gz 不是 zip。</p>
-
-<p><strong>原因</strong>：就算下到 v3.x 的 tar.gz 也跑不了，这些二进制按新 SDK 构建，Catalina 上启动即崩：</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Symbol not found: _kIOMainPortDefault
-</code></pre></div></div>
-
-<p><strong>解法</strong>：没有。预编译包这条路对 Catalina 是死的。</p>
-
-<h3 id="32-macports-直接装-scrcpy连带-sdl3-编译失败">3.2 MacPorts 直接装 scrcpy（连带 SDL3 编译失败）</h3>
-
-<p><strong>现象</strong>：<code class="language-plaintext highlighter-rouge">sudo port install scrcpy</code> 跑到 SDL3 编译阶段报错，日志关键行：</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>property 'physicalInputProfile' not found on object of type 'GCController *'
+</code></pre></div></div><p>本案例中它不是致命问题，可以先往下走。</p><h2 id="3-三条死路每个都要写清为什么不行这是教程的核心价值">3. 三条死路（每个都要写清”为什么不行”，这是教程的核心价值）</h2><h3 id="31-官方-macos-预编译包">3.1 官方 macOS 预编译包</h3><p><strong>现象</strong>：v2.0 及更早版本根本没有 macOS 资产（只有 win32/win64/scrcpy-server/源码包）；网上流传的 scrcpy-macos-v1.25.zip、scrcpy-macos-v2.0.zip 等链接全是 404。</p><p><strong>排查</strong>：去 <a href="https://github.com/Genymobile/scrcpy/releases">scrcpy GitHub Releases</a> 逐个版本看 Assets 就明白了——macOS 资产是 v3.x 起才有的，文件名格式也变了：<code class="language-plaintext highlighter-rouge">scrcpy-macos-x86_64-vX.Y.Z.tar.gz</code>，是 tar.gz 不是 zip。</p><p><strong>原因</strong>：就算下到 v3.x 的 tar.gz 也跑不了，这些二进制按新 SDK 构建，Catalina 上启动即崩：</p><div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Symbol not found: _kIOMainPortDefault
+</code></pre></div></div><p><strong>解法</strong>：没有。预编译包这条路对 Catalina 是死的。</p><h3 id="32-macports-直接装-scrcpy连带-sdl3-编译失败">3.2 MacPorts 直接装 scrcpy（连带 SDL3 编译失败）</h3><p><strong>现象</strong>：<code class="language-plaintext highlighter-rouge">sudo port install scrcpy</code> 跑到 SDL3 编译阶段报错，日志关键行：</p><div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>property 'physicalInputProfile' not found on object of type 'GCController *'
 'UniformTypeIdentifiers/UniformTypeIdentifiers.h' file not found
 use of undeclared identifier 'GCSystemGestureStateDisabled'
-</code></pre></div></div>
-
-<p><strong>排查</strong>：三条报错都指向 GameController / UniformTypeIdentifiers 相关 API，属于 SDK 缺失而非配置错误。</p>
-
-<p><strong>原因</strong>：新版 scrcpy 依赖 SDL3，SDL3 的 Cocoa/手柄代码用了 macOS 11+ 的 API 和 framework，Catalina 的 10.15 SDK 里根本没有。这是硬性编译失败，与工具链、镜像都无关，对应 MacPorts 官方 ticket <a href="https://trac.macports.org/ticket/72761">#72761</a>《Ports depending on SDL3 can’t be installed on &lt; macOS 11》。</p>
-
-<p><strong>关键转折（破局点）</strong>：scrcpy v4.0 才从 SDL2 迁移到 SDL3，所以 <strong>v3.3.4 是最后一个纯 SDL2 版本</strong>，而 SDL2 在 Catalina 上编译毫无问题——这就是本文的破局点。</p>
-
-<h3 id="33-想升级到-scrcpy-4x5x-修复问题">3.3 想升级到 scrcpy 4.x/5.x 修复问题</h3>
-
-<p><strong>现象</strong>：遇到 bug 第一反应是升版本。</p>
-
-<p><strong>原因</strong>：不可行。4.x 起必须 SDL3，回到 3.2 的死路；上游修复除零 bug 的版本也在 SDL3 时代。别指望”升个版本就好了”，在 Catalina 上升版本只会把路堵死。</p>
-
-<h2 id="4-依赖安装小坑">4. 依赖安装小坑</h2>
-
-<p><strong>现象一</strong>：<code class="language-plaintext highlighter-rouge">sudo port install sdl2 ffmpeg</code> 报 <code class="language-plaintext highlighter-rouge">Port sdl2 not found</code>。</p>
-
-<p><strong>排查</strong>：<code class="language-plaintext highlighter-rouge">port search sdl2</code> 一看便知。</p>
-
-<p><strong>原因</strong>：MacPorts 端口改名了，SDL2 现在叫 <code class="language-plaintext highlighter-rouge">libsdl2</code>。</p>
-
-<p><strong>解法</strong>：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>port <span class="nb">install </span>libsdl2 ffmpeg
-</code></pre></div></div>
-
-<p><strong>现象二</strong>：<code class="language-plaintext highlighter-rouge">port installed</code> 显示两个 libsdl2（一新一旧），像是装重了。</p>
-
-<p><strong>原因/解法</strong>：不是故障，旧版本是 inactive 备份，只有带 <code class="language-plaintext highlighter-rouge">(active)</code> 的生效；想清爽可以清理：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>port uninstall inactive
-</code></pre></div></div>
-
-<h2 id="5-源码编译-scrcpy-v334成功路径命令要完整">5. 源码编译 scrcpy v3.3.4（成功路径，命令要完整）</h2>
-
-<p>GitHub 一律走本地代理。先下载预编译 server（用它可以免去 JDK / Android SDK 环境）：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-x</span> http://localhost:7890 <span class="nt">-LO</span> <span class="se">\</span>
+</code></pre></div></div><p><strong>排查</strong>：三条报错都指向 GameController / UniformTypeIdentifiers 相关 API，属于 SDK 缺失而非配置错误。</p><p><strong>原因</strong>：新版 scrcpy 依赖 SDL3，SDL3 的 Cocoa/手柄代码用了 macOS 11+ 的 API 和 framework，Catalina 的 10.15 SDK 里根本没有。这是硬性编译失败，与工具链、镜像都无关，对应 MacPorts 官方 ticket <a href="https://trac.macports.org/ticket/72761">#72761</a>《Ports depending on SDL3 can’t be installed on &lt; macOS 11》。</p><p><strong>关键转折（破局点）</strong>：scrcpy v4.0 才从 SDL2 迁移到 SDL3，所以 <strong>v3.3.4 是最后一个纯 SDL2 版本</strong>，而 SDL2 在 Catalina 上编译毫无问题——这就是本文的破局点。</p><h3 id="33-想升级到-scrcpy-4x5x-修复问题">3.3 想升级到 scrcpy 4.x/5.x 修复问题</h3><p><strong>现象</strong>：遇到 bug 第一反应是升版本。</p><p><strong>原因</strong>：不可行。4.x 起必须 SDL3，回到 3.2 的死路；上游修复除零 bug 的版本也在 SDL3 时代。别指望”升个版本就好了”，在 Catalina 上升版本只会把路堵死。</p><h2 id="4-依赖安装小坑">4. 依赖安装小坑</h2><p><strong>现象一</strong>：<code class="language-plaintext highlighter-rouge">sudo port install sdl2 ffmpeg</code> 报 <code class="language-plaintext highlighter-rouge">Port sdl2 not found</code>。</p><p><strong>排查</strong>：<code class="language-plaintext highlighter-rouge">port search sdl2</code> 一看便知。</p><p><strong>原因</strong>：MacPorts 端口改名了，SDL2 现在叫 <code class="language-plaintext highlighter-rouge">libsdl2</code>。</p><p><strong>解法</strong>：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>port <span class="nb">install </span>libsdl2 ffmpeg
+</code></pre></div></div><p><strong>现象二</strong>：<code class="language-plaintext highlighter-rouge">port installed</code> 显示两个 libsdl2（一新一旧），像是装重了。</p><p><strong>原因/解法</strong>：不是故障，旧版本是 inactive 备份，只有带 <code class="language-plaintext highlighter-rouge">(active)</code> 的生效；想清爽可以清理：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>port uninstall inactive
+</code></pre></div></div><h2 id="5-源码编译-scrcpy-v334成功路径命令要完整">5. 源码编译 scrcpy v3.3.4（成功路径，命令要完整）</h2><p>GitHub 一律走本地代理。先下载预编译 server（用它可以免去 JDK / Android SDK 环境）：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-x</span> http://localhost:7890 <span class="nt">-LO</span> <span class="se">\</span>
   https://github.com/Genymobile/scrcpy/releases/download/v3.3.4/scrcpy-server-v3.3.4
-</code></pre></div></div>
-
-<p>拉源码并切到 v3.3.4（<strong>client 与 server 版本必须严格一致</strong>）：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-c</span> http.proxy<span class="o">=</span>http://localhost:7890 <span class="se">\</span>
+</code></pre></div></div><p>拉源码并切到 v3.3.4（<strong>client 与 server 版本必须严格一致</strong>）：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-c</span> http.proxy<span class="o">=</span>http://localhost:7890 <span class="se">\</span>
     <span class="nt">-c</span> https.proxy<span class="o">=</span>http://localhost:7890 <span class="se">\</span>
     clone https://github.com/Genymobile/scrcpy.git
 <span class="nb">cd </span>scrcpy
 git checkout v3.3.4
-</code></pre></div></div>
-
-<p>配置、编译、安装（<code class="language-plaintext highlighter-rouge">/绝对路径/</code> 换成你放 server 的实际路径）：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>meson setup build <span class="nt">--buildtype</span><span class="o">=</span>release <span class="se">\</span>
+</code></pre></div></div><p>配置、编译、安装（<code class="language-plaintext highlighter-rouge">/绝对路径/</code> 换成你放 server 的实际路径）：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>meson setup build <span class="nt">--buildtype</span><span class="o">=</span>release <span class="se">\</span>
   <span class="nt">-Dprebuilt_server</span><span class="o">=</span>/绝对路径/scrcpy-server-v3.3.4
 ninja <span class="nt">-C</span> build
 <span class="nb">sudo </span>ninja <span class="nt">-C</span> build <span class="nb">install</span>
-</code></pre></div></div>
-
-<p>验证：</p>
-
-<div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span>scrcpy <span class="nt">--version</span>
+</code></pre></div></div><p>验证：</p><div class="language-console highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gp">$</span><span class="w"> </span>scrcpy <span class="nt">--version</span>
 <span class="go">scrcpy 3.3.4
 SDL 2.32.10
 libavcodec 63.x
-</span></code></pre></div></div>
-
-<p>显示 SDL 2.32.10 / libavcodec 63.x 即成功。</p>
-
-<section class="gh-banner success" aria-labelledby="banner-title-走到这里-编译安装环节全部通过-剩下的都是运行期问题-见下文第-6-7-节" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text">走到这里，编译安装环节全部通过，剩下的都是运行期问题，见下文第 6、7 节。</span>
-    </div>
-</section>
-
-<h2 id="6-adb">6. adb</h2>
-
-<p><strong>现象</strong>：编译完发现 <code class="language-plaintext highlighter-rouge">adb: command not found</code>，第一反应是安装过程把 adb 搞没了。</p>
-
-<p><strong>排查</strong>：手动找一下，adb 好端端在原地：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls</span> /usr/local/adb-google-1.0.41/bin/adb
+</span></code></pre></div></div><p>显示 SDL 2.32.10 / libavcodec 63.x 即成功。</p><section class="gh-banner success" aria-labelledby="banner-title-走到这里-编译安装环节全部通过-剩下的都是运行期问题-见下文第-6-7-节" role="region" data-dismissible="true"><div class="banner-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"> <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path> </svg></div><div class="banner-content"><span class="banner-text">走到这里，编译安装环节全部通过，剩下的都是运行期问题，见下文第 6、7 节。</span></div></section><h2 id="6-adb">6. adb</h2><p><strong>现象</strong>：编译完发现 <code class="language-plaintext highlighter-rouge">adb: command not found</code>，第一反应是安装过程把 adb 搞没了。</p><p><strong>排查</strong>：手动找一下，adb 好端端在原地：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls</span> /usr/local/adb-google-1.0.41/bin/adb
 /usr/local/adb-google-1.0.41/bin/adb version
 <span class="c"># Android Debug Bridge version 1.0.41</span>
 <span class="c"># Version 36.0.2-14143358</span>
-</code></pre></div></div>
-
-<p><strong>原因</strong>：编译安装根本不会动 adb；adb 一直在 <code class="language-plaintext highlighter-rouge">/usr/local/adb-google-1.0.41/bin/adb</code>（Android Debug Bridge 1.0.41 / 36.0.2-14143358），只是该目录不在 PATH 里。</p>
-
-<p><strong>解法</strong>：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">echo</span> <span class="s1">'export PATH="/usr/local/adb-google-1.0.41/bin:$PATH"'</span> <span class="o">&gt;&gt;</span> ~/.zshrc
+</code></pre></div></div><p><strong>原因</strong>：编译安装根本不会动 adb；adb 一直在 <code class="language-plaintext highlighter-rouge">/usr/local/adb-google-1.0.41/bin/adb</code>（Android Debug Bridge 1.0.41 / 36.0.2-14143358），只是该目录不在 PATH 里。</p><p><strong>解法</strong>：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">echo</span> <span class="s1">'export PATH="/usr/local/adb-google-1.0.41/bin:$PATH"'</span> <span class="o">&gt;&gt;</span> ~/.zshrc
 <span class="nb">source</span> ~/.zshrc
-</code></pre></div></div>
-
-<section class="gh-banner info" aria-labelledby="banner-title-strong-延伸阅读-站内-strong-把-adb-的-path-配好只是起点-往深了走可以看这几篇-br-基础-a-href-blog-2019-android-debug-brige-安卓渗透-天之骄子adb-a-adb-常用命令-调试技巧与投屏之外的用法-br-进阶-a-href-blog-2019-android-drozer-scan-安卓渗透-amazing-drozer-scanning-frame-a-基于-adb-端口转发的-drozer-组件扫描与攻击面枚举-br-进阶-a-href-about-wechat-miniapp-reverse-beginner-微信小程序逆向入门-a-a-href-about-wechat-miniapp-reverse-intermediate-frida-hook-frida-hook-抓加密明文-a-miniapp-从解包到动态-hook-的完整链路" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text"><strong>延伸阅读（站内）</strong>：把 adb 的 PATH 配好只是起点，往深了走可以看这几篇——<br />
+</code></pre></div></div><section class="gh-banner info" aria-labelledby="banner-title-strong-延伸阅读-站内-strong-把-adb-的-path-配好只是起点-往深了走可以看这几篇-br-基础-a-href-blog-2019-android-debug-brige-安卓渗透-天之骄子adb-a-adb-常用命令-调试技巧与投屏之外的用法-br-进阶-a-href-blog-2019-android-drozer-scan-安卓渗透-amazing-drozer-scanning-frame-a-基于-adb-端口转发的-drozer-组件扫描与攻击面枚举-br-进阶-a-href-about-wechat-miniapp-reverse-beginner-微信小程序逆向入门-a-a-href-about-wechat-miniapp-reverse-intermediate-frida-hook-frida-hook-抓加密明文-a-miniapp-从解包到动态-hook-的完整链路" role="region" data-dismissible="true"><div class="banner-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"> <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path> </svg></div><div class="banner-content"><span class="banner-text"><strong>延伸阅读（站内）</strong>：把 adb 的 PATH 配好只是起点，往深了走可以看这几篇——<br />
 基础：<a href="/blog/2019/android-debug-brige/">「安卓渗透」：天之骄子ADB</a>，adb 常用命令、调试技巧与投屏之外的用法<br />
 进阶：<a href="/blog/2019/android-drozer-scan/">「安卓渗透」:Amazing drozer Scanning frame</a>，基于 adb 端口转发的 drozer 组件扫描与攻击面枚举<br />
-进阶：<a href="/about/wechat-miniapp-reverse-beginner/">微信小程序逆向入门</a> → <a href="/about/wechat-miniapp-reverse-intermediate-frida-hook/">Frida Hook 抓加密明文</a>，miniapp 从解包到动态 Hook 的完整链路</span>
-    </div>
-</section>
-
-<h2 id="7-运行期崩溃第二次关键踩坑">7. 运行期崩溃（第二次关键踩坑）</h2>
-
-<p><strong>现象</strong>：scrcpy 能识别设备、推送 server、建立 Texture 1440x2560，随后：</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>zsh: floating point exception
-</code></pre></div></div>
-
-<p>（注：日志里 <code class="language-plaintext highlighter-rouge">WARN: Audio disabled: it is not supported before Android 11</code> 是正常提示，Nexus 6P 是 Android 8.1，本就不支持音频转发，别被它带偏排查方向。）</p>
-
-<p><strong>排查</strong>：崩溃报告证据——Exception Type <code class="language-plaintext highlighter-rouge">EXC_ARITHMETIC (SIGFPE)</code>，代码 <code class="language-plaintext highlighter-rouge">EXC_I386_DIV (divide by zero)</code>；崩溃栈 <code class="language-plaintext highlighter-rouge">sc_screen_convert_window_to_frame_coords</code> → <code class="language-plaintext highlighter-rouge">sc_input_manager_handle_event</code>。再用只读模式对照：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrcpy <span class="nt">--no-control</span>
-</code></pre></div></div>
-
-<p>稳定运行 → 证明崩溃只在输入路径上，与投屏本身无关。</p>
-
-<p><strong>原因</strong>：上游已知 bug——<a href="https://github.com/Genymobile/scrcpy/issues/6568">scrcpy Issue #6568</a>《Divide by zero exception at start》，环境同样是 macOS Catalina + scrcpy 3.3.x：SDL 在首帧创建之前就派发鼠标事件，坐标换算函数的分母（内容矩形尺寸）还是 0，直接除零。</p>
-
-<p><strong>解法一（规避，立即可用）</strong>：启动瞬间鼠标不要停在 scrcpy 窗口上，例如把窗口挪开再启动：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrcpy <span class="nt">--window-x</span> 1400 <span class="nt">--window-y</span> 800
-</code></pre></div></div>
-
-<p>等首帧画面出现后再操作。</p>
-
-<p><strong>解法二（根治，可选进阶）</strong>：在 <code class="language-plaintext highlighter-rouge">app/src/screen.c</code> 的坐标换算函数开头加 0 保护——内容矩形宽高为 0 时直接返回屏幕外坐标（服务端会忽略），重新安装：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ninja <span class="nt">-C</span> build <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>ninja <span class="nt">-C</span> build <span class="nb">install</span>
-</code></pre></div></div>
-
-<section class="gh-banner warn" aria-labelledby="banner-title-解法二是-strong-本地补丁-strong-重新-git-pull-或重新-clone-会丢-建议自己留一份-patch-文件" role="region" data-dismissible="true">
-    <div class="banner-icon" aria-hidden="true">
-        
-        <svg viewBox="0 0 16 16" fill="currentColor">
-            <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
-        </svg>
-        
-    </div>
-
-    <div class="banner-content">
-        <span class="banner-text">解法二是<strong>本地补丁</strong>，重新 git pull 或重新 clone 会丢，建议自己留一份 patch 文件。</span>
-    </div>
-</section>
-
-<h2 id="8-收尾">8. 收尾</h2>
-
-<p><strong>最终验证清单</strong>：</p>
-
-<ul class="task-list">
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">scrcpy --version</code> 正常，显示 scrcpy 3.3.4 / SDL 2.32.10 / libavcodec 63.x</li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">adb devices</code> 识别到 Nexus 6P</li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">scrcpy</code> 投屏正常，键鼠控制可用</li>
-</ul>
-
-<p><strong>常见疑问 FAQ</strong>：</p>
-
-<ol>
-  <li><strong>为什么不升 scrcpy 4.x/5.x？</strong> 4.x 起强依赖 SDL3，Catalina 的 10.15 SDK 编不过（见 3.2/3.3）。v3.3.4 是 SDL2 时代的终点，也是 Catalina 的天花板。</li>
-  <li><strong>为什么不修 Homebrew？</strong> Homebrew 5.0 起明确不支持 Catalina，<code class="language-plaintext highlighter-rouge">dunno</code> 占位符和 Git 版本报错都无解，继续折腾是浪费时间。</li>
-  <li><strong>音频为什么没有？</strong> 音频转发要求 Android 11 以上，Nexus 6P 停在 Android 8.1，<code class="language-plaintext highlighter-rouge">Audio disabled</code> 提示属正常。</li>
-  <li><strong>为什么不用官方预编译包？</strong> 早期版本没有 macOS 资产，v3.x 的包按新 SDK 构建，Catalina 上启动即崩（见 3.1）。</li>
-  <li><strong>MacPorts 换源报 rsync 错误？</strong> <code class="language-plaintext highlighter-rouge">release/ports</code> 旧路径已失效，换成官方北京节点或清华 <code class="language-plaintext highlighter-rouge">macports-ports</code> 路径（见上文第 2 节）。</li>
-</ol>
-
-<p><strong>不推荐 / 不要做清单</strong>：</p>
-
-<ul>
-  <li>不要为 scrcpy 升级到 4.x/5.x，会直接撞上 SDL3 编译死路</li>
-  <li>不要在 Catalina 上继续折腾 Homebrew，官方已明确放弃</li>
-  <li>不要轻信网上 v1.x/v2.x 的 macOS 预编译包下载链接，基本全是 404 或跑不起来</li>
-</ul>
-
-<p>最后说句实话：这套「MacPorts 装依赖 + 源码编译 v3.3.4」的方案是老系统续命，能用、稳定，但它是被上游版本节奏逼出来的妥协。长期看，升级 macOS 或换设备才是正解；在那之前，先让手头的 Intel Mac + Catalina 多干几年活吧。</p>
-
-<h2 id="linux">Linux</h2>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># apt install snapd</span>
+进阶：<a href="/about/wechat-miniapp-reverse-beginner/">微信小程序逆向入门</a> → <a href="/about/wechat-miniapp-reverse-intermediate-frida-hook/">Frida Hook 抓加密明文</a>，miniapp 从解包到动态 Hook 的完整链路</span></div></section><h2 id="7-运行期崩溃第二次关键踩坑">7. 运行期崩溃（第二次关键踩坑）</h2><p><strong>现象</strong>：scrcpy 能识别设备、推送 server、建立 Texture 1440x2560，随后：</p><div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>zsh: floating point exception
+</code></pre></div></div><p>（注：日志里 <code class="language-plaintext highlighter-rouge">WARN: Audio disabled: it is not supported before Android 11</code> 是正常提示，Nexus 6P 是 Android 8.1，本就不支持音频转发，别被它带偏排查方向。）</p><p><strong>排查</strong>：崩溃报告证据——Exception Type <code class="language-plaintext highlighter-rouge">EXC_ARITHMETIC (SIGFPE)</code>，代码 <code class="language-plaintext highlighter-rouge">EXC_I386_DIV (divide by zero)</code>；崩溃栈 <code class="language-plaintext highlighter-rouge">sc_screen_convert_window_to_frame_coords</code> → <code class="language-plaintext highlighter-rouge">sc_input_manager_handle_event</code>。再用只读模式对照：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrcpy <span class="nt">--no-control</span>
+</code></pre></div></div><p>稳定运行 → 证明崩溃只在输入路径上，与投屏本身无关。</p><p><strong>原因</strong>：上游已知 bug——<a href="https://github.com/Genymobile/scrcpy/issues/6568">scrcpy Issue #6568</a>《Divide by zero exception at start》，环境同样是 macOS Catalina + scrcpy 3.3.x：SDL 在首帧创建之前就派发鼠标事件，坐标换算函数的分母（内容矩形尺寸）还是 0，直接除零。</p><p><strong>解法一（规避，立即可用）</strong>：启动瞬间鼠标不要停在 scrcpy 窗口上，例如把窗口挪开再启动：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrcpy <span class="nt">--window-x</span> 1400 <span class="nt">--window-y</span> 800
+</code></pre></div></div><p>等首帧画面出现后再操作。</p><p><strong>解法二（根治，可选进阶）</strong>：在 <code class="language-plaintext highlighter-rouge">app/src/screen.c</code> 的坐标换算函数开头加 0 保护——内容矩形宽高为 0 时直接返回屏幕外坐标（服务端会忽略），重新安装：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ninja <span class="nt">-C</span> build <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>ninja <span class="nt">-C</span> build <span class="nb">install</span>
+</code></pre></div></div><section class="gh-banner warn" aria-labelledby="banner-title-解法二是-strong-本地补丁-strong-重新-git-pull-或重新-clone-会丢-建议自己留一份-patch-文件" role="region" data-dismissible="true"><div class="banner-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"> <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575L6.457 1.047ZM8 4.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4.75Zm.75 6.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path> </svg></div><div class="banner-content"><span class="banner-text">解法二是<strong>本地补丁</strong>，重新 git pull 或重新 clone 会丢，建议自己留一份 patch 文件。</span></div></section><h2 id="8-收尾">8. 收尾</h2><p><strong>最终验证清单</strong>：</p><ul class="task-list"><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">scrcpy --version</code> 正常，显示 scrcpy 3.3.4 / SDL 2.32.10 / libavcodec 63.x</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">adb devices</code> 识别到 Nexus 6P</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">scrcpy</code> 投屏正常，键鼠控制可用</li></ul><p><strong>常见疑问 FAQ</strong>：</p><ol><li><strong>为什么不升 scrcpy 4.x/5.x？</strong> 4.x 起强依赖 SDL3，Catalina 的 10.15 SDK 编不过（见 3.2/3.3）。v3.3.4 是 SDL2 时代的终点，也是 Catalina 的天花板。</li><li><strong>为什么不修 Homebrew？</strong> Homebrew 5.0 起明确不支持 Catalina，<code class="language-plaintext highlighter-rouge">dunno</code> 占位符和 Git 版本报错都无解，继续折腾是浪费时间。</li><li><strong>音频为什么没有？</strong> 音频转发要求 Android 11 以上，Nexus 6P 停在 Android 8.1，<code class="language-plaintext highlighter-rouge">Audio disabled</code> 提示属正常。</li><li><strong>为什么不用官方预编译包？</strong> 早期版本没有 macOS 资产，v3.x 的包按新 SDK 构建，Catalina 上启动即崩（见 3.1）。</li><li><strong>MacPorts 换源报 rsync 错误？</strong> <code class="language-plaintext highlighter-rouge">release/ports</code> 旧路径已失效，换成官方北京节点或清华 <code class="language-plaintext highlighter-rouge">macports-ports</code> 路径（见上文第 2 节）。</li></ol><p><strong>不推荐 / 不要做清单</strong>：</p><ul><li>不要为 scrcpy 升级到 4.x/5.x，会直接撞上 SDL3 编译死路</li><li>不要在 Catalina 上继续折腾 Homebrew，官方已明确放弃</li><li>不要轻信网上 v1.x/v2.x 的 macOS 预编译包下载链接，基本全是 404 或跑不起来</li></ul><p>最后说句实话：这套「MacPorts 装依赖 + 源码编译 v3.3.4」的方案是老系统续命，能用、稳定，但它是被上游版本节奏逼出来的妥协。长期看，升级 macOS 或换设备才是正解；在那之前，先让手头的 Intel Mac + Catalina 多干几年活吧。</p><h2 id="linux">Linux</h2><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># apt install snapd</span>
 正在读取软件包列表... 完成
 正在分析软件包的依赖关系树       
 正在读取状态信息... 完成       
 snapd 已经是最新版 <span class="o">(</span>2.42.1-1<span class="o">)</span>。
 升级了 0 个软件包，新安装了 0 个软件包，要卸载 0 个软件包，有 26 个软件包未被升级
 <span class="nb">sudo </span>snap <span class="nb">install </span>scrcpy.snap <span class="nt">--dangerous</span>
-</code></pre></div></div>
-
-<p>由于直接设置 http_proxy 环境变量无法设置上, 作者在 snapd 中直接设置proxy, 方法如下:</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 前置操作, 修改  systemctl edit 使用的编辑器为 VIM, 如果不介意 Nano 可以跳过这一步</span>
+</code></pre></div></div><p>由于直接设置 http_proxy 环境变量无法设置上, 作者在 snapd 中直接设置proxy, 方法如下:</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 前置操作, 修改  systemctl edit 使用的编辑器为 VIM, 如果不介意 Nano 可以跳过这一步</span>
 <span class="nv">$ </span><span class="nb">sudo tee</span> <span class="nt">-a</span> /etc/profile <span class="o">&lt;&lt;-</span><span class="sh">'</span><span class="no">EOF</span><span class="sh">' 
 export SYSTEMD_EDITOR="/bin/vim"
 </span><span class="no">EOF
@@ -641,18 +108,13 @@ export SYSTEMD_EDITOR="/bin/vim"
 <span class="o">[</span>Service]
 <span class="nv">Environment</span><span class="o">=</span><span class="s2">"http_proxy=http://127.0.0.1:port"</span>
 <span class="nv">Environment</span><span class="o">=</span><span class="s2">"https_proxy=http://127.0.0.1:port"</span>
-</code></pre></div></div>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span><span class="nb">sudo </span>systemctl daemon-reload
+</code></pre></div></div><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span><span class="nb">sudo </span>systemctl daemon-reload
 <span class="nv">$ </span><span class="nb">sudo </span>systemctl restart snapd
-</code></pre></div></div>
-<p>实测相当有效</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/usr/local/scrcpy-test/scrcpy# <span class="nb">sudo </span>snap <span class="nb">install </span>scrcpy
+</code></pre></div></div><p>实测相当有效</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/usr/local/scrcpy-test/scrcpy# <span class="nb">sudo </span>snap <span class="nb">install </span>scrcpy
 2019-12-31T11:28:41+08:00 INFO Waiting <span class="k">for </span>restart...
 Download snap <span class="s2">"core18"</span> <span class="o">(</span>1288<span class="o">)</span> from channel <span class="s2">"stable"</span>             11% 14.7kB/s 57.7m^C^C^Z
 <span class="o">[</span>2]+  已停止               <span class="nb">sudo </span>snap <span class="nb">install </span>scrcpy
-</code></pre></div></div>
-<p>如上下所示，速度快了十倍～十倍的快乐～</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/usr/local/scrcpy-test/scrcpy# <span class="nb">sudo </span>snap <span class="nb">install </span>scrcpy
+</code></pre></div></div><p>如上下所示，速度快了十倍～十倍的快乐～</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/usr/local/scrcpy-test/scrcpy# <span class="nb">sudo </span>snap <span class="nb">install </span>scrcpy
 2019-12-31T11:36:30+08:00 INFO Waiting <span class="k">for </span>restart...
 Download snap <span class="s2">"scrcpy"</span> <span class="o">(</span>199<span class="o">)</span> from channel <span class="s2">"stable"</span>               7%  129kB/s 9m51s
 Warning: /snap/bin was not found <span class="k">in </span>your <span class="nv">$PATH</span><span class="nb">.</span> If you<span class="s1">'ve not restarted your session since you
@@ -660,27 +122,12 @@ Warning: /snap/bin was not found <span class="k">in </span>your <span class="nv"
          details.
 
 scrcpy v1.12 from sisco311 installed
-</span></code></pre></div></div>
-
-<ul>
-  <li>scrcpy投屏需要usb调试权限；
-    <ul>
-      <li>具体步骤为[开发者模式]-[打开usb调试]</li>
-    </ul>
-  </li>
-</ul>
-
-<p>否则会报错：</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:~# scrcpy
+</span></code></pre></div></div><ul><li>scrcpy投屏需要usb调试权限；
+    <ul><li>具体步骤为[开发者模式]-[打开usb调试]</li></ul></li></ul><p>否则会报错：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:~# scrcpy
 INFO: scrcpy 1.12 &lt;https://github.com/Genymobile/scrcpy&gt;
 adb: error: failed to get feature <span class="nb">set</span>: no devices/emulators found
 ERROR: <span class="s2">"adb push"</span> returned with value 1
-</code></pre></div></div>
-
-<h2 id="其他报错">其他报错</h2>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/snap/bin# ./scrcpy
+</code></pre></div></div><h2 id="其他报错">其他报错</h2><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/snap/bin# ./scrcpy
 cannot change profile <span class="k">for </span>the next <span class="nb">exec </span>call: No such file or directory
 snap-update-ns failed with code 1: No such file or directory
 <span class="c">#查看版本：</span>
@@ -696,23 +143,8 @@ snapd   2.42.5
 series  16
 kali    2019.4
 kernel  5.3.0-kali3-amd64
-</code></pre></div></div>
-<p>解决：</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/var/lib/snapd/apparmor/profiles# apparmor_parser <span class="nt">-r</span> /var/lib/snapd/apparmor/profiles/
-</code></pre></div></div>
-
-<h2 id="参考">参考</h2>
-
-<ul>
-  <li><a href="https://kuricat.com/gist/snap-install-too-slow-zmbjy" target="_blank">snapInstall.md;snap安装过慢解决方案</a></li>
-  <li><a href="https://forum.snapcraft.io/t/snap-update-ns-failing-cannot-launch-snaps/11956" target="_blank">Snap-update-ns failing, cannot launch snaps;linux重启后启动scrcpy，snap报错</a></li>
-  <li><a href="https://www.zhihu.com/question/38722634/answer/1351407129" target="_blank">@知乎用户</a></li>
-  <li><a href="https://allanhao.com/2020/07/26/homebrew-source/" target="_blank">Homebrew查看并修改源配置</a></li>
-</ul>
-
-            <!-- [x] 2022/10/20/10:49:36 fixed: while width < some inch. would be flex column not display like a row.-->
-<footer>
-	<style>
+</code></pre></div></div><p>解决：</p><div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>root@kali:/var/lib/snapd/apparmor/profiles# apparmor_parser <span class="nt">-r</span> /var/lib/snapd/apparmor/profiles/
+</code></pre></div></div><h2 id="参考">参考</h2><ul><li><a href="https://kuricat.com/gist/snap-install-too-slow-zmbjy" target="_blank">snapInstall.md;snap安装过慢解决方案</a></li><li><a href="https://forum.snapcraft.io/t/snap-update-ns-failing-cannot-launch-snaps/11956" target="_blank">Snap-update-ns failing, cannot launch snaps;linux重启后启动scrcpy，snap报错</a></li><li><a href="https://www.zhihu.com/question/38722634/answer/1351407129" target="_blank">@知乎用户</a></li><li><a href="https://allanhao.com/2020/07/26/homebrew-source/" target="_blank">Homebrew查看并修改源配置</a></li></ul><footer><style>
 		.border-top {
 			border-top: 1.5px solid #d0d7de!important;
 		}
@@ -731,143 +163,13 @@ kernel  5.3.0-kali3-amd64
 			padding-top: 0 !important;
 			padding-bottom: 0 !important;
 		}
-	</style>
-	<div class="border-top"></div>
-	
-	<!-- 只有在 /categories/ 页面时添加 is-categories-page 类名 -->
-	<section class="container-xl mt-lg-8 mt-6 px-3 px-md-6 no-print mx-auto suggestion-column-wrapper ">
-		
-		<!-- 1. 申明模块：/categories/ 页面隐藏 -->
-		
-			<div class="col-xs-4-5 pr-4 mb-8 px-md-6 container-xl mx-auto py-6 py-lg-6 clearfix">
-				<h2 class="lead">申明</h2>
-				<div>
-					<div class="mb-2">
-						<a href="/blog/2019/scrcpy-android-in-linux/" target="_blank" class="text-bold">
-							<div class="fa fa-link"></div>
+	</style><div class="border-top"></div><section class="container-xl mt-lg-8 mt-6 px-3 px-md-6 no-print mx-auto suggestion-column-wrapper "><div class="col-xs-4-5 pr-4 mb-8 px-md-6 container-xl mx-auto py-6 py-lg-6 clearfix"><h2 class="lead">申明</h2><div><div class="mb-2"><a href="/blog/2019/scrcpy-android-in-linux/" target="_blank" class="text-bold"><div class="fa fa-link"></div>
 							转载请申明本文档链接
-						</a>
-					</div>
-					<div>
-						<a href="https://github.com/Bin4xin" target="_blank" class="text-bold">
-							<div class="fa fa-user"></div>
+						</a></div><div><a href="https://github.com/Bin4xin" target="_blank" class="text-bold"><div class="fa fa-user"></div>
 							Post by Bin4xin.
-						</a>
-					</div>
-				</div>
-			</div>
-
-		<!-- 2. 贡献开源文档 -->
-		<div class="col-xs-4-5 pr-4 mb-8 px-md-6 container-xl mx-auto py-6 py-lg-6 clearfix">
-			<h2 class="lead">贡献开源文档</h2>
-			<div>
-				<a href="https://github.com/Bin4xin/bin4xin.github.io/tree/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md" target="_blank" class="no-underline btn mr-1 color-border-accent-emphasis">
-					<svg aria-hidden="true" focusable="false" role="img" class="octicon mr-1" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path></svg>
+						</a></div></div></div><div class="col-xs-4-5 pr-4 mb-8 px-md-6 container-xl mx-auto py-6 py-lg-6 clearfix"><h2 class="lead">贡献开源文档</h2><div><a href="https://github.com/Bin4xin/bin4xin.github.io/tree/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md" target="_blank" class="no-underline btn mr-1 color-border-accent-emphasis"> <svg aria-hidden="true" focusable="false" role="img" class="octicon mr-1" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path></svg>
 					贡献当前开源文档
-				</a>
-				<div class="f1-l mt-2 text-bold">此之前，学习开源贡献<a target="_blank" href="https://github.com/Bin4xin/bin4xin.github.io/wiki/Git操作-Git如何贡献仓库代码">CN&nbsp;|</a>
-					<a target="_blank" href="https://github.com/github/docs">EN</a>
-				</div>
-			</div>
-		</div>
-		
-
-		<!-- 3. 此文档对您有帮助吗 -->
-		<div class="col-xs-4-5 pr-4 mb-8 px-md-6 container-xl mx-auto py-6 py-lg-6 clearfix">
-			<h2 class="lead">此文档对您有帮助吗</h2>
-			<a href="https://github.com/Bin4xin/bin4xin.github.io/" target="_blank" class="no-underline">
-				<span class="btn mr-1 color-border-accent-emphasis" title="给文档仓库点个赞!">
-					<div class="fa fa-thumbs-o-up"></div>
-				</span>
-			</a>
-			<a href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,research&template=2-bug_report.yaml&title=_posts/blog/2019-12-31-scrcpy-android-in-linux.md&nbsp; 「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵 | SENTINEL SECURITY, LAB" target="_blank">
-				<span class="btn mr-1 color-border-accent-emphasis" title="本文档有问题?">
-					<div class="fa fa-thumbs-o-down"></div>
-				</span>
-			</a>
-		</div>
-	</section>
-</footer>
-            </div>
-            <div class="spacing"></div>
-        </div><!--/post-content -->
-        
-<div class="toc-sidebar position-sticky top-0" style="max-height: 100vh; overflow-y: auto;">
-    <div class="toc-sidebar-inner">
-        
-        
-        
-        
-        <!-- Article actions toolbar - Primer ButtonGroup style -->
-        <div class="toc-article-actions mb-3 ml-3">
-            <div class="prc-ButtonGroup-ButtonGroup-vFUrY">
-                <div>
-                    <button class="toc-copy-btn" onclick="copyAsMarkdown()" title="复制为 Markdown 格式">
-                        <span class="toc-btn-leading-visual">
-                            <!-- 默认复制图标 -->
-                            <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copy icon-copy" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                                <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/>
-                                <path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/>
-                            </svg>
-                            <!-- 成功勾选图标 -->
-                            <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-check icon-success" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                                <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/>
-                            </svg>
-                        </span>
-                        <span class="toc-btn-text">复制为 Markdown 格式</span>
-                    </button>
-                </div>
-                <div>
-                    <div class="toc-dropdown-wrap">
-                        <button type="button" class="toc-dropdown-trigger" aria-label="更多 Markdown 选项" aria-haspopup="true" aria-expanded="false" tabindex="0" onclick="toggleTocDropdown(event)">
-                            <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                                <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"/>
-                            </svg>
-                        </button>
-                        <div class="toc-dropdown-menu" id="tocDropdownMenu">
-                            <a class="toc-dropdown-item" href="https://github.com/copilot?prompt=I%20need%20help%20with%20this%20GitHub%20Docs%20page%3A%20https://github.com/Bin4xin/bin4xin.github.io/blob/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md" target="_blank">
-                                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                                    <path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path>
-                                </svg>
-                                <span>询问 Copilot</span>
-                            </a>
-                            <a class="toc-dropdown-item" href="https://github.com/Bin4xin/bin4xin.github.io/blob/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md" target="_blank">
-                                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>
-                                <span>获取原始 Markdown</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Same-category article navigation -->
-        
-
-        <!-- Table of Contents -->
-        <h2 class="toc-heading" id="in-this-article">在本文中</h2>
-        <nav class="toc-nav" aria-labelledby="in-this-article">
-            <ul id="toc" class="section-nav">
-<li class="toc-entry toc-h2"><a href="#macos-catalina-安装-scrcpy-完整踩坑记从-homebrew-到-macports-源码编译">macOS Catalina 安装 scrcpy 完整踩坑记：从 Homebrew 到 MacPorts 源码编译</a></li>
-<li class="toc-entry toc-h2"><a href="#0-tldr-结论先行">0. TL;DR 结论先行</a></li>
-<li class="toc-entry toc-h2"><a href="#1-第一条死路homebrew--国内源失败">1. 第一条死路：Homebrew + 国内源（失败）</a></li>
-<li class="toc-entry toc-h2"><a href="#2-第二条路macports可行">2. 第二条路：MacPorts（可行）</a></li>
-<li class="toc-entry toc-h2"><a href="#3-三条死路每个都要写清为什么不行这是教程的核心价值">3. 三条死路（每个都要写清”为什么不行”，这是教程的核心价值）</a></li>
-<li class="toc-entry toc-h2"><a href="#4-依赖安装小坑">4. 依赖安装小坑</a></li>
-<li class="toc-entry toc-h2"><a href="#5-源码编译-scrcpy-v334成功路径命令要完整">5. 源码编译 scrcpy v3.3.4（成功路径，命令要完整）</a></li>
-<li class="toc-entry toc-h2"><a href="#6-adb">6. adb</a></li>
-<li class="toc-entry toc-h2"><a href="#7-运行期崩溃第二次关键踩坑">7. 运行期崩溃（第二次关键踩坑）</a></li>
-<li class="toc-entry toc-h2"><a href="#8-收尾">8. 收尾</a></li>
-<li class="toc-entry toc-h2"><a href="#linux">Linux</a></li>
-<li class="toc-entry toc-h2"><a href="#其他报错">其他报错</a></li>
-<li class="toc-entry toc-h2"><a href="#参考">参考</a></li>
-</ul>
-        </nav>
-    </div>
-</div>
-
-
-<script>
+				</a><div class="f1-l mt-2 text-bold">此之前，学习开源贡献<a target="_blank" href="https://github.com/Bin4xin/bin4xin.github.io/wiki/Git操作-Git如何贡献仓库代码">CN&nbsp;|</a> <a target="_blank" href="https://github.com/github/docs">EN</a></div></div></div><div class="col-xs-4-5 pr-4 mb-8 px-md-6 container-xl mx-auto py-6 py-lg-6 clearfix"><h2 class="lead">此文档对您有帮助吗</h2><a href="https://github.com/Bin4xin/bin4xin.github.io/" target="_blank" class="no-underline"> <span class="btn mr-1 color-border-accent-emphasis" title="给文档仓库点个赞!"><div class="fa fa-thumbs-o-up"></div></span> </a> <a href="https://github.com/Bin4xin/bin4xin.github.io/issues/new?labels=Service+Issue,research&template=2-bug_report.yaml&title=_posts/blog/2019-12-31-scrcpy-android-in-linux.md&nbsp; 「scrcpy」:Linux 与 macOS 投屏折腾记～ | © 哨兵 | SENTINEL SECURITY, LAB" target="_blank"> <span class="btn mr-1 color-border-accent-emphasis" title="本文档有问题?"><div class="fa fa-thumbs-o-down"></div></span> </a></div></section></footer></div><div class="spacing"></div></div><div class="toc-sidebar position-sticky top-0" style="max-height: 100vh; overflow-y: auto;"><div class="toc-sidebar-inner"><div class="toc-article-actions mb-3 ml-3"><div class="prc-ButtonGroup-ButtonGroup-vFUrY"><div><button class="toc-copy-btn" onclick="copyAsMarkdown()" title="复制为 Markdown 格式"> <span class="toc-btn-leading-visual"> <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copy icon-copy" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"> <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/> <path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/> </svg> <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-check icon-success" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"> <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/> </svg> </span> <span class="toc-btn-text">复制为 Markdown 格式</span> </button></div><div><div class="toc-dropdown-wrap"><button type="button" class="toc-dropdown-trigger" aria-label="更多 Markdown 选项" aria-haspopup="true" aria-expanded="false" tabindex="0" onclick="toggleTocDropdown(event)"> <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"> <path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"/> </svg> </button><div class="toc-dropdown-menu" id="tocDropdownMenu"><a class="toc-dropdown-item" href="https://github.com/copilot?prompt=I%20need%20help%20with%20this%20GitHub%20Docs%20page%3A%20https://github.com/Bin4xin/bin4xin.github.io/blob/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md" target="_blank"> <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"> <path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path> </svg> <span>询问 Copilot</span> </a> <a class="toc-dropdown-item" href="https://github.com/Bin4xin/bin4xin.github.io/blob/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md" target="_blank"> <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg> <span>获取原始 Markdown</span> </a></div></div></div></div></div><h2 class="toc-heading" id="in-this-article">在本文中</h2><nav class="toc-nav" aria-labelledby="in-this-article"><ul id="toc" class="section-nav"><li class="toc-entry toc-h2"><a href="#macos-catalina-安装-scrcpy-完整踩坑记从-homebrew-到-macports-源码编译">macOS Catalina 安装 scrcpy 完整踩坑记：从 Homebrew 到 MacPorts 源码编译</a></li><li class="toc-entry toc-h2"><a href="#0-tldr-结论先行">0. TL;DR 结论先行</a></li><li class="toc-entry toc-h2"><a href="#1-第一条死路homebrew--国内源失败">1. 第一条死路：Homebrew + 国内源（失败）</a></li><li class="toc-entry toc-h2"><a href="#2-第二条路macports可行">2. 第二条路：MacPorts（可行）</a></li><li class="toc-entry toc-h2"><a href="#3-三条死路每个都要写清为什么不行这是教程的核心价值">3. 三条死路（每个都要写清”为什么不行”，这是教程的核心价值）</a></li><li class="toc-entry toc-h2"><a href="#4-依赖安装小坑">4. 依赖安装小坑</a></li><li class="toc-entry toc-h2"><a href="#5-源码编译-scrcpy-v334成功路径命令要完整">5. 源码编译 scrcpy v3.3.4（成功路径，命令要完整）</a></li><li class="toc-entry toc-h2"><a href="#6-adb">6. adb</a></li><li class="toc-entry toc-h2"><a href="#7-运行期崩溃第二次关键踩坑">7. 运行期崩溃（第二次关键踩坑）</a></li><li class="toc-entry toc-h2"><a href="#8-收尾">8. 收尾</a></li><li class="toc-entry toc-h2"><a href="#linux">Linux</a></li><li class="toc-entry toc-h2"><a href="#其他报错">其他报错</a></li><li class="toc-entry toc-h2"><a href="#参考">参考</a></li></ul></nav></div></div><script>
 function copyAsMarkdown() {
     var rawPath = "https://raw.githubusercontent.com/Bin4xin/bin4xin.github.io/main/_posts/blog/2019-12-31-scrcpy-android-in-linux.md";
     fetch(rawPath)
@@ -913,250 +215,7 @@ document.addEventListener('click', function(e) {
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
     }
 });
-</script>
-    </div><!--/row -->
-</div><!--/container -->
-
-<!-- Lightbox DOM -->
-<div class="lb-overlay" id="lb-overlay">
-<button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button>
-<button class="lb-arrow lb-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></button>
-<button class="lb-arrow lb-next" id="lb-next"><i class="fas fa-chevron-right"></i></button>
-<img class="lb-img" id="lb-img" src="" alt="" draggable="false">
-<span class="lb-counter" id="lb-counter"></span>
-<div class="lb-zoom">
-    <button class="lb-zoom-btn" id="lb-zoom-out"><i class="fas fa-minus"></i></button>
-    <span class="lb-zoom-level" id="lb-zoom-level">100%</span>
-    <button class="lb-zoom-btn" id="lb-zoom-in"><i class="fas fa-plus"></i></button>
-    <button class="lb-zoom-btn" id="lb-zoom-reset"><i class="fas fa-expand"></i></button>
-</div>
-</div>
-
-<script>
-(function(){
-var overlay   = document.getElementById('lb-overlay');
-var img       = document.getElementById('lb-img');
-var btnClose  = document.getElementById('lb-close');
-var btnPrev   = document.getElementById('lb-prev');
-var btnNext   = document.getElementById('lb-next');
-var counter   = document.getElementById('lb-counter');
-var zoomIn    = document.getElementById('lb-zoom-in');
-var zoomOut   = document.getElementById('lb-zoom-out');
-var zoomReset = document.getElementById('lb-zoom-reset');
-var zoomLevel = document.getElementById('lb-zoom-level');
-
-var images = [];
-var idx    = 0;
-var scale  = 1;
-var posX   = 0;
-var posY   = 0;
-
-// ── Collect all clickable images (with src dedup) ──
-  function collectImages(){
-    var containers = document.querySelectorAll('#help-content, .markdown-body-img, .post-content, .article-content, .ct-card__body, .lb-target');
-    images = [];
-    var seen = {};
-
-    containers.forEach(function(c){
-      c.querySelectorAll('img').forEach(function(im){
-        if(im.getAttribute('data-lb-ignore')) return;
-        if(im.getAttribute('width') && parseInt(im.getAttribute('width')) < 60) return;
-        if(im.getAttribute('height') && parseInt(im.getAttribute('height')) < 60) return;
-        if(images.indexOf(im) !== -1) return;
-
-        var key = im.getAttribute('data-src') || im.src;
-        if(seen[key]) return;
-        seen[key] = true;
-
-        images.push(im);
-        im.addEventListener('click', function(e){
-          e.preventDefault();
-          openAt(im);
-        });
-      });
-    });
-
-    // Also catch any img with class "lb-clickable"
-    document.querySelectorAll('img.lb-clickable').forEach(function(im){
-      if(images.indexOf(im) === -1){
-        images.push(im);
-        im.addEventListener('click', function(e){
-          e.preventDefault();
-          openAt(im);
-        });
-      }
-    });
-  }
-
-// ── Open at specific image ──
-function openAt(targetImg){
-    idx = images.indexOf(targetImg);
-    if(idx === -1) idx = 0;
-    showImage();
-    overlay.classList.add('is-active');
-    document.body.style.overflow = 'hidden';
-}
-
-// ── Show image at current index ──
-function showImage(){
-    if(!images[idx]) return;
-    var src = images[idx].getAttribute('data-src') || images[idx].src;
-    img.src = src;
-    img.alt = images[idx].alt || '';
-    counter.textContent = (idx + 1) + ' / ' + images.length;
-    btnPrev.style.display = images.length > 1 ? '' : 'none';
-    btnNext.style.display = images.length > 1 ? '' : 'none';
-    resetZoom();
-}
-
-// ── Close ──
-function close(){
-    overlay.classList.remove('is-active');
-    document.body.style.overflow = '';
-    resetZoom();
-}
-
-// ── Navigate ──
-function goPrev(){
-    if(images.length <= 1) return;
-    idx = (idx - 1 + images.length) % images.length;
-    showImage();
-}
-function goNext(){
-    if(images.length <= 1) return;
-    idx = (idx + 1) % images.length;
-    showImage();
-}
-
-// ── Zoom ──
-function applyZoom(){
-    img.style.transform = 'scale(' + scale + ') translate(' + posX + 'px, ' + posY + 'px)';
-    zoomLevel.textContent = Math.round(scale * 100) + '%';
-}
-function zoomTo(s){
-    scale = Math.max(0.5, Math.min(5, s));
-    if(scale === 1){ posX = 0; posY = 0; }
-    applyZoom();
-}
-function resetZoom(){
-    scale = 1; posX = 0; posY = 0;
-    applyZoom();
-}
-
-// ── Drag when zoomed ──
-var dragging = false, dragStartX, dragStartY, startPosX, startPosY;
-
-img.addEventListener('mousedown', function(e){
-    if(scale <= 1) return;
-    e.preventDefault();
-    dragging = true;
-    img.classList.add('is-dragging');
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-    startPosX  = posX;
-    startPosY  = posY;
-});
-document.addEventListener('mousemove', function(e){
-    if(!dragging) return;
-    posX = startPosX + (e.clientX - dragStartX) / scale;
-    posY = startPosY + (e.clientY - dragStartY) / scale;
-    applyZoom();
-});
-document.addEventListener('mouseup', function(){
-    dragging = false;
-    img.classList.remove('is-dragging');
-});
-
-// Mouse wheel zoom
-overlay.addEventListener('wheel', function(e){
-    if(!overlay.classList.contains('is-active')) return;
-    e.preventDefault();
-    var delta = e.deltaY > 0 ? -0.15 : 0.15;
-    zoomTo(scale + delta);
-}, { passive: false });
-
-// Pinch zoom (touch)
-var lastTouchDist = 0;
-overlay.addEventListener('touchstart', function(e){
-    if(e.touches.length === 2){
-    var dx = e.touches[0].clientX - e.touches[1].clientX;
-    var dy = e.touches[0].clientY - e.touches[1].clientY;
-    lastTouchDist = Math.sqrt(dx * dx + dy * dy);
-    }
-}, { passive: true });
-overlay.addEventListener('touchmove', function(e){
-    if(e.touches.length === 2){
-    e.preventDefault();
-    var dx = e.touches[0].clientX - e.touches[1].clientX;
-    var dy = e.touches[0].clientY - e.touches[1].clientY;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    var delta = (dist - lastTouchDist) * 0.008;
-    lastTouchDist = dist;
-    zoomTo(scale + delta);
-    }
-}, { passive: false });
-
-// Double-click to toggle zoom
-img.addEventListener('dblclick', function(e){
-    e.preventDefault();
-    if(scale > 1){
-    resetZoom();
-    } else {
-    zoomTo(2.5);
-    }
-});
-
-// ── Swipe navigation (touch) ──
-var touchStartX = 0, touchStartY = 0, swiping = false;
-img.addEventListener('touchstart', function(e){
-    if(e.touches.length !== 1 || scale > 1) return;
-    swiping = true;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-}, { passive: true });
-img.addEventListener('touchend', function(e){
-    if(!swiping) return;
-    swiping = false;
-    var dx = e.changedTouches[0].clientX - touchStartX;
-    if(Math.abs(dx) > 60){
-    dx > 0 ? goPrev() : goNext();
-    }
-}, { passive: true });
-
-// ── Keyboard ──
-document.addEventListener('keydown', function(e){
-    if(!overlay.classList.contains('is-active')) return;
-    switch(e.key){
-    case 'Escape':  close(); break;
-    case 'ArrowLeft':  goPrev(); break;
-    case 'ArrowRight': goNext(); break;
-    case '+': case '=': zoomTo(scale + 0.2); break;
-    case '-': zoomTo(scale - 0.2); break;
-    case '0': resetZoom(); break;
-    }
-});
-
-// ── Click events ──
-overlay.addEventListener('click', function(e){
-    if(e.target === overlay) close();
-});
-btnClose.addEventListener('click', close);
-btnPrev.addEventListener('click', function(e){ e.stopPropagation(); goPrev(); });
-btnNext.addEventListener('click', function(e){ e.stopPropagation(); goNext(); });
-zoomIn.addEventListener('click', function(e){ e.stopPropagation(); zoomTo(scale + 0.25); });
-zoomOut.addEventListener('click', function(e){ e.stopPropagation(); zoomTo(scale - 0.25); });
-zoomReset.addEventListener('click', function(e){ e.stopPropagation(); resetZoom(); });
-
-// ── Init ──
-if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', collectImages);
-} else {
-    collectImages();
-}
-})();
-</script>
-                <!-- footer style & markup start -->
-<style>
+</script></div></div><style>
     :root {
       --ftr-bg: rgba(255, 255, 255, 0.75);
       --ftr-border: rgba(0, 0, 0, 0.08);
@@ -1288,188 +347,7 @@ if(document.readyState === 'loading'){
     @media print {
       #footerwrap { display: none !important; }
     }
-  </style>
-  
-  <div id="footerwrap" class="hidden-print">
-    <div class="ftr-container">
-      <!-- 主链接与内容展示区 -->
-      <div class="ftr-main-row">
-        
-<div class="footer-col-lg-2">
-    <details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open>
-        <summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l ">
-            <span class="footer-abstract point"><strong>入门</strong></span>
-        </summary>
-        <ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list">
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/usage/" target="_blank">快速开始</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/blog/2019/jekyll/in/linux/" target="_blank">博客搭建</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/blog/2019/nginx/with/jekyll-site/" target="_blank">公网部署</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/tuna/mirror-web/" target="_blank">Jekyll Tuna源码</a></li>
-            
-            
-        </ul>
-    </details>
-</div>
-
-<div class="footer-col-lg-2">
-    <details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open>
-        <summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l ">
-            <span class="footer-abstract point"><strong>社区</strong></span>
-        </summary>
-        <ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list">
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/bigger-than-bigger/" target="_blank">Bigger than Bigger</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/bigger-than-bigger/tree/master/CoVV" target="_blank">Collection Of Verified Vulnerabilities</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/sweet-ysoserial" target="_blank">sweet-ysoserial</a></li>
-            
-            
-        </ul>
-    </details>
-</div>
-
-<div class="footer-col-lg-2">
-    <details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open>
-        <summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l ">
-            <span class="footer-abstract point"><strong>技术栈</strong></span>
-        </summary>
-        <ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list">
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://jekyllrb.com/docs/" target="_blank">Jekyll</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://www.markdownguide.org/" target="_blank">MarkDown</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://www.cloudflare.com/waf/" target="_blank">CloudFlare WAF</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://dash.cloudflare.com/dns/" target="_blank">CloudFlare CDN</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/features/actions" target="_blank">Github Action</a></li>
-            
-            
-        </ul>
-    </details>
-</div>
-
-<div class="footer-col-lg-2">
-    <details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open>
-        <summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l ">
-            <span class="footer-abstract point"><strong>关于</strong></span>
-        </summary>
-        <ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list">
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/about/" target="_blank">近期研究</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/blog/" target="_blank">博客</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/bin4xin.github.io/wiki" target="_blank">WIKI</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/usage/" target="_blank">帮助</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/privacy/" target="_blank">隐私</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/privacy/#Cookie" target="_blank">Cookie偏好</a></li>
-            
-            
-        </ul>
-    </details>
-</div>
-
-<div class="footer-col-lg-2">
-    <details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open>
-        <summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l ">
-            <span class="footer-abstract point"><strong>贡献者</strong></span>
-        </summary>
-        <ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list">
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/bin4xin" target="_blank">本阿信</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/dnf-2008" target="_blank">夏天の风</a></li>
-            
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Yang2635" target="_blank">Yang2635</a></li>
-            
-            
-        </ul>
-    </details>
-</div>
-
-      </div>
-  
-      <!-- 计数器/统计组件区 -->
-      <div class="ftr-counter-row">
-        <!--
-   - FlipClock design
-   -    @link { https://github.com/objectivehtml/FlipClock }
--->
-
-<div class="flex items-center mb3 mb3-ns mb3-m mb0-l lh-1 mt0 mt3-ns" >
-    
-    
-    
-    <div id="SentinelLAB"><a class="lh-1 dib mr2" title="SentinelLAB" target="_blank" rel="noopener" href="https://www.vulbox.com/team/ERRORS"></a></div>
-    
-    
-    
-    <div id="YouTuBe"><a class="lh-1 dib mr2" title="YouTuBe" target="_blank" rel="noopener" href="https://www.youtube.com/@bin4xin"></a></div>
-    
-    
-    
-    <div id="Twitter"><a class="lh-1 dib mr2" title="Twitter" target="_blank" rel="noopener" href="https://twitter.com/bin4xin"></a></div>
-    
-    
-    
-    <div id="Linkedin"><a class="lh-1 dib mr2" title="Linkedin" target="_blank" rel="noopener" href="https://www.linkedin.com/#"></a></div>
-    
-    
-    
-    <div id="Facebook"><a class="lh-1 dib mr2" title="Facebook" target="_blank" rel="noopener" href="https://www.facebook.com/#"></a></div>
-    
-    
-    
-    <div id="Bilibili"><a class="lh-1 dib mr2" title="Bilibili" target="_blank" rel="noopener" href="https://space.bilibili.com/67373868"></a></div>
-    
-</div>
-      </div>
-    </div>
-  
-    <!-- 底部版权/品牌栏 -->
-    <div class="ftr-tertiary">
-      <div class="ftr-tertiary-inner">
-        <ul class="ftr-nav-list">
-          <li>
-            <span>© 2019-2026</span>
-          </li>
-          
-          <li>
-            <span>SENTINEL SECURITY, LAB</span>
-          </li>
-          
-        </ul>
-      </div>
-    </div>
-  </div>
-  <!-- footer style & markup end -->
-    
-<!-- Lightbox DOM -->
-<div class="lb-overlay" id="lb-overlay">
-<button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button>
-<button class="lb-arrow lb-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></button>
-<button class="lb-arrow lb-next" id="lb-next"><i class="fas fa-chevron-right"></i></button>
-<img class="lb-img" id="lb-img" src="" alt="" draggable="false">
-<span class="lb-counter" id="lb-counter"></span>
-<div class="lb-zoom">
-    <button class="lb-zoom-btn" id="lb-zoom-out"><i class="fas fa-minus"></i></button>
-    <span class="lb-zoom-level" id="lb-zoom-level">100%</span>
-    <button class="lb-zoom-btn" id="lb-zoom-in"><i class="fas fa-plus"></i></button>
-    <button class="lb-zoom-btn" id="lb-zoom-reset"><i class="fas fa-expand"></i></button>
-</div>
-</div>
-
-<script>
+  </style><div id="footerwrap" class="hidden-print"><div class="ftr-container"><div class="ftr-main-row"><div class="footer-col-lg-2"><details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open><summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l "><span class="footer-abstract point"><strong>入门</strong></span></summary><ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list"><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/usage/" target="_blank">快速开始</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/blog/2019/jekyll/in/linux/" target="_blank">博客搭建</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/blog/2019/nginx/with/jekyll-site/" target="_blank">公网部署</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/tuna/mirror-web/" target="_blank">Jekyll Tuna源码</a></li></ul></details></div><div class="footer-col-lg-2"><details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open><summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l "><span class="footer-abstract point"><strong>社区</strong></span></summary><ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list"><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/bigger-than-bigger/" target="_blank">Bigger than Bigger</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/bigger-than-bigger/tree/master/CoVV" target="_blank">Collection Of Verified Vulnerabilities</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/sweet-ysoserial" target="_blank">sweet-ysoserial</a></li></ul></details></div><div class="footer-col-lg-2"><details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open><summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l "><span class="footer-abstract point"><strong>技术栈</strong></span></summary><ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list"><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://jekyllrb.com/docs/" target="_blank">Jekyll</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://www.markdownguide.org/" target="_blank">MarkDown</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://www.cloudflare.com/waf/" target="_blank">CloudFlare WAF</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://dash.cloudflare.com/dns/" target="_blank">CloudFlare CDN</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/features/actions" target="_blank">Github Action</a></li></ul></details></div><div class="footer-col-lg-2"><details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open><summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l "><span class="footer-abstract point"><strong>关于</strong></span></summary><ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list"><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/about/" target="_blank">近期研究</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/blog/" target="_blank">博客</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Bin4xin/bin4xin.github.io/wiki" target="_blank">WIKI</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/usage/" target="_blank">帮助</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/privacy/" target="_blank">隐私</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="/privacy/#Cookie" target="_blank">Cookie偏好</a></li></ul></details></div><div class="footer-col-lg-2"><details class="bb bb-ns bb-m bn-l b--white pv2 pv2-ns pv2-m pv0-l" open><summary class="fw6 mt0 flex justify-between mb0 mb0-ns mb0-m mb1-l lh-copy f2 f2-ns f2-m f3-l "><span class="footer-abstract point"><strong>贡献者</strong></span></summary><ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list"><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/bin4xin" target="_blank">本阿信</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/dnf-2008" target="_blank">夏天の风</a></li><li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="https://github.com/Yang2635" target="_blank">Yang2635</a></li></ul></details></div></div><div class="ftr-counter-row"><div class="flex items-center mb3 mb3-ns mb3-m mb0-l lh-1 mt0 mt3-ns" ><div id="SentinelLAB"><a class="lh-1 dib mr2" title="SentinelLAB" target="_blank" rel="noopener" href="https://www.vulbox.com/team/ERRORS"></a></div><div id="YouTuBe"><a class="lh-1 dib mr2" title="YouTuBe" target="_blank" rel="noopener" href="https://www.youtube.com/@bin4xin"></a></div><div id="Twitter"><a class="lh-1 dib mr2" title="Twitter" target="_blank" rel="noopener" href="https://twitter.com/bin4xin"></a></div><div id="Linkedin"><a class="lh-1 dib mr2" title="Linkedin" target="_blank" rel="noopener" href="https://www.linkedin.com/#"></a></div><div id="Facebook"><a class="lh-1 dib mr2" title="Facebook" target="_blank" rel="noopener" href="https://www.facebook.com/#"></a></div><div id="Bilibili"><a class="lh-1 dib mr2" title="Bilibili" target="_blank" rel="noopener" href="https://space.bilibili.com/67373868"></a></div></div></div></div><div class="ftr-tertiary"><div class="ftr-tertiary-inner"><ul class="ftr-nav-list"><li><span>© 2019-2026</span></li><li><span>SENTINEL SECURITY, LAB</span></li></ul></div></div></div><div class="lb-overlay" id="lb-overlay"><button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button> <button class="lb-arrow lb-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></button> <button class="lb-arrow lb-next" id="lb-next"><i class="fas fa-chevron-right"></i></button> <img class="lb-img" id="lb-img" src="" alt="" draggable="false"> <span class="lb-counter" id="lb-counter"></span><div class="lb-zoom"><button class="lb-zoom-btn" id="lb-zoom-out"><i class="fas fa-minus"></i></button> <span class="lb-zoom-level" id="lb-zoom-level">100%</span> <button class="lb-zoom-btn" id="lb-zoom-in"><i class="fas fa-plus"></i></button> <button class="lb-zoom-btn" id="lb-zoom-reset"><i class="fas fa-expand"></i></button></div></div><script>
 (function(){
 var overlay   = document.getElementById('lb-overlay');
 var img       = document.getElementById('lb-img');
@@ -1691,10 +569,7 @@ if(document.readyState === 'loading'){
     collectImages();
 }
 })();
-</script>
-    
-<link rel="stylesheet" href="/assets/css/components/code-line-highlight.css">
-<script>
+</script><link rel="stylesheet" href="/assets/css/components/code-line-highlight.css"><script>
 (function(){
   'use strict';
   function parseRange(str){
@@ -1815,35 +690,5 @@ if(document.readyState === 'loading'){
     if(target) observer.observe(target, { childList: true, subtree: true });
   }
 })();
-</script>
-
-    </body>
-
-    <script src="/assets/js/copy.js"></script>
-<!--TODONE.
-**FireFox display BUG**
-position-fixed in FireFox display position -> none
-- Reference:
-    - { @link https://developer.mozilla.org/zh-CN/docs/Web/CSS/position#browser_compatibility }
-    - { @link https://blog.csdn.net/DDD4V/article/details/123354124 }
-    - { @link https://juejin.cn/post/6844904100576886797 }
-        - { @link Demo https://codepen.io/li377242494/pen/VwLGGaR }
-Fiex In `[assets/css/style.scss](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss)`
-    - tooltipped css postion.
--->
-
-<!--<link rel="preload" href="https://bobbyhadz.com/_next/static/css/b9669d7c5a48325f.css" as="style"/>-->
-<!--<link rel="stylesheet" href="https://bobbyhadz.com/_next/static/css/b9669d7c5a48325f.css" data-n-g=""/>-->
-
-<divs role="tooltip" class="position-fixed bottom-0 mb-4 right-5 mr-4 z-1 transition-200 opacity-0" onclick="$(&quot;html,body&quot;).animate({scrollTop:0}, 1000);">
-    <button class="tooltipped tooltipped-n tooltipped-no-delay color-bg-accent-emphasis color-fg-on-emphasis circle border-0" style="width:45px;height:45px"
-            aria-label="滚动到顶部">
-        <svg aria-hidden="true" role="img" class="octicon octicon-chevron-up" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display:inline-block;user-select:none;vertical-align:text-bottom;overflow:visible">
-            <path fill-rule="evenodd" d="M3.22 9.78a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 0l4.25 4.25a.75.75 0 01-1.06 1.06L8 6.06 4.28 9.78a.75.75 0 01-1.06 0z">
-            </path>
-        </svg>
-    </button>
-</divs>
-
-
-</html>
+</script></body><script defer src="/assets/js/copy.js"></script> <divs role="tooltip" class="position-fixed bottom-0 mb-4 right-5 mr-4 z-1 transition-200 opacity-0" onclick="$(&quot;html,body&quot;).animate({scrollTop:0}, 1000);"> <button class="tooltipped tooltipped-n tooltipped-no-delay color-bg-accent-emphasis color-fg-on-emphasis circle border-0" style="width:45px;height:45px"
+            aria-label="滚动到顶部"> <svg aria-hidden="true" role="img" class="octicon octicon-chevron-up" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display:inline-block;user-select:none;vertical-align:text-bottom;overflow:visible"> <path fill-rule="evenodd" d="M3.22 9.78a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 0l4.25 4.25a.75.75 0 01-1.06 1.06L8 6.06 4.28 9.78a.75.75 0 01-1.06 0z"> </path> </svg> </button> </divs></html>

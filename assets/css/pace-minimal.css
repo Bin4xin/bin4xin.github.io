@@ -1,4 +1,4 @@
-.pace {
+.pace{
 	-webkit-pointer-events: none;
 	pointer-events: none;
 
@@ -6,12 +6,10 @@
 	-moz-user-select: none;
 	user-select: none;
 }
-
-.pace-inactive {
+.pace-inactive{
 	display: none;
 }
-
-.pace .pace-progress {
+.pace .pace-progress{
 	background: #82318e;
 	position: fixed;
 	z-index: 2000;
@@ -20,18 +18,7 @@
 	width: 100%;
 	height: 2px;
 }
-
-/*
-*
-*categories <div / Span> theme detected. 
-*
-*/
-
-/* fallback */
-
-@media (prefers-color-scheme: dark) {
-  html:not([mode]),
-  html[mode="dark"] {
+@media (prefers-color-scheme: dark){html:not([mode]),html[mode="dark"]{
     --main-wrapper-bg: rgb(27, 27, 30);
     --body-bg: var(--main-wrapper-bg);
     --topbar-wrapper-bg: rgb(39, 40, 43);
@@ -94,64 +81,20 @@
     --timeline-year-dot-color: var(--timeline-color);
     --footer-link: rgb(171, 171, 171);
   }
-  html:not([mode]) .post-content img,
-  html[mode="dark"] .post-content img {
+html:not([mode]) .post-content img,html[mode="dark"] .post-content img{
     filter: brightness(90%);
   }
-  html:not([mode]) hr,
-  html[mode="dark"] hr {
+html:not([mode]) hr,html[mode="dark"] hr{
     border-color: var(--main-border-color);
   }
-  html:not([mode]) nav[data-toggle="toc"] .nav-link.active,
-  html:not([mode]) nav[data-toggle="toc"] .nav-link.active:focus,
-  html:not([mode]) nav[data-toggle="toc"] .nav-link.active:hover,
-  html:not([mode]) nav[data-toggle="toc"] .nav > li > a:focus,
-  html:not([mode]) nav[data-toggle="toc"] .nav > li > a:hover,
-  html[mode="dark"] nav[data-toggle="toc"] .nav-link.active,
-  html[mode="dark"] nav[data-toggle="toc"] .nav-link.active:focus,
-  html[mode="dark"] nav[data-toggle="toc"] .nav-link.active:hover,
-  html[mode="dark"] nav[data-toggle="toc"] .nav > li > a:focus,
-  html[mode="dark"] nav[data-toggle="toc"] .nav > li > a:hover {
+html:not([mode]) nav[data-toggle="toc"] .nav-link.active,html:not([mode]) nav[data-toggle="toc"] .nav-link.active:focus,html:not([mode]) nav[data-toggle="toc"] .nav-link.active:hover,html:not([mode]) nav[data-toggle="toc"] .nav > li > a:focus,html:not([mode]) nav[data-toggle="toc"] .nav > li > a:hover,html[mode="dark"] nav[data-toggle="toc"] .nav-link.active,html[mode="dark"] nav[data-toggle="toc"] .nav-link.active:focus,html[mode="dark"] nav[data-toggle="toc"] .nav-link.active:hover,html[mode="dark"] nav[data-toggle="toc"] .nav > li > a:focus,html[mode="dark"] nav[data-toggle="toc"] .nav > li > a:hover{
     color: var(--toc-highlight) !important;
     border-left-color: var(--toc-highlight) !important;
   }
-  html:not([mode]) .categories.card,
-  html:not([mode]) .list-group-item,
-  html[mode="dark"] .categories.card,
-  html[mode="dark"] .list-group-item {
+html:not([mode]) .categories.card,html[mode="dark"] .categories.card{
     background-color: var(--card-bg);
   }
-  html:not([mode]) .categories .card-header,
-  html[mode="dark"] .categories .card-header {
-    background-color: var(--card-header-bg);
-  }
-  html:not([mode]) .categories .list-group-item,
-  html[mode="dark"] .categories .list-group-item {
-    border-left: none;
-    border-right: none;
-    padding-left: 2rem;
-    border-color: var(--categories-border);
-  }
-  html:not([mode]) .categories .list-group-item:last-child,
-  html[mode="dark"] .categories .list-group-item:last-child {
-    border-bottom-color: var(--card-bg);
-  }
-  html:not([mode]) #archives li:nth-child(odd),
-  html[mode="dark"] #archives li:nth-child(odd) {
-    background-image: linear-gradient(
-      to left,
-      #1a1a1e,
-      #27272d,
-      #27272d,
-      #27272d,
-      #1a1a1e
-    );
-  }
-  html:not([mode]) .mode-toggle,
-  html[mode="dark"] .mode-toggle {
-    transform: rotateY(180deg);
-  }
-  html[mode="light"] {
+html[mode="light"]{
     --body-bg: #fafafa;
     --mask-bg: #c1c3c5;
     --main-wrapper-bg: white;
@@ -211,8 +154,5 @@
     --footer-bg-color: #ffffff;
     --footnote-target-bg: lightcyan;
     --footer-link: #424242;
-  }
-  html[mode="light"] .mode-toggle {
-    transform: none;
   }
 }
