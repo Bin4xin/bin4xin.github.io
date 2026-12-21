@@ -37,8 +37,9 @@ layout: index
   </div>
 </main>
 
-<script src="/assets/js/swiper-bundle.min.js"></script>
+<script defer src="/assets/js/swiper-bundle.min.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function(){
 (function(){
   /* ---- Bilingual slide data from front matter ---- */
   var slideData = [
@@ -167,4 +168,5 @@ layout: index
     applyLang(currentLang === 'zh' ? 'en' : 'zh');
   });
 })();
+});
 </script>

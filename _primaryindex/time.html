@@ -5,7 +5,7 @@ permalink: /time
 ---
 
 <link rel="stylesheet" href="/assets/flipclock/flipclock.css">
-<script src="/assets/flipclock/flipclock.js"></script>
+<script defer src="/assets/flipclock/flipclock.js"></script>
 <div class="clock" style="margin-bottom:2em;margin-top:2em;display: flex;
         justify-content: center;
         align-items: center;
@@ -17,6 +17,7 @@ permalink: /time
   - Jquery-return-value-undefined @link { https://stackoverflow.com/questions/13848123/jquery-return-value-undefined }
   -->
 <script>
+document.addEventListener('DOMContentLoaded', function(){
     function setInitialCount() {
         var currentTime = new Date();
         var hours = currentTime.getHours();
@@ -50,4 +51,5 @@ permalink: /time
             clock.reset();
         });
     });
+});
 </script>

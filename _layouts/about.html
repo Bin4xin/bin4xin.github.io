@@ -41,10 +41,14 @@ layout: about-default
 </div>
 <!-- 侧边栏切换按钮 -->
 <button id="sidebar-toggle-btn" class="sidebar-toggle" aria-label="Toggle sidebar">
-	<img class="toggle-logo-img"
-		 src="/assets/img/logo-small.jpg"
-		 srcset="/assets/img/logo-small.png 1x, /assets/img/logo-small@2x.png 2x, /assets/img/logo-small@3x.png 3x, /assets/img/logo-small@4x.png 4x"
-		 alt="Toggle sidebar">
+	<picture>
+		<source type="image/webp" srcset="/assets/img/logo-small.webp 1x, /assets/img/logo-small@2x.webp 2x, /assets/img/logo-small@3x.webp 3x, /assets/img/logo-small@4x.webp 4x">
+		<img class="toggle-logo-img"
+			 src="/assets/img/logo-small.png"
+			 srcset="/assets/img/logo-small.png 1x, /assets/img/logo-small@2x.png 2x, /assets/img/logo-small@3x.png 3x, /assets/img/logo-small@4x.png 4x"
+			 alt="Toggle sidebar"
+			 loading="eager" decoding="async">
+	</picture>
 </button>
 <!--/pages -->
-<script src="{{ "/assets/js/about.js" | prepend: site.baseurl }}"></script>
+<script defer src="{{ "/assets/js/about.js" | prepend: site.baseurl }}"></script>

@@ -86,7 +86,6 @@ Content-Type: text/html
 
 通过Burp Suite抓包，修改请求中的`user_id`参数，可以遍历获取其他用户的个人信息（包括用户名和密码）：
 
-![](/assets/img/post-pic/post-gf-bp.png)
 
 > **漏洞类型**：IDOR（不安全的直接对象引用），通过篡改`user_id`参数可越权访问其他用户数据。
 

@@ -2021,6 +2021,12 @@ csmall {
             url("/assets/img/missing@2x.png") 2x,
             url("/assets/img/missing@3x.png") 3x,
             url("/assets/img/missing@4x.png") 4x);
+    /* 现代浏览器优先 WebP；不支持 type() 的旧浏览器保留上方 PNG image-set */
+    background-image: image-set(
+            url("/assets/img/missing.webp") type("image/webp") 1x,
+            url("/assets/img/missing@2x.webp") type("image/webp") 2x,
+            url("/assets/img/missing@3x.webp") type("image/webp") 3x,
+            url("/assets/img/missing@4x.webp") type("image/webp") 4x);
   }
   @include dark {
     opacity: 1;
@@ -2034,6 +2040,12 @@ csmall {
             url("/assets/img/missing-dark@2x.png") 2x,
             url("/assets/img/missing-dark@3x.png") 3x,
             url("/assets/img/missing-dark@4x.png") 4x);
+    /* 现代浏览器优先 WebP；不支持 type() 的旧浏览器保留上方 PNG image-set */
+    background-image: image-set(
+            url("/assets/img/missing-dark.webp") type("image/webp") 1x,
+            url("/assets/img/missing-dark@2x.webp") type("image/webp") 2x,
+            url("/assets/img/missing-dark@3x.webp") type("image/webp") 3x,
+            url("/assets/img/missing-dark@4x.webp") type("image/webp") 4x);
   }
 }
 

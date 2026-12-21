@@ -8,6 +8,8 @@
 | `PROMPT_pdf_export.md` | 把本系列文章导出为 PDF 并归档打包 | 本系列专用，整段投喂为 system prompt |
 | `PROMPT_pdf_export_generic.md` | **通用** PDF 导出模板（任意站点/任意文档集） | 导出不属于本系列的文档时使用 |
 
+> 另有 `ROADMAP.md`：基于 `_includes/jekyll-optimization.md` 优化矩阵的落地方案、勾选进度与验收记录。
+
 `pdf-export/` 是配套的通用工具集，**与本站版式无关**，可直接用于其他站点：
 
 | 文件 | 用途 |

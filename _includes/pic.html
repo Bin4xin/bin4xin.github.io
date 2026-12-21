@@ -3,19 +3,25 @@
   {% if name == "logo-small" or name == "expand-icon" %}
   {%- for theme in (1..2) reversed -%}
   {%- assign srcset = "" -%}
+  {%- assign srcset_webp = "" -%}
   {%- for size in (1..4) -%}
   {% capture filename %}assets/img/{{include.name}}{% if theme == 2 %}-dark{% endif %}{% if size > 1 %}@{{ size }}x{%endif%}.png{% endcapture %}
+  {% capture webpfilename %}assets/img/{{include.name}}{% if theme == 2 %}-dark{% endif %}{% if size > 1 %}@{{ size }}x{%endif%}.webp{% endcapture %}
   {%- iffileexists {{ filename }} -%}
   {% capture srcset %}{{srcset}}{{filename | prepend: '/' | prepend: site.baseurl }} {{size}}x, {% endcapture %}
+  {%- endiffileexists -%}
+  {%- iffileexists {{ webpfilename }} -%}
+  {% capture srcset_webp %}{{srcset_webp}}{{webpfilename | prepend: '/' | prepend: site.baseurl }} {{size}}x, {% endcapture %}
   {%- endiffileexists -%}
   {%- endfor -%}
 
   {%- assign srcset = srcset | split: ", " | join: ", " -%}
-  {% assign picext = "" %}
-  {% if include.name == "logo-small" %}{% assign picext = "jpg" %}{% else %}{% assign picext = "png" %}{% endif %}
+  {%- assign srcset_webp = srcset_webp | split: ", " | join: ", " -%}
   {% if theme == 1 %}
-  <img src="{{site.baseurl}}/assets/img/{{include.name}}.{{picext}}" srcset="{{srcset}}" />
+  {% if srcset_webp.size > 0 %}<source type="image/webp" srcset="{{ srcset_webp }}" />{% endif %}
+  <img src="{{ site.baseurl }}/assets/img/{{include.name}}.png" srcset="{{srcset}}" alt="{{ include.alt | default: include.name }}" loading="eager" decoding="async" />
   {% elsif srcset.size > 0 %}
+  {% if srcset_webp.size > 0 %}<source type="image/webp" srcset="{{ srcset_webp }}" media="(prefers-color-scheme: dark)" />{% endif %}
   <source srcset="{{ srcset }}" media="(prefers-color-scheme: dark)" />
   {% endif %}
   {%- endfor -%}

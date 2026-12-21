@@ -79,8 +79,9 @@ permalink: /search
 
 </div>
 
-<script src="/assets/js/sjs/simple-jekyll-search.min.js"></script>
+<script defer src="/assets/js/sjs/simple-jekyll-search.min.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function(){
 function getQueryVariable(variable) {
     const query = window.location.search.substring(1);
     const vars = query.split("&");
@@ -390,4 +391,5 @@ function initDecorate(data) {
     });
 })();
 
+});
 </script>

@@ -88,8 +88,9 @@ layout: index
   </footer>
 </div>
 
-<script src="/assets/js/swiper-bundle.min.js"></script>
+<script defer src="/assets/js/swiper-bundle.min.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function(){
 (function(){
 
   /* ── Data from Jekyll ── */
@@ -255,4 +256,5 @@ layout: index
   renderTimeline(initialIdx);
 
 })();
+});
 </script>

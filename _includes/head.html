@@ -11,6 +11,15 @@
     <meta name="google-site-verification" content="{{ site.bin4xin_google_verify }}"/>
 {% endif %}
     <meta name="baidu-site-verification" content="codeva-Bt0LqEvH6L" />
+<!-- 字体预加载：Lato Regular 子集是正文主字体，crossorigin 与字体请求的 CORS 模式一致，避免重复下载；首页/更新日志不使用 Lato，跳过 -->
+{% unless page.layout == 'card-theater' or page.layout == 'changelog-timeline' %}
+<link rel="preload" href="{{ '/assets/fonts/Lato-Regular-subset.woff2' | prepend: site.baseurl }}" as="font" type="font/woff2" crossorigin>
+{% endunless %}
+<!-- 图片/头像域名预连接，缩短正文外链图片的握手时间 -->
+<link rel="preconnect" href="https://image.isisy.com">
+<link rel="dns-prefetch" href="https://image.isisy.com">
+<link rel="preconnect" href="https://avatars.githubusercontent.com">
+<link rel="dns-prefetch" href="https://avatars.githubusercontent.com">
 <link rel="shortcut icon" href="{{ "/assets/img/favicon.png" | prepend: site.baseurl }}">
 <link type="application/atom+xml" rel="alternate" href="{{ "/feed.xml" | prepend: site.baseurl }}" title="{{ site.title }}" />
 
@@ -38,14 +47,10 @@
 <link href="{{ "/assets/css/v4-shims.min.css" | prepend: site.baseurl }}" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="/assets/css/card.css">
 
-<script src="{{ "/assets/js/jquery.min.js" | prepend: site.baseurl }}"></script>
-<!-- #### defer load ####################################################################################-->
-<script src="{{ "/assets/js/jquery_lazyload/1.9.7/jquery.lazyload.min.js" | relative_url }}"></script>
+<!-- 全部外链脚本 defer：按文档顺序在 DOMContentLoaded 前执行，避免阻塞解析 -->
+<script defer src="{{ "/assets/js/jquery.min.js" | prepend: site.baseurl }}"></script>
 <script defer src="{{"/assets/js/pace.min.js" | relative_url}}"></script>
-<!-- #### defer load end ################################################################################-->
-
-<script defer src="{{ "/assets/js/jquery.sticky/1.0.4/jquery.sticky.js" | prepend: site.baseurl }}"></script>
-<script src="{{ "/assets/js/bootstrap.min.js" | prepend: site.baseurl }}"></script>
+<script defer src="{{ "/assets/js/bootstrap.min.js" | prepend: site.baseurl }}"></script>
 
 {% if page.math %}
 <!--mathjax-config scripts. MathJax：仅在含数学公式的页面按需加载 -->
@@ -57,7 +62,7 @@
       }
     });
 </script>
-<script src="{{ "/assets/js/MathJax.js?config=TeX-AMS-MML_HTMLorMML" | prepend: relative_url }}"></script>
+<script defer src="{{ "/assets/js/MathJax.js?config=TeX-AMS-MML_HTMLorMML" | prepend: relative_url }}"></script>
 <!--mathjax-config scripts stop.-->
 {% endif %}
 </head>
