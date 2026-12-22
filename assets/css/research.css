@@ -19,10 +19,14 @@
     box-sizing: border-box;
 }
 
-#help-content img {
-    max-width: 100% !important;
+/* About 正文图片：限制阅读宽度并居中，避免大图撑满整个内容列；点击图片仍可打开 lightbox 查看原图 */
+.about-layout #help-content img {
+    max-width: min(100%, 42rem) !important;
+    max-height: 32rem;
     height: auto !important;
     width: auto;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 #help-content pre {

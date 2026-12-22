@@ -1,7 +1,7 @@
 ---
 layout: about
 category: about
-wrench: 2022-05-12
+wrench: 2026-12-22
 toc: true
 Researchname: CTF - 代码审计向
 permalink: /about/CTF-Code-Audit-WalkThrough/
@@ -11,7 +11,7 @@ desc: 「CTF」
 
 # 零：WEB
 
-### # 0x01 任意文件读取绕过
+## # 0x01 任意文件读取绕过
 
 先看if判断主逻辑，同时满足下列三个条件即可：
 
@@ -118,7 +118,7 @@ file=source.php%3f../../../../../../../../../../../../etc/passwd
     - [XCTF - Warmup Writeup](https://adworld.xctf.org.cn/task/writeup?type=web&id=5442&number=3&grade=1&page=undefined){:target="_blank"}
 
 
-### # 0x02 NaNNaNNaNNaN-Batman：奇妙的js
+## # 0x02 NaNNaNNaNNaN-Batman：奇妙的js
 
 [NaNNaNNaNNaN-Batman附件](https://adworld.xctf.org.cn/media/task/attachments/646ecdf05af7490a85bb5c8ccb96c102.zip){:target="_blank"}文本编辑器打开发现`<script>_='function $()`超文本标签，修改为html后缀，同时修改`eval(_)`为`alert(_)`
 
@@ -152,7 +152,7 @@ function $(){
 
 ![vSJgTNcsjDFGMoz.png]({{site.PicturesLinks_Domain}}/images/2022/02/20/vSJgTNcsjDFGMoz.png)
 
-### # 0x03 php伪协议
+## # 0x03 php伪协议
 
 本题思路：
 
@@ -208,7 +208,7 @@ if (hash("md4", $par3) == hash("md4", $par4))
     
 ![WgMqKXGUmrxoYIv.png]({{site.PicturesLinks_Domain}}/images/2022/02/20/WgMqKXGUmrxoYIv.png)
 
-### # 0x03 卖瓜
+## # 0x03 卖瓜
 
 这道题对于当下的我来说还是比较难，是看了题解才做得出来；究其原因我觉得是由于代码基础太过薄弱的缘故，就拿这道题来说，就算是找到[PHP文档: Integer 整型](https://www.php.net/manual/zh/language.types.integer.php)，下一次遇到这样的题目还是没有办法。
 
@@ -233,7 +233,7 @@ if (hash("md4", $par3) == hash("md4", $par4))
 
 题目描述看完就可以得到方程： `6x + 9y = 20` ；我的第一反应是尝试能否负数来解题；而事实上并不可以:D
 
-![img-No-negativenumbers]()
+> 操作无效：不能放负数个瓜。
 
 实际上，题目解题思路是没有问题的，我们可以看到上面标红的补充说明，因为我们知道上面的方程x和y是没有整数解的，所以基本思路就是通过Int型与Float型的数在PHP中的转换来使的正负相加得到一个固定的数，下面来谈谈这道题；
 
@@ -255,3 +255,53 @@ if (hash("md4", $par3) == hash("md4", $par4))
 ![6qzWEmMROCZ5TiS.png]({{site.PicturesLinks_Domain}}/images/2022/02/20/6qzWEmMROCZ5TiS.png)
 
 > 当从浮点数 float 转换成整数 int 时，将向下取整。
+
+也就是说，`b6` 和 `b9` 最终都会参与整数运算；一旦运算结果超过 `PHP_INT_MAX`（64 位下为 `9223372036854775807`），PHP 就会把它当成 float。float 的尾数只有 53 位，十进制约 15~17 位有效数字，低位会被舍入掉；再从 float 转回 int 时，又可能得到一个完全意想不到的值（包括负数）。
+
+先随便试几个：
+
+- 负数：提示「操作无效：不能放负数个瓜。」，负数这条路直接走不通；
+- `1.5` 个 6 斤：电子秤显示 6 斤，说明数量会先被取整；
+- `18446744073709551615`（`0xFFFFFFFFFFFFFFFF`，64 位全 1）个 6 斤：显示 0 斤；
+- 同样这么多 9 斤：显示 `-9223372036854775808` 斤，也就是 `-0x8000000000000000`。
+
+既然溢出之后可以得到负数，那思路就有了：先称一个很大的负数，再用不会溢出的整数把它加回 20 斤。只要最后一步的结果落在 int 范围内，HQ 看到的就不是浮点数。
+
+实际操作分三步：
+
+1. `b9=1537228672809129301` → 电子秤显示 `-4611686018427387904`；
+2. `b6=768614336404564650` → `-4`；
+3. `b6=4` → `20`。
+
+第一步：
+
+```
+1537228672809129301 * 9 = 13835058055282163709
+```
+
+结果超过 `PHP_INT_MAX`，变成 float。这个值离 `3 * 2^62 = 13835058055282163712` 只差 3，在 double 的精度下被舍入为后者；再按 64 位有符号整数解释：
+
+```
+13835058055282163712 - 2^64 = -4611686018427387904   # -2^62
+```
+
+第二步，`2^62 - 4` 刚好能被 6 整除：
+
+```
+768614336404564650 * 6 = 4611686018427387900 = 2^62 - 4
+-4611686018427387904 + 4611686018427387900 = -4
+```
+
+第三步：
+
+```
+-4 + 4 * 6 = 20
+```
+
+最终 `6x + 9y = 20`，而且结果是 int，顺利拿到 flag。
+
+# 参考
+
+- [2021 USTC Hackergame WriteUp - MiaoTony](https://miaotony.xyz/2021/11/03/CTF_2021Hackergame/)
+- [hackergame2021-writeups](https://github.com/USTC-Hackergame/hackergame2021-writeups)
+- [PHP: Integer 整型](https://www.php.net/manual/zh/language.types.integer.php)
