@@ -7,12 +7,24 @@ layout: about-default
 <div id="help-page">
 	<div class="about-layout">
 		<aside id="sidebar1">
+			<!-- 移动端底部抽屉头部 -->
+			<div class="about-sheet-head">
+				<button type="button" class="about-sheet-grabber" id="about-sheet-grabber" aria-label="关闭文章目录"><span></span></button>
+				<span class="about-sheet-title">文章目录</span>
+				<button type="button" class="about-sheet-close" id="about-sheet-close" aria-label="关闭文章目录">
+					<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+				</button>
+			</div>
 			<div class="sidebar-alert">
 				{% include common-index/index-preset.html level="error" msg="注意: <br>任何形式的未授权访问都是禁止的"%}
 			</div>
 			<nav id="help-nav" aria-label="sidebar navigation">
 				{% include about-nav.html %}
 			</nav>
+			<!-- 桌面端折叠把手 -->
+			<button id="sidebar-handle" class="sidebar-handle" type="button" aria-controls="sidebar1" aria-expanded="true" aria-label="折叠文章目录" title="折叠文章目录">
+				<svg class="sidebar-handle-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.25 2.5 3.75 6l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</button>
 		</aside><!-- side menu end. 左边菜单栏结束-->
 
 		<div class="about-main">
@@ -39,16 +51,11 @@ layout: about-default
 		</div>
 	</div><!--content display end-->
 </div>
-<!-- 侧边栏切换按钮 -->
-<button id="sidebar-toggle-btn" class="sidebar-toggle" aria-label="Toggle sidebar">
-	<picture>
-		<source type="image/webp" srcset="/assets/img/logo-small.webp 1x, /assets/img/logo-small@2x.webp 2x, /assets/img/logo-small@3x.webp 3x, /assets/img/logo-small@4x.webp 4x">
-		<img class="toggle-logo-img"
-			 src="/assets/img/logo-small.png"
-			 srcset="/assets/img/logo-small.png 1x, /assets/img/logo-small@2x.png 2x, /assets/img/logo-small@3x.png 3x, /assets/img/logo-small@4x.png 4x"
-			 alt="Toggle sidebar"
-			 loading="eager" decoding="async">
-	</picture>
+<!-- 移动端文章目录入口与遮罩 -->
+<button id="about-nav-toggle" class="about-nav-toggle" type="button" aria-controls="sidebar1" aria-expanded="false">
+	<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="2.5" cy="4" r="1" fill="currentColor"/><circle cx="2.5" cy="8" r="1" fill="currentColor"/><circle cx="2.5" cy="12" r="1" fill="currentColor"/></svg>
+	<span>目录</span>
 </button>
+<div id="about-sidebar-overlay" class="about-sidebar-overlay" aria-hidden="true"></div>
 <!--/pages -->
 <script defer src="{{ "/assets/js/about.js" | prepend: site.baseurl }}"></script>

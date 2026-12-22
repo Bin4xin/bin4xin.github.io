@@ -7,6 +7,8 @@
       --ftr-text-hover: #0969da;
       --ftr-tertiary-bg: rgba(0, 0, 0, 0.02);
       --ftr-tertiary-text: #8b949e;
+      --ftr-version-bg: #7b2fbe;
+      --ftr-version-fg: #ffffff;
     }
   
     @media (prefers-color-scheme: dark) {
@@ -17,6 +19,8 @@
         --ftr-text-hover: #58a6ff;
         --ftr-tertiary-bg: rgba(0, 0, 0, 0.2);
         --ftr-tertiary-text: #6e7681;
+        --ftr-version-bg: #bf5af2;
+        --ftr-version-fg: #ffffff;
       }
     }
   
@@ -27,6 +31,8 @@
       --ftr-text-hover: #58a6ff;
       --ftr-tertiary-bg: rgba(0, 0, 0, 0.2);
       --ftr-tertiary-text: #6e7681;
+      --ftr-version-bg: #bf5af2;
+      --ftr-version-fg: #ffffff;
     }
   
     #footerwrap {
@@ -112,6 +118,33 @@
     .ftr-nav-list a:hover {
       color: var(--ftr-text-hover);
     }
+
+    .ftr-nav-list .ftr-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px 3px 8px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ftr-version-bg);
+      color: var(--ftr-version-fg);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 3px rgba(0, 0, 0, 0.16);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #footerwrap .ftr-nav-list .ftr-version i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      font-size: 0.62rem;
+      line-height: 1;
+      opacity: 0.95;
+    }
   
     @media (max-width: 640px) {
       .ftr-container {
@@ -156,6 +189,11 @@
           {% if site.brand %}
           <li>
             <span>{{ site.brand }}</span>
+          </li>
+          {% endif %}
+          {% if site.web_version %}
+          <li>
+            <span class="ftr-version" title="站点版本"><i class="fas fa-code-branch" aria-hidden="true"></i>{{ site.web_version }}</span>
           </li>
           {% endif %}
         </ul>

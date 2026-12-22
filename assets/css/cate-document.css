@@ -2492,64 +2492,70 @@ csmall a {
     display: none;
   }
 }
-/* ── 侧边栏折叠把手 ── */
+/* ── 侧边栏折叠把手（与 about 页 .sidebar-handle 保持一致） ── */
 .doc-sidebar {
+  overflow: visible;
   transition: width .28s ease, min-width .28s ease,
               padding .28s ease, margin .28s ease,
+              transform .3s ease,
               border-color .2s ease, box-shadow .2s ease;
 }
 
-.doc-sidebar.is-handle-hot {
-  border-right-color: var(--doc-accent) !important;
-  box-shadow: inset -1px 0 0 var(--doc-accent),
-              0 0 16px rgba(191, 90, 242, .18);
-}
-
-/* 右侧把手 */
 .doc-sidebar .doc-nav-handle {
+  --handle-w: 18px;
   position: absolute;
-  top: 0;
+  top: 50%;
   right: 0;
-  bottom: 0;
-  width: 10px;
-  display: flex;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: var(--handle-w);
+  height: 64px;
+  padding: 0;
+  border: 1px solid var(--doc-border);
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: var(--doc-surface);
+  background: color-mix(in srgb, var(--doc-surface) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: -2px 0 10px var(--doc-shadow);
+  color: var(--doc-muted);
   cursor: pointer;
-  z-index: 20;
+  transition:
+    width .25s cubic-bezier(.32, .72, 0, 1),
+    right .3s cubic-bezier(.32, .72, 0, 1),
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    border-radius .3s ease,
+    box-shadow .2s ease;
 }
 
-.doc-sidebar .doc-nav-handle .doc-nav-handle-bar {
-  width: 2px;
-  height: 48px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, .12);
-  transition: background .2s ease, height .2s ease, box-shadow .2s ease;
-}
-
-.doc-sidebar .doc-nav-handle:hover .doc-nav-handle-bar,
-.doc-sidebar .doc-nav-handle.is-hot .doc-nav-handle-bar,
-.doc-sidebar.is-handle-hot .doc-nav-handle .doc-nav-handle-bar {
-  background: var(--doc-accent);
-  height: 72px;
-  box-shadow: 0 0 12px rgba(191, 90, 242, .6);
-}
-
-.doc-sidebar .doc-nav-handle .doc-nav-handle-icon {
-  position: absolute;
-  right: 2px;
-  font-size: 10px;
-  color: rgba(255, 255, 255, .25);
-  opacity: 0;
-  transition: opacity .2s ease, color .2s ease, transform .28s ease;
-  pointer-events: none;
-}
-
-.doc-sidebar .doc-nav-handle:hover .doc-nav-handle-icon,
-.doc-sidebar .doc-nav-handle.is-hot .doc-nav-handle-icon,
-.doc-sidebar.is-handle-hot .doc-nav-handle .doc-nav-handle-icon {
-  opacity: 1;
+.doc-sidebar .doc-nav-handle:hover {
+  --handle-w: 24px;
+  background: var(--doc-surface);
+  border-color: var(--doc-accent-border);
   color: var(--doc-accent);
+  box-shadow: -2px 0 16px var(--doc-shadow);
+}
+
+.doc-sidebar .doc-nav-handle:active {
+  --handle-w: 20px;
+}
+
+.doc-sidebar .doc-nav-handle:focus-visible {
+  outline: 2px solid var(--doc-accent);
+  outline-offset: 2px;
+}
+
+.doc-nav-handle-chevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  transition: transform .3s cubic-bezier(.32, .72, 0, 1);
 }
 
 /* 折叠状态 */
@@ -2569,22 +2575,21 @@ csmall a {
 }
 
 .doc-sidebar.is-collapsed .doc-nav-handle {
-  right: -14px;
-  width: 14px;
-  background: var(--doc-surface);
-  border: 1px solid var(--doc-border);
-  border-radius: 0 8px 8px 0;
+  right: calc(-1 * var(--handle-w));
+  border-right: 1px solid var(--doc-border);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
 }
 
-.doc-sidebar.is-collapsed .doc-nav-handle .doc-nav-handle-bar {
-  background: var(--doc-accent);
-  height: 40px;
-}
-
-.doc-sidebar.is-collapsed .doc-nav-handle .doc-nav-handle-icon {
-  opacity: 1;
-  color: var(--doc-accent);
+.doc-sidebar.is-collapsed .doc-nav-handle-chevron {
   transform: rotate(180deg);
+}
+
+/* 移动端由 .doc-mobile-toggle 负责开合，不显示边缘把手 */
+@media (max-width: 900px) {
+  .doc-sidebar .doc-nav-handle {
+    display: none;
+  }
 }
 
 /* 折叠后：内容列在整屏内重新居中，宽度由 --doc-col 决定 */

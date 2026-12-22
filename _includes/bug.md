@@ -34,8 +34,8 @@ Access to fetch at 'https://github.com/Bin4xin/main/_posts/about/2025-02-01-get-
 
 ### 下一步
 - [ ] About 页面体验优化
-    - [ ] `about.js` 侧边栏折叠/展开平滑动画优化
-    - [ ] 移动端 sidebar-toggle-btn 自动隐藏逻辑
+    - [x] `about.js` 侧边栏折叠/展开平滑动画优化（Apple 风格边缘把手 + 网格列过渡）
+    - [x] 移动端文章目录入口（底部抽屉，替代 sidebar-toggle-btn）
     - [ ] `about-nav.html` 当前文章高亮样式加深
 - [ ] TOC 侧边栏增强
     - [ ] TOC 滚动时自动跟踪当前标题（active 高亮跟随）

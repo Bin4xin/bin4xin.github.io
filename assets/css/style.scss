@@ -3979,6 +3979,20 @@ html:not(:has(.doc-wrapper)) {
       border-color: rgba(0, 0, 0, .1);
       color: rgba(0, 0, 0, .5);
     }
+    [data-theme="light"] .sentinel-nav-toggle:hover {
+      background: rgba(0, 0, 0, .04);
+      color: #000;
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme]) .sentinel-nav-toggle {
+        border-color: rgba(0, 0, 0, .1);
+        color: rgba(0, 0, 0, .5);
+      }
+      :root:not([data-theme]) .sentinel-nav-toggle:hover {
+        background: rgba(0, 0, 0, .04);
+        color: #000;
+      }
+    }
     .sentinel-nav-list-wrap {
       width: 100%;
       max-height: 0;
