@@ -16,6 +16,11 @@
 
 | 日期 | 变更内容 | 备注 |
 |:---|:---|:---|
+| 2026/12/22 | fix: 修复白天模式下导航汉堡按钮不可见：补齐 prefers-color-scheme: light 下的图标、边框与 hover 配色 | [style.scss](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss) |
+| 2026/12/22 | feat: About 侧边栏折叠按钮改为 Apple 风格毛玻璃边缘把手；移动端新增文章目录底部抽屉，移除旧 sidebar-toggle-btn | [about.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_layouts/about.html) |
+| 2026/12/22 | fix: Document 侧边栏折叠把手与 About 统一（毛玻璃胶囊 + chevron + aria 状态），目录滚动时把手保持固定 | [doc-nav.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/common-index/doc-nav.html) |
+| 2026/12/22 | fix: 页脚站点版本改为实心紫色胶囊并随明暗主题切换（白天深紫 / 夜间亮紫），图标与文字同色 | [footer.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/footer.html) |
+| 2026/12/22 | WEB 版本更新到 4.0.1 | [_config.yml](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L9) |
 | 2026/12/16 | 🎉🎉 WEB大版本更新到4.0.0 🎉🎉 | [_config.yml](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L9) |
 | 2026/12/16 | feat: /search 热门搜索改为卡片：图标 + 标签名 + 文章数，删除「热门搜索」字样；桌面 4 列 / 移动 2 列，搜索时自动收起 | [search.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_primaryindex/search.html) |
 | 2026/12/16 | feat: /search 版式重排：内容组在导航与底栏之间居中、卡片与搜索框同宽、页脚改为底栏（语言切换 + 链接） | [style.scss](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss) |
