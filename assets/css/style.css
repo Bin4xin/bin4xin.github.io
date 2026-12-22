@@ -1200,9 +1200,9 @@ a:hover,a:focus{
   flex-direction: column;
   overflow: visible;
   background: var(--color-canvas-default, #fff);
-  height: 100vh;
+  height: calc(100vh - 53px);
   position: sticky;
-  top: 0;
+  top: 53px;
   z-index: 10;
   flex-shrink: 0;
   border-right: 1px solid #d0d7de; }
@@ -1211,7 +1211,40 @@ a:hover,a:focus{
       border-right-color: #30363d; }
 }
 .sidebar-alert{
-  padding: 20px 0 8px; }
+  padding: 16px 12px 6px; }
+.sidebar-alert .gh-banner{
+  margin: 0;
+  padding: 9px 11px;
+  gap: 8px;
+  align-items: flex-start;
+  border-radius: 10px;
+  box-shadow: none; }
+.sidebar-alert .gh-banner.error{
+  --banner-bg: #fff6f5;
+  --banner-border: rgba(207, 34, 46, 0.14);
+  --banner-icon-color: #cf222e;
+  --banner-text: #57606a;
+  background-color: var(--banner-bg);
+  border-color: var(--banner-border); }
+.sidebar-alert .banner-icon{
+  margin-top: 2px; }
+.sidebar-alert .banner-icon svg{
+  width: 13px;
+  height: 13px; }
+.sidebar-alert .banner-content{
+  font-size: 12px;
+  line-height: 1.55; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sidebar-alert .gh-banner.error{
+    --banner-bg: rgba(248, 81, 73, 0.08);
+    --banner-border: rgba(248, 81, 73, 0.22);
+    --banner-icon-color: #f85149;
+    --banner-text: #b1bac4; }
+}
+[data-theme="dark"] .sidebar-alert .gh-banner.error{
+  --banner-bg: rgba(248, 81, 73, 0.08);
+  --banner-border: rgba(248, 81, 73, 0.22);
+  --banner-icon-color: #f85149;
+  --banner-text: #b1bac4; }
 #sidebar1.collapsed{
   width: 1px !important;
   min-width: 1px !important;
@@ -1225,7 +1258,8 @@ a:hover,a:focus{
   flex: 1 1 auto;
   min-height: 0;
   padding: 8px 0;
-  overflow-y: auto; }
+  overflow-y: auto;
+  overscroll-behavior: contain; }
 #help-nav::-webkit-scrollbar{
   width: 4px; }
 #help-nav::-webkit-scrollbar-thumb{
@@ -1332,7 +1366,7 @@ details[open] > summary::after{
       background: rgba(136, 154, 175, 0.15); }
 }
 #help-nav .nav-item.active > .nav-link,#help-nav .nav > li.active > a{
-  color: var(--theme-main-color);
+  color: var(--color-primary);
   font-weight: 500;
   border-left-color: #0969da;
   background: rgba(208, 215, 222, 0.32); }
