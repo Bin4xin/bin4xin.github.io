@@ -1,6 +1,6 @@
 
 <a href="https://bin4xin.github.io/">
-  <img src="./assets/img/readme-banner.svg" width="100%" alt="Bin4xin — Security Researcher, Incident Response, Builder, Sentinel" />
+  <img src="./assets/img/readme-banner2.png" width="100%" alt="Bin4xin — Security Researcher, Incident Response, Builder, Sentinel" />
 </a>
 
 <br>
