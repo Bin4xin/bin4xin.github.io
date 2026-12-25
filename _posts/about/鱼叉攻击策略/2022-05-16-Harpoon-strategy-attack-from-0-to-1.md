@@ -21,9 +21,9 @@ description: 鱼叉攻击策略 | 邮件网关的选择 | 信息搜集确定鱼�
 
 ### 载荷/Cobalt Stike
 
-- [Cobalt Stike备忘录 I: COBALT STIKE服务器搭建历程](/about/Cobalt-Stike-Server-build-walkthrough/)
+- [Cobalt Stike备忘录 I: COBALT STIKE服务器搭建历程](/about/Cobalt-Strike-Server-build-walkthrough/)
 - [Cobalt Stike备忘录 II: COBALT STIKE服务器隐藏真实IP](/about/Cobalt-Stike-hidden-true-ip/)
-- [CS上线木马免杀入门](/about/Cobalt-Stike-beacon-bypass-walkthrough/)
+- [CS上线木马免杀入门](/about/Cobalt-Strike-beacon-bypass-walkthrough/)
 
 这一部分是我们邮件中的payload/载荷，钓鱼邮件不管是发送附件上线还是钓鱼网站，我们总要对输出的"产品"接近完善，不管哪一类，都需要一个好的文案来让目标点击或者下载。
 

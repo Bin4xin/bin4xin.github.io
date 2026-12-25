@@ -16,7 +16,7 @@ desc: 「poseidon3」
 | 字段 | 内容 |
 |------|------|
 | **报告编号** | VULN-OMS-2026-002 |
-| **漏洞等级** | <span style="color:#cf222e;font-weight:bold">🔴 高危</span> |
+| **漏洞等级** | <span class="sev sev-high sev-bold">🔴 高危</span> |
 | **漏洞类型** | 未授权文件上传 (Unrestricted File Upload) |
 | **目标系统** | example-poseidon3.*****.com (Poseidon3企业应用平台) |
 | **发现日期** | 2026-07-07 |
@@ -67,8 +67,8 @@ prServer.post("/dispatch/apprReportDoor/fileUpload", params);
 {: .table}
 | 接口 | 服务 | ECAS保护 | 应用层认证 |
 |------|------|----------|-----------|
-| uploadFile | po-server | <span style="color:#cf222e">❌</span> | <span style="color:#cf222e">❌</span> |
-| fileUpload | pr-server | <span style="color:#cf222e">❌</span> | <span style="color:#cf222e">❌</span> |
+| uploadFile | po-server | <span class="sev sev-high">❌</span> | <span class="sev sev-high">❌</span> |
+| fileUpload | pr-server | <span class="sev sev-high">❌</span> | <span class="sev sev-high">❌</span> |
 
 两个服务均未被CAS SSO保护，且接口层面无独立认证机制。
 
@@ -183,10 +183,10 @@ curl -sk -X POST \
 {: .table}
 | 维度 | 影响 |
 |------|------|
-| **机密性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — RCE可读取服务器任意文件 |
-| **完整性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — RCE可修改服务器任意文件 |
-| **可用性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — RCE可删除数据或停止服务 |
-| **业务影响** | <span style="color:#cf222e;font-weight:bold">🔴 严重</span> — 可能导致整个服务器被控制 |
+| **机密性** | <span class="sev sev-high sev-bold">🔴 高</span> — RCE可读取服务器任意文件 |
+| **完整性** | <span class="sev sev-high sev-bold">🔴 高</span> — RCE可修改服务器任意文件 |
+| **可用性** | <span class="sev sev-high sev-bold">🔴 高</span> — RCE可删除数据或停止服务 |
+| **业务影响** | <span class="sev sev-high sev-bold">🔴 严重</span> — 可能导致整个服务器被控制 |
 
 **CVSS 3.1 评估：**
 
@@ -198,7 +198,7 @@ curl -sk -X POST \
 | Privileges Required | None | 无需认证 |
 | User Interaction | None | 无需用户参与 |
 | Scope | Changed | 可影响后端服务器 |
-| **基础分** | **<span style="color:#cf222e;font-weight:bold">9.8</span>** | **<span style="color:#cf222e;font-weight:bold">Critical</span>** |
+| **基础分** | **<span class="sev sev-high sev-bold">9.8</span>** | **<span class="sev sev-high sev-bold">Critical</span>** |
 
 ---
 

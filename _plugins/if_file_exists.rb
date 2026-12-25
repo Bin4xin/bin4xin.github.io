@@ -11,8 +11,10 @@ module Liquid
 
     def locate_include_file(context, file)
       site_source = context.registers[:site].config['source']
-      file_path = site_source + '/' + file
-      return File.exist?(file_path.strip!)
+      file_path = site_source + '/' + file.to_s
+      # 注意：必须用非 bang 的 strip。String#strip! 在没有首尾空白时返回 nil，
+      # File.exist?(nil) 会抛 TypeError 直接崩掉整站构建（标签写法稍变即触发）。
+      return File.exist?(file_path.strip)
     end
 
     def tag_includes_dirs(context)

@@ -11,7 +11,7 @@ layout: default
             <p><csmall>{% include article-YMH-note.html %}</csmall></p>
             {% include wrench-inject.html %}
             {% if page.poster %}
-            <img class="img-responsive event-poster" src="{%if page.poster contains 'http:' or page.poster contains 'https:'%}{{page.poster}}{%else%}{{"/assets/img/daily/"|prepend: site.baseurl}}{{page.poster}}{%endif%}" />
+            <img class="img-responsive event-poster" alt="{{ page.poster_alt | default: page.title | escape }}" src="{%if page.poster contains 'http:' or page.poster contains 'https:'%}{{page.poster}}{%else%}{{"/assets/img/daily/"|prepend: site.baseurl}}{{page.poster}}{%endif%}" />
             {% endif %}
             <div class="post-content">
                 {{ content }}

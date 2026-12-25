@@ -5,8 +5,10 @@
       --ftr-border: rgba(0, 0, 0, 0.08);
       --ftr-text: #656d76;
       --ftr-text-hover: #0969da;
+      --ftr-link: #0860a8;
+      --ftr-link-hover: #0550ae;
       --ftr-tertiary-bg: rgba(0, 0, 0, 0.02);
-      --ftr-tertiary-text: #8b949e;
+      --ftr-tertiary-text: #57606a;
       --ftr-version-bg: #7b2fbe;
       --ftr-version-fg: #ffffff;
     }
@@ -17,10 +19,12 @@
         --ftr-border: rgba(255, 255, 255, 0.08);
         --ftr-text: #8b949e;
         --ftr-text-hover: #58a6ff;
+        --ftr-link: #ffffff;
+        --ftr-link-hover: #79c0ff;
         --ftr-tertiary-bg: rgba(0, 0, 0, 0.2);
-        --ftr-tertiary-text: #6e7681;
+        --ftr-tertiary-text: #8b949e;
         --ftr-version-bg: #bf5af2;
-        --ftr-version-fg: #ffffff;
+        --ftr-version-fg: #150a19;
       }
     }
   
@@ -29,10 +33,12 @@
       --ftr-border: rgba(255, 255, 255, 0.08);
       --ftr-text: #8b949e;
       --ftr-text-hover: #58a6ff;
+      --ftr-link: #ffffff;
+      --ftr-link-hover: #79c0ff;
       --ftr-tertiary-bg: rgba(0, 0, 0, 0.2);
-      --ftr-tertiary-text: #6e7681;
+      --ftr-tertiary-text: #8b949e;
       --ftr-version-bg: #bf5af2;
-      --ftr-version-fg: #ffffff;
+      --ftr-version-fg: #150a19;
     }
   
     #footerwrap {
@@ -44,6 +50,15 @@
       color: var(--ftr-text);
       font-size: 0.875rem;
       transition: all 0.25s ease;
+    }
+  
+    #footerwrap a {
+      color: var(--ftr-link);
+    }
+  
+    #footerwrap a:hover,
+    #footerwrap a:focus {
+      color: var(--ftr-link-hover);
     }
   
     .ftr-container {
@@ -166,7 +181,7 @@
     }
   </style>
   
-  <div id="footerwrap" class="hidden-print">
+  <footer id="footerwrap" class="hidden-print">
     <div class="ftr-container">
       <!-- 主链接与内容展示区 -->
       <div class="ftr-main-row">
@@ -199,5 +214,5 @@
         </ul>
       </div>
     </div>
-  </div>
+  </footer>
   <!-- footer style & markup end -->

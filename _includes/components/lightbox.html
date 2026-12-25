@@ -1,16 +1,21 @@
 
 <!-- Lightbox DOM -->
-<div class="lb-overlay" id="lb-overlay">
-<button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button>
-<button class="lb-arrow lb-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></button>
-<button class="lb-arrow lb-next" id="lb-next"><i class="fas fa-chevron-right"></i></button>
+{% comment %}
+  语义：overlay 是一个 modal dialog —— role="dialog" + aria-modal="true" + 可访问名称；
+  关闭态用 inert + aria-hidden 双保险（CSS 只用 opacity/visibility 隐藏，按钮仍可能被 Tab 到）。
+  类名 / id 全部保持原样：assets/css/style.scss 的 .lb-* 规则与本文件内的 JS 钩子都依赖它们。
+{% endcomment %}
+<div class="lb-overlay" id="lb-overlay" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true" inert>
+<button type="button" class="lb-close" id="lb-close" aria-label="关闭图片预览"><i class="fas fa-times" aria-hidden="true"></i></button>
+<button type="button" class="lb-arrow lb-prev" id="lb-prev" aria-label="上一张图片"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+<button type="button" class="lb-arrow lb-next" id="lb-next" aria-label="下一张图片"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
 <img class="lb-img" id="lb-img" src="" alt="" draggable="false">
-<span class="lb-counter" id="lb-counter"></span>
+<span class="lb-counter" id="lb-counter" role="status" aria-live="polite" aria-atomic="true"></span>
 <div class="lb-zoom">
-    <button class="lb-zoom-btn" id="lb-zoom-out"><i class="fas fa-minus"></i></button>
+    <button type="button" class="lb-zoom-btn" id="lb-zoom-out" aria-label="缩小"><i class="fas fa-minus" aria-hidden="true"></i></button>
     <span class="lb-zoom-level" id="lb-zoom-level">100%</span>
-    <button class="lb-zoom-btn" id="lb-zoom-in"><i class="fas fa-plus"></i></button>
-    <button class="lb-zoom-btn" id="lb-zoom-reset"><i class="fas fa-expand"></i></button>
+    <button type="button" class="lb-zoom-btn" id="lb-zoom-in" aria-label="放大"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    <button type="button" class="lb-zoom-btn" id="lb-zoom-reset" aria-label="重置缩放"><i class="fas fa-expand" aria-hidden="true"></i></button>
 </div>
 </div>
 
@@ -32,6 +37,26 @@ var idx    = 0;
 var scale  = 1;
 var posX   = 0;
 var posY   = 0;
+/* 打开前的焦点归属，关闭时归还 */
+var lastTrigger = null;
+
+// ── 让一张图片可键盘触发（Enter / 空格），并给出「可点击」的可访问名称 ──
+function makeActivatable(im){
+    if(!im) return;
+    /* 图片已经在链接/按钮里就不再套交互语义，避免嵌套可交互元素 */
+    if(!im.closest('a, button, [role="button"]') && !im.hasAttribute('tabindex')){
+        im.setAttribute('role', 'button');
+        im.setAttribute('tabindex', '0');
+        var alt = im.getAttribute('alt') || '';
+        im.setAttribute('aria-label', (alt ? alt + '（放大查看）' : '放大查看图片'));
+    }
+    im.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32){
+            e.preventDefault();
+            openAt(im);
+        }
+    });
+}
 
 // ── Collect all clickable images (with src dedup) ──
   function collectImages(){
@@ -51,6 +76,7 @@ var posY   = 0;
         seen[key] = true;
 
         images.push(im);
+        makeActivatable(im);
         im.addEventListener('click', function(e){
           e.preventDefault();
           openAt(im);
@@ -62,6 +88,7 @@ var posY   = 0;
     document.querySelectorAll('img.lb-clickable').forEach(function(im){
       if(images.indexOf(im) === -1){
         images.push(im);
+        makeActivatable(im);
         im.addEventListener('click', function(e){
           e.preventDefault();
           openAt(im);
@@ -72,11 +99,19 @@ var posY   = 0;
 
 // ── Open at specific image ──
 function openAt(targetImg){
+    /* 记录触发点：优先用真实焦点，其次用被点击/激活的那张图 */
+    lastTrigger = (document.activeElement && document.activeElement !== document.body)
+        ? document.activeElement
+        : targetImg;
     idx = images.indexOf(targetImg);
     if(idx === -1) idx = 0;
     showImage();
     overlay.classList.add('is-active');
+    overlay.removeAttribute('inert');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    /* 焦点移进对话框：关闭按钮是第一个可聚焦元素 */
+    if(btnClose) btnClose.focus();
 }
 
 // ── Show image at current index ──
@@ -94,8 +129,15 @@ function showImage(){
 // ── Close ──
 function close(){
     overlay.classList.remove('is-active');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('inert', '');
     document.body.style.overflow = '';
     resetZoom();
+    /* 焦点归还给触发元素（可能已被重绘，校验仍在文档中） */
+    if(lastTrigger && document.contains(lastTrigger) && typeof lastTrigger.focus === 'function'){
+        lastTrigger.focus();
+    }
+    lastTrigger = null;
 }
 
 // ── Navigate ──
@@ -205,6 +247,14 @@ img.addEventListener('touchend', function(e){
     }
 }, { passive: true });
 
+// ── 焦点陷阱：modal 打开时 Tab 只在对话框内循环 ──
+function focusables(){
+    return Array.prototype.filter.call(
+        overlay.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'),
+        function(el){ return el.getClientRects().length > 0; }
+    );
+}
+
 // ── Keyboard ──
 document.addEventListener('keydown', function(e){
     if(!overlay.classList.contains('is-active')) return;
@@ -215,6 +265,18 @@ document.addEventListener('keydown', function(e){
     case '+': case '=': zoomTo(scale + 0.2); break;
     case '-': zoomTo(scale - 0.2); break;
     case '0': resetZoom(); break;
+    case 'Tab':
+        var f = focusables();
+        if(!f.length) break;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){
+            e.preventDefault();
+            last.focus();
+        } else if(!e.shiftKey && document.activeElement === last){
+            e.preventDefault();
+            first.focus();
+        }
+        break;
     }
 });
 

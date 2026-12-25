@@ -100,26 +100,7 @@ function printpage() {
     window.document.body.innerHTML = oldStr;
 }
 /**
- * Load Pages Ajax FUNC
- * @param research-content
- * - @printpage func() 代码引用申明/code reference declaration:
- * - {@link https://blog.csdn.net/qq_40910746/article/details/86597083}
- **/
-function loadPage(url) {
-    $.ajax({
-        type: "GET",
-        url: url,
-        async: true,
-        dataType: "html",
-        contentType: 'application/x-www-form-urlencoded; charset=utf-8',
-        success: function (html) {
-            $('#research-content').html(html);
-        }
-    });
-}
-/**
  * get scroll FUNC
- * - @param <divs> -> document.body.APIs
  * - @printpage scroll() 代码引用申明/code reference declaration:
  * - { @link replace: https://blog.csdn.net/u010393758/article/details/52888974 }
  * - { @link getScroll API: https://www.jianshu.com/p/cd5ba22a416d }
@@ -145,12 +126,15 @@ function scroll() {
     }
 }
 window.onscroll = function() {
-    if (scroll().top > 280) {
-        $("divs").removeClass("opacity-0");
-        $("divs").addClass("opacity-100");
-    }
-    else {
-        $("divs").removeClass("opacity-100");
-        $("divs").addClass("opacity-0");
+    var wrap = document.querySelector(".to-top-wrap");
+    if (!wrap) return;
+    var show = scroll().top > 280;
+    wrap.classList.toggle("opacity-0", !show);
+    wrap.classList.toggle("opacity-100", show);
+    /* 隐藏态必须移出焦点顺序，否则 opacity:0 的按钮仍能被 Tab 聚焦 */
+    if (show) {
+        wrap.removeAttribute("inert");
+    } else {
+        wrap.setAttribute("inert", "");
     }
 }

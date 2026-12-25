@@ -159,7 +159,7 @@ p {
 }
 
 .ctitle a:hover {
-    color: var(--color-link, #088acb);
+    color: var(--color-link, #0969da);
 }
 
 /* Post meta row (author, time) */
@@ -315,7 +315,7 @@ a {
     margin: 0;
     text-decoration: none;
     -webkit-transition: background-color .4s linear, color .4s linear, border-color .4s linear;
-    -moz-transition: background-color .4s linear, color .4s linea, border-color .4s linearr;
+    -moz-transition: background-color .4s linear, color .4s linear, border-color .4s linear;
     -o-transition: background-color .4s linear, color .4s linear, border-color .4s linear;
     -ms-transition: background-color .4s linear, color .4s linear, border-color .4s linear;
     transition: background-color .4s linear, color .4s linear, border-color .4s linear;
@@ -323,7 +323,10 @@ a {
 
 a:hover, a:focus {
     text-decoration: none;
-    color:$color_link_hover;
+    color:$color_link_hover_light;
+    @include dark{
+      color:$color_link_hover;
+    }
 }
 
 ion-icon { 
@@ -667,6 +670,7 @@ $chevron-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 	border-left-color: #0969da;
 	background: rgba(208, 215, 222, 0.32);
 	@include dark{
+		color: #d8aff6;
 		border-left-color: #58a6ff;
 		background: rgba(136, 154, 175, 0.15);
 	}
@@ -1068,10 +1072,24 @@ body.about-sheet-open {
     }
 
     .about-main #help-content {
-        overflow-x: hidden;
+        overflow-x: auto;
         overflow-y: visible;
         width: 100%;
         padding: 0 8px;
+    }
+
+    /* 窄屏表格：改为块级滚动容器 + 允许长词换行，避免整表被裁切
+       （375px 实测 331px 内容被 overflow-x:hidden 吃掉）或撑出页面级横向滚动 */
+    .about-main #help-content .table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .about-main #help-content .table td,
+    .about-main #help-content .table th {
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
 
     .toc-sidebar {
@@ -1095,9 +1113,6 @@ body.about-sheet-open {
     padding: 0;
     // border-left: 1px solid #d0d7de;
     margin-left: 1.5rem;
-    @include dark{
-        border-left-color: #30363d;
-    }
 }
 
 @media (max-width: 991px) {
@@ -1284,10 +1299,10 @@ body.about-sheet-open {
 .toc-category-count {
     display: block;
     font-size: 0.6875rem;
-    color: #8b949e;
+    color: #57606a;
     margin-bottom: 6px;
     @include dark {
-        color: #6e7681;
+        color: #8b949e;
     }
 }
 
@@ -1329,6 +1344,7 @@ body.about-sheet-open {
     font-weight: 500;
     @include dark {
         background: rgba(136, 154, 175, 0.15);
+        color: #e6edf3;
     }
 }
 
@@ -1346,7 +1362,7 @@ body.about-sheet-open {
     flex-shrink: 0;
     @include dark {
         background: rgba(136, 154, 175, 0.2);
-        color: #8b949e;
+        color: #e6edf3;
     }
 }
 
@@ -1724,7 +1740,7 @@ body.about-sheet-open {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    color: #57606a !important;
+    color: var(--ymh-author-color, #57606a) !important;
     text-decoration: none !important;
     font-weight: 500;
     font-size: 0.75rem;
@@ -1732,7 +1748,7 @@ body.about-sheet-open {
     border-radius: 4px;
     transition: all 0.15s ease;
     @include dark {
-        color: #8b949e !important;
+        color: var(--ymh-author-color, #8b949e) !important;
     }
 }
 
@@ -1753,14 +1769,14 @@ body.about-sheet-open {
     height: 18px;
     border-radius: 50%;
     background: rgba(208, 215, 222, 0.4);
-    color: #57606a;
+    color: var(--ymh-avatar-color, #57606a);
     font-size: 0.625rem;
     font-weight: 700;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
     flex-shrink: 0;
     @include dark {
         background: rgba(136, 154, 175, 0.2);
-        color: #8b949e;
+        color: var(--ymh-avatar-color, #e6edf3);
     }
 }
 
@@ -1768,11 +1784,11 @@ body.about-sheet-open {
     display: inline-flex;
     align-items: center;
     font-size: 0.6875rem;
-    color: #8b949e;
+    color: var(--ymh-time-color, #57606a);
     font-weight: 400;
     letter-spacing: 0.02em;
     @include dark {
-        color: #6e7681;
+        color: var(--ymh-time-color, #8b949e);
     }
 }
 
@@ -1783,8 +1799,13 @@ body.about-sheet-open {
     border-left-color: rgba(255, 255, 255, 0.2);
 }
 
-.about-top-banner .ymh-author-link {
-    color: rgba(255, 255, 255, 0.9) !important;
+/* banner 内的作者/时间/头像颜色走变量：@include dark 生成的
+   `:root:not([data-theme="light"]) .ymh-time-badge` 特异性更高，会把白字压掉
+   （暗色下实测 2.75~2.87），用变量继承绕开特异性竞争。 */
+.about-top-banner {
+    --ymh-author-color: rgba(255, 255, 255, 0.92);
+    --ymh-avatar-color: #ffffff;
+    --ymh-time-color: rgba(255, 255, 255, 0.88);
 }
 
 .about-top-banner .ymh-author-link:hover {
@@ -1794,11 +1815,6 @@ body.about-sheet-open {
 
 .about-top-banner .ymh-author-avatar {
     background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-}
-
-.about-top-banner .ymh-time-badge {
-    color: rgba(255, 255, 255, 0.55);
 }
 
 .about-top-banner {
@@ -1821,7 +1837,7 @@ body.about-sheet-open {
     font-size: 0.8125rem;
     line-height: 1.5;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .breadcrumb-link {
@@ -1840,7 +1856,7 @@ body.about-sheet-open {
 }
 
 .breadcrumb-sep {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.85);
     margin: 0 2px;
     font-weight: 300;
     font-size: 0.875rem;
@@ -1912,11 +1928,6 @@ body.about-sheet-open {
 
     h1, h2, h3, h4, h5, h6 {
         page-break-after: avoid;
-    }
-
-    /* Show print button hint as nothing */
-    .post-print {
-        display: none !important;
     }
 }
 

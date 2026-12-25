@@ -46,7 +46,7 @@ FRIDA 脚本系列（一）入门篇：在安卓`8.1`上 dump 蓝牙接口和实
 
 `frida`使用的是`python`、`JavaScript`等 “胶水语言” 也是它火爆的一个原因，可以迅速将逆向过程自动化，以及整合到现有的架构和体系中去，为你们发布 “威胁情报”、“数据平台” 甚至 “AI 风控” 等产品打好基础。
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/01.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/01.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/01.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/01.png)
 
 官宣屁屁踢甚至将其`敏捷开发`和`迅速适配到现有架构`的能力作为其核心卖点。
 
@@ -71,7 +71,7 @@ setTimeout(function(){
 
 `$ frida -U -l hello-world.js android.process.media`
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/001.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/001.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/001.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/001.png)
 
 然后可以看到`console.log()`执行成功，字符串打印了出来。
 
@@ -104,9 +104,9 @@ $ frida -U -l enumerate_classes.js android.process.media
 
 ```
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/002.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/002.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/002.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/002.png)
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/003.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/003.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/003.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/003.png)
 
 ### 0x04. 简单脚本二：定位目标类并打印类的实例
 
@@ -128,13 +128,13 @@ Java.enumerateLoadedClasses({
 
 我们来看下效果：
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/005.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/005.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/005.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/005.png)
 
 可以找到上述这么多蓝牙相关的类。当然也可以使用字符串包含的方法，使用`JavaScript`字符串的`indexOf()`、`search()`或者`match()`方法，这个留给读者自己完成。
 
 定位到我们想要研究的类之后，就可以打印类的实例了，查看 [`FRIDA的API手册`](https://www.frida.re/docs/javascript-api/#java)可以得知，此时应该使用`Java.choose()`函数，来选定某一个实例。
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/004.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/004.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/004.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/004.png)
 
 我们增加下列几行选定`android.bluetooth.BluetoothDevice`类的实例的代码。
 
@@ -151,7 +151,7 @@ Java.choose("android.bluetooth.BluetoothDevice",{
 
 在手机打开蓝牙，并且连接上我的漫步者蓝牙耳机，开始播放内容之后：
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/006.jpeg)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/006.jpeg)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/006.jpeg)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/006.jpeg)
 
 在电脑上运行脚本：
 
@@ -163,13 +163,13 @@ $ frida -U -l enumerate_classes_bluetooth_choose.js com.android.bluetooth
 
 可以看到正确检测到了我的蓝牙设备：
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/007.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/007.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/007.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/007.png)
 
 ### 0x05. 简单脚本三：枚举所有方法并定位方法
 
 上文已经将类以及实例枚举出来，接下来我们来枚举所有方法，主要使用了`Java.use()`函数。
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/008.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/008.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/008.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/008.png)
 
 `Java.use()`与`Java.choose()`最大的区别，就是在于前者会新建一个对象，后者会选择内存中已有的实例。
 
@@ -204,7 +204,7 @@ $ frida -U -l enumerate_classes_bluetooth_choose_allmethod.js com.android.blueto
 
 最终效果如下，类的所有方法均被打印了出来。
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/009.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/009.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/009.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/009.png)
 
 接下来如何 “滥用” 这些方法，拦截、修改参数、修改结果、等等，皆可悉听尊便，具体流程请参考
 
@@ -268,7 +268,7 @@ setTimeout(function(){
 $ frida -U -l bluecrawl-1.0.0.js com.android.bluetooth
 ```
 
-[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/010.png)](/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/010.png)
+[![](https://github.com/r0ysue/AndroidSecurityStudy/raw/master/FRIDA/B01/pic/010.png)](https://github.com/r0ysue/AndroidSecurityStudy/blob/master/FRIDA/B01/pic/010.png)
 
 可以看到该脚本在安卓 8.1 上运行良好，我们的接口和设备均被打印了出来。
 

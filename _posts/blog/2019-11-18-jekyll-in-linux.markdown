@@ -182,6 +182,6 @@ gem install X
 2）无法隐藏服务器版本号
 （也许是能够这样操作但是我没有发现），所以试了下发现nginx也是可以的<br>
 
-[传送门](/blog/2019/nginx/with/jekyll-site/)
+[传送门](/blog/2019/nginx-with-jekyll-site/)
 
 以上。

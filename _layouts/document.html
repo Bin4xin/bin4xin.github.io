@@ -1,31 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }} | {{ site.title }}</title>
-  <meta name="description" content="{{ page.description | default: page.title }}">
-
-  {% include head.html %}
-</head>
+{% include head.html %}
 <body>
   {% include common-index/prefers-color-scheme.html %}
 
   <!-- Mobile sidebar toggle -->
-  <button class="doc-mobile-toggle" id="doc-mobile-toggle">
-    <i class="fas fa-bars-progress"></i>
+  <button class="doc-mobile-toggle" id="doc-mobile-toggle" type="button"
+          aria-label="打开文档目录" aria-controls="doc-sidebar" aria-expanded="false">
+    <i class="fas fa-bars-progress" aria-hidden="true"></i>
   </button>
 
   <!-- Mobile TOC button -->
-  <button class="doc-toc-mobile-btn" id="doc-toc-mobile-btn" title="目录导航">
-    <i class="fas fa-list-ul"></i>
+  <button class="doc-toc-mobile-btn" id="doc-toc-mobile-btn" type="button" title="目录导航"
+          aria-label="目录导航" aria-controls="doc-toc-mobile-panel" aria-expanded="false">
+    <i class="fas fa-list-ul" aria-hidden="true"></i>
   </button>
 
   <!-- Mobile TOC overlay -->
   <div class="doc-toc-mobile-overlay" id="doc-toc-mobile-overlay"></div>
 
   <!-- Mobile TOC panel -->
-  <div class="doc-toc-mobile-panel" id="doc-toc-mobile-panel">
+  <div class="doc-toc-mobile-panel" id="doc-toc-mobile-panel" role="dialog" aria-modal="true"
+       aria-label="目录" aria-hidden="true">
     <div class="doc-toc-title">目录</div>
     <ul class="doc-toc-list" id="doc-toc-mobile-list"></ul>
   </div>
@@ -217,7 +213,7 @@
       {% endfor %}
 
       {% if prev_doc or next_doc %}
-      <nav class="doc-pager">
+      <nav class="doc-pager" aria-label="上下篇导航">
         {% if prev_doc %}
         <a class="doc-pager-item" href="{{ prev_doc.url | relative_url }}">
           <div class="doc-pager-label"><i class="fas fa-arrow-left"></i> 上一篇</div>

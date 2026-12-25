@@ -76,7 +76,9 @@ module SiteOptimizations
       return nil unless path =~ RASTER_EXT
       return nil unless asset_exists?(path, site)
 
-      url.sub(RASTER_EXT, ".webp")
+      # 用带 query/fragment 的原 URL 做替换：RASTER_EXT 锚定 \z，带 ?v=2 时不会匹配，
+      # 因此这里显式捕获后缀并保留，避免生成 srcset="...png?v=2" 却声明 image/webp。
+      url.sub(/(\.(?:png|jpe?g))([?#].*)?\z/i) { "#{$1}.webp#{$2}" }
     end
 
     def same_host?(url, site)

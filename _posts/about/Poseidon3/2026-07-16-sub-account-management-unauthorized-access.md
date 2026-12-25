@@ -16,7 +16,7 @@ desc: 「poseidon3」
 | 字段 | 内容 |
 |------|------|
 | **报告编号** | VULN-OMS-2026-005 |
-| **漏洞等级** | <span style="color:#bc6f00;font-weight:bold">🟠 中危</span> |
+| **漏洞等级** | <span class="sev sev-mid sev-bold">🟠 中危</span> |
 | **漏洞类型** | 未授权访问 (Broken Access Control) |
 | **目标系统** | example-poseidon3.*****.com (Poseidon3企业应用平台) |
 | **发现日期** | 2026-07-07 |
@@ -75,12 +75,12 @@ poServer.post("/portal/member/subCons/countSubUser", params);
 {: .table}
 | 接口 | 功能 | 泄露/篡改内容 | 风险等级 |
 |------|------|--------------|----------|
-| `queryData` | 查询子账号 | 子账号列表、用户名、权限信息 | <span style="color:#cf222e;font-weight:bold">🔴 高</span> |
-| `addSubCons` | 添加子账号 | 可创建任意子账号 | <span style="color:#cf222e;font-weight:bold">🔴 极高</span> |
-| `changePwd` | 修改密码 | 可修改任意子账号密码 | <span style="color:#cf222e;font-weight:bold">🔴 极高</span> |
-| `setAuth` | 设置权限 | 可授予任意权限 | <span style="color:#cf222e;font-weight:bold">🔴 极高</span> |
-| `updateSubConsStatus` | 更新状态 | 可启用/禁用子账号 | <span style="color:#cf222e;font-weight:bold">🔴 高</span> |
-| `countSubUser` | 统计数量 | 泄露子账号总数 | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> |
+| `queryData` | 查询子账号 | 子账号列表、用户名、权限信息 | <span class="sev sev-high sev-bold">🔴 高</span> |
+| `addSubCons` | 添加子账号 | 可创建任意子账号 | <span class="sev sev-high sev-bold">🔴 极高</span> |
+| `changePwd` | 修改密码 | 可修改任意子账号密码 | <span class="sev sev-high sev-bold">🔴 极高</span> |
+| `setAuth` | 设置权限 | 可授予任意权限 | <span class="sev sev-high sev-bold">🔴 极高</span> |
+| `updateSubConsStatus` | 更新状态 | 可启用/禁用子账号 | <span class="sev sev-high sev-bold">🔴 高</span> |
+| `countSubUser` | 统计数量 | 泄露子账号总数 | <span class="sev sev-mid sev-bold">🟠 中</span> |
 
 ---
 
@@ -232,10 +232,10 @@ curl -sk -X POST \
 {: .table}
 | 维度 | 影响 |
 |------|------|
-| **机密性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 可查询任意用户的子账号信息 |
-| **完整性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 可创建、修改、删除任意子账号及其权限 |
-| **可用性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 可禁用所有子账号，中断业务运营 |
-| **业务影响** | <span style="color:#cf222e;font-weight:bold">🔴 严重</span> — 可完全控制用户体系，导致业务数据泄露和篡改 |
+| **机密性** | <span class="sev sev-high sev-bold">🔴 高</span> — 可查询任意用户的子账号信息 |
+| **完整性** | <span class="sev sev-high sev-bold">🔴 高</span> — 可创建、修改、删除任意子账号及其权限 |
+| **可用性** | <span class="sev sev-high sev-bold">🔴 高</span> — 可禁用所有子账号，中断业务运营 |
+| **业务影响** | <span class="sev sev-high sev-bold">🔴 严重</span> — 可完全控制用户体系，导致业务数据泄露和篡改 |
 
 ---
 

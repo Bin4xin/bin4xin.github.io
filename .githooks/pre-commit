@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#
+# 本地提交门禁：校验暂存区内容，避免把坏掉的 permalink / 泄漏文件 / 非法 YAML 提交进仓库。
+#
+# 启用（一次即可）：
+#   git config core.hooksPath .githooks
+#
+# 跳过（需要在提交信息里说明原因）：
+#   GATE_SKIP=1 git commit ...
+# 或使用 git commit --no-verify
+set -uo pipefail
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+if [ "${GATE_SKIP:-0}" = "1" ]; then
+  echo "[gate] GATE_SKIP=1：已跳过提交门禁，请在提交信息中说明原因" >&2
+  exit 0
+fi
+
+if [ ! -x "$ROOT/scripts/gate.sh" ]; then
+  echo "[gate] 未找到可执行的 $ROOT/scripts/gate.sh" >&2
+  exit 1
+fi
+
+exec "$ROOT/scripts/gate.sh" --staged

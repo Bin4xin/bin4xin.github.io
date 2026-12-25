@@ -1,68 +1,64 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><style></style>
-<style>
-
-</style>
+<html lang="zh-CN">
 {% include head.html %}
     <body>
     {% include nav.html %}
         <startprint2pdfs>
-            <div id="research-content" class="col-sm-bb">
+            <main id="research-content" class="col-sm-bb">
                 {{ content }}
-            </div>
+            </main>
         </startprint2pdfs>
     {% include components/lightbox.html %}
-    </body>
-    </body>
-{% include default-add-func.html %}
-</html>
-
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-jQuery(function($) {
-    var rules = {
-        whitelist: [
-            location.hostname,
-            'githubusercontent.com'
-        ],
-        specialIcons: {
-            // 'github.io': 'fa-github',
-            'github.com': 'fab fa-github'
-        }
-    };
-
-    function isDomainMatch(host, targetDomain) {
-        return host === targetDomain || host.endsWith('.' + targetDomain);
-    }
-
-    $('p a, ul li a, ol li p a')
-    .filter(function() {
-        return this.hostname && !this.href.startsWith('javascript:');
-    })
-    .each(function() {
-        var host = this.hostname;
-
-        var specialIconClass = null;
-        for (var domain in rules.specialIcons) {
-            if (isDomainMatch(host, domain)) {
-                specialIconClass = rules.specialIcons[domain];
-                break;
+    {% include components/code-line-highlight.html %}
+    {% include default-add-func.html %}
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+    jQuery(function($) {
+        var rules = {
+            whitelist: [
+                location.hostname,
+                'githubusercontent.com'
+            ],
+            specialIcons: {
+                // 'github.io': 'fa-github',
+                'github.com': 'fab fa-github'
             }
+        };
+
+        function isDomainMatch(host, targetDomain) {
+            return host === targetDomain || host.endsWith('.' + targetDomain);
         }
 
-        if (specialIconClass) {
-            $(this).append(' <i class="fa ' + specialIconClass + '"></i>');
-            return;
-        }
+        $('p a, ul li a, ol li p a')
+        .filter(function() {
+            return this.hostname && !this.href.startsWith('javascript:');
+        })
+        .each(function() {
+            var host = this.hostname;
 
-        var isWhitelisted = rules.whitelist.some(function(domain) {
-            return isDomainMatch(host, domain);
+            var specialIconClass = null;
+            for (var domain in rules.specialIcons) {
+                if (isDomainMatch(host, domain)) {
+                    specialIconClass = rules.specialIcons[domain];
+                    break;
+                }
+            }
+
+            if (specialIconClass) {
+                $(this).append(' <i class="fa ' + specialIconClass + '"></i>');
+                return;
+            }
+
+            var isWhitelisted = rules.whitelist.some(function(domain) {
+                return isDomainMatch(host, domain);
+            });
+
+            if (!isWhitelisted) {
+                $(this).append(' <i class="fa fa-external-link-alt"></i>');
+            }
         });
-
-        if (!isWhitelisted) {
-            $(this).append(' <i class="fa fa-external-link-alt"></i>');
-        }
     });
-});
-});
-</script>
+    });
+    </script>
+    </body>
+</html>

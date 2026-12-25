@@ -13,7 +13,7 @@ categories:
 permalink: /blog/2020/maven/build/mavaProject/
 ---
 
-> 前面写了一篇关于[Maven构建项目相关一揽子知识](/blog/2020/maven/build/javapro/)，侧重于各种常见报错的排查和pom.xml的配置。本文作为补充，从实操角度记录一次完整的Maven Web项目构建过程。
+> 前面写了一篇关于[Maven构建项目相关一揽子知识](/blog/2020/maven-build-javapro/)，侧重于各种常见报错的排查和pom.xml的配置。本文作为补充，从实操角度记录一次完整的Maven Web项目构建过程。
 
 ## 环境准备
 
@@ -168,6 +168,6 @@ mvn clean install -DskipTests -Dmaven.javadoc.skip=true
 </properties>
 ```
 
-> 更多报错场景和解决方案，详见：[Maven构建项目相关一揽子知识](/blog/2020/maven/build/javapro/)
+> 更多报错场景和解决方案，详见：[Maven构建项目相关一揽子知识](/blog/2020/maven-build-javapro/)
 
 以上。

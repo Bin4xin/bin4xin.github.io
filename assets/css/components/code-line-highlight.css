@@ -123,259 +123,284 @@ pre.has-hl-lines code {
 /* ══════════════════════════════════════════
      Code Block Theme Adaptation
      ══════════════════════════════════════════ */
-
-/* ── Default: Dark theme code blocks ── */
-/* .highlight, */
-/* pre.highlight, */
-/* .highlighter-rouge .highlight, */
-.doc-wrapper .doc-article-body pre,
-.doc-wrapper .doc-article-body pre code {
-    /* background-color (not the shorthand) so decorative background-images
-       declared in cate-document.css — e.g. the code-block window dots —
-       are not reset by this later-loaded sheet */
-    background-color: #0d1117;
-    color: #c9d1d9;
+/* 颜色统一走 CSS 变量：默认亮色；系统深色（无 data-theme 的页面）与
+   文档页显式 data-theme="dark" 切到深色。无主题切换的文章页在系统
+   亮色下不会再错用深色 token 配色。 */
+:root {
+    --hl-pre-bg: #f6f8fa;
+    --hl-pre-fg: #24292f;
+    --hl-comment: #57606a;
+    --hl-keyword: #cf222e;
+    --hl-string: #0a3069;
+    --hl-builtin: #953800;
+    --hl-function: #8250df;
+    --hl-attribute: #953800;
+    --hl-class: #953800;
+    --hl-tag: #116329;
+    --hl-variable: #953800;
+    --hl-number: #0550ae;
+    --hl-operator: #cf222e;
+    --hl-punctuation: #24292f;
+    --hl-name: #24292f;
+    --hl-error: #cf222e;
+    --hl-deleted-fg: #82071e;
+    --hl-deleted-bg: rgba(255, 213, 210, 0.4);
+    --hl-inserted-fg: #116329;
+    --hl-inserted-bg: rgba(187, 247, 208, 0.4);
+    --hl-heading: #0550ae;
+    --hl-output: #57606a;
+    --hl-prompt: #cf222e;
+    --hl-unified: #8250df;
+    --hl-lineno: #57606a;
+    --hl-whitespace: #8c959f;
+    --hl-copy-fg: #57606a;
+    --hl-copy-bg: rgba(0, 0, 0, 0.04);
+    --hl-copy-border: #d0d7de;
+    --hl-copy-hover-fg: #24292f;
+    --hl-copy-hover-bg: rgba(0, 0, 0, 0.08);
+    --hl-copy-hover-border: #afb8c1;
+    --hl-copy-copied-fg: #116329;
+    --hl-copy-copied-bg: rgba(63, 185, 80, 0.08);
+    --hl-copy-copied-border: rgba(63, 185, 80, 0.4);
 }
 
-/* Syntax tokens — Dark */
-.highlight .c,
-.highlight .c1,
-.highlight .cm,
-.highlight .cs,
-.highlight .ch {
-    color: #8b949e;
-    font-style: italic;
-} /* comments */
-.highlight .k,
-.highlight .kd,
-.highlight .kn,
-.highlight .kp,
-.highlight .kr,
-.highlight .kt {
-    color: #ff7b72;
-} /* keywords */
-.highlight .s,
-.highlight .s1,
-.highlight .s2,
-.highlight .sb,
-.highlight .sc,
-.highlight .sd,
-.highlight .se,
-.highlight .sh,
-.highlight .si,
-.highlight .sx,
-.highlight .sr,
-.highlight .ss {
-    color: #a5d6ff;
-} /* strings */
-.highlight .nb,
-.highlight .bp {
-    color: #79c0ff;
-} /* builtins */
-.highlight .nf,
-.highlight .fm {
-    color: #d2a8ff;
-} /* functions */
-.highlight .na {
-    color: #79c0ff;
-} /* attributes */
-.highlight .nc,
-.highlight .nn,
-.highlight .no {
-    color: #ffa657;
-} /* classes / namespaces */
-.highlight .mi,
-.highlight .mf,
-.highlight .mh,
-.highlight .mo,
-.highlight .il {
-    color: #79c0ff;
-} /* numbers */
-.highlight .o,
-.highlight .ow {
-    color: #ff7b72;
-} /* operators */
-.highlight .p {
-    color: #c9d1d9;
-} /* punctuation */
-.highlight .n {
-    color: #c9d1d9;
-} /* names */
-.highlight .err {
-    color: #ffa198;
-    background: transparent;
-}
-.highlight .gd {
-    color: #ffa198;
-    background: rgba(248, 81, 73, 0.1);
-} /* diff removed */
-.highlight .gi {
-    color: #7ee787;
-    background: rgba(63, 185, 80, 0.1);
-} /* diff added */
-.highlight .gh {
-    color: #79c0ff;
-    font-weight: 600;
-} /* diff heading */
-.highlight .go {
-    color: #8b949e;
-} /* diff output */
-.highlight .gp {
-    color: #ff7b72;
-    font-weight: 600;
-} /* diff prompt */
-.highlight .gu {
-    color: #d2a8ff;
-    font-weight: 600;
-} /* diff unified */
-.highlight .lineno {
-    color: #484f58;
-} /* line numbers */
-
-/* Copy button — Dark */
-.doc-wrapper .doc-article-body pre .doc-copy-btn {
-    color: #8b949e;
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.1);
-}
-.doc-wrapper .doc-article-body pre .doc-copy-btn:hover {
-    color: #c9d1d9;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.15);
-}
-.doc-wrapper .doc-article-body pre .doc-copy-btn.is-copied {
-    color: #3fb950;
-    border-color: rgba(63, 185, 80, 0.3);
-    background: rgba(63, 185, 80, 0.1);
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --hl-pre-bg: #0d1117;
+        --hl-pre-fg: #c9d1d9;
+        --hl-comment: #9aa4af;
+        --hl-keyword: #ff7b72;
+        --hl-string: #a5d6ff;
+        --hl-builtin: #79c0ff;
+        --hl-function: #d2a8ff;
+        --hl-attribute: #79c0ff;
+        --hl-class: #ffa657;
+        --hl-tag: #7ee787;
+        --hl-variable: #ffa657;
+        --hl-number: #79c0ff;
+        --hl-operator: #ff7b72;
+        --hl-punctuation: #c9d1d9;
+        --hl-name: #c9d1d9;
+        --hl-error: #ffa198;
+        --hl-deleted-fg: #ffa198;
+        --hl-deleted-bg: rgba(248, 81, 73, 0.1);
+        --hl-inserted-fg: #7ee787;
+        --hl-inserted-bg: rgba(63, 185, 80, 0.1);
+        --hl-heading: #79c0ff;
+        --hl-output: #8b949e;
+        --hl-prompt: #ff7b72;
+        --hl-unified: #d2a8ff;
+        --hl-lineno: #8b949e;
+        --hl-whitespace: #8b949e;
+        --hl-copy-fg: #8b949e;
+        --hl-copy-bg: rgba(255, 255, 255, 0.06);
+        --hl-copy-border: rgba(255, 255, 255, 0.1);
+        --hl-copy-hover-fg: #c9d1d9;
+        --hl-copy-hover-bg: rgba(255, 255, 255, 0.1);
+        --hl-copy-hover-border: rgba(255, 255, 255, 0.15);
+        --hl-copy-copied-fg: #3fb950;
+        --hl-copy-copied-bg: rgba(63, 185, 80, 0.1);
+        --hl-copy-copied-border: rgba(63, 185, 80, 0.3);
+    }
 }
 
-/* ══════════════════════════════════════════
-     Light Theme Code Block Override
-     ══════════════════════════════════════════ */
-/* [data-theme="light"] .highlight, */
-/* [data-theme="light"] pre.highlight, */
-/* [data-theme="light"] .highlighter-rouge .highlight, */
-[data-theme="light"] .doc-wrapper .doc-article-body pre,
-[data-theme="light"] .doc-wrapper .doc-article-body pre code {
-    background-color: #f6f8fa;
-    color: #24292f;
+:root[data-theme="dark"] {
+    --hl-pre-bg: #0d1117;
+    --hl-pre-fg: #c9d1d9;
+    --hl-comment: #9aa4af;
+    --hl-keyword: #ff7b72;
+    --hl-string: #a5d6ff;
+    --hl-builtin: #79c0ff;
+    --hl-function: #d2a8ff;
+    --hl-attribute: #79c0ff;
+    --hl-class: #ffa657;
+    --hl-tag: #7ee787;
+    --hl-variable: #ffa657;
+    --hl-number: #79c0ff;
+    --hl-operator: #ff7b72;
+    --hl-punctuation: #c9d1d9;
+    --hl-name: #c9d1d9;
+    --hl-error: #ffa198;
+    --hl-deleted-fg: #ffa198;
+    --hl-deleted-bg: rgba(248, 81, 73, 0.1);
+    --hl-inserted-fg: #7ee787;
+    --hl-inserted-bg: rgba(63, 185, 80, 0.1);
+    --hl-heading: #79c0ff;
+    --hl-output: #8b949e;
+    --hl-prompt: #ff7b72;
+    --hl-unified: #d2a8ff;
+    --hl-lineno: #8b949e;
+    --hl-whitespace: #8b949e;
+    --hl-copy-fg: #8b949e;
+    --hl-copy-bg: rgba(255, 255, 255, 0.06);
+    --hl-copy-border: rgba(255, 255, 255, 0.1);
+    --hl-copy-hover-fg: #c9d1d9;
+    --hl-copy-hover-bg: rgba(255, 255, 255, 0.1);
+    --hl-copy-hover-border: rgba(255, 255, 255, 0.15);
+    --hl-copy-copied-fg: #3fb950;
+    --hl-copy-copied-bg: rgba(63, 185, 80, 0.1);
+    --hl-copy-copied-border: rgba(63, 185, 80, 0.3);
 }
 
-/* Syntax tokens — Light */
-[data-theme="light"] .highlight .c,
-[data-theme="light"] .highlight .c1,
-[data-theme="light"] .highlight .cm,
-[data-theme="light"] .highlight .cs,
-[data-theme="light"] .highlight .ch {
-    color: #6e7781;
+:root .doc-wrapper .doc-article-body pre,
+:root .doc-wrapper .doc-article-body pre code {
+    /* 用 background-color（而非 background 简写），避免清掉 cate-document.css
+       里给代码块做的装饰背景（如窗口三点） */
+    background-color: var(--hl-pre-bg);
+    color: var(--hl-pre-fg);
+}
+
+/* Syntax tokens */
+:root .highlight .c,
+:root .highlight .ch,
+:root .highlight .cm,
+:root .highlight .cp,
+:root .highlight .cpf,
+:root .highlight .c1,
+:root .highlight .cs {
+    color: var(--hl-comment);
     font-style: italic;
 }
-[data-theme="light"] .highlight .k,
-[data-theme="light"] .highlight .kd,
-[data-theme="light"] .highlight .kn,
-[data-theme="light"] .highlight .kp,
-[data-theme="light"] .highlight .kr,
-[data-theme="light"] .highlight .kt {
-    color: #cf222e;
+:root .highlight .k,
+:root .highlight .kc,
+:root .highlight .kd,
+:root .highlight .kn,
+:root .highlight .kp,
+:root .highlight .kr,
+:root .highlight .kt {
+    color: var(--hl-keyword);
 }
-[data-theme="light"] .highlight .s,
-[data-theme="light"] .highlight .s1,
-[data-theme="light"] .highlight .s2,
-[data-theme="light"] .highlight .sb,
-[data-theme="light"] .highlight .sc,
-[data-theme="light"] .highlight .sd,
-[data-theme="light"] .highlight .se,
-[data-theme="light"] .highlight .sh,
-[data-theme="light"] .highlight .si,
-[data-theme="light"] .highlight .sx,
-[data-theme="light"] .highlight .sr,
-[data-theme="light"] .highlight .ss {
-    color: #0a3069;
+:root .highlight .s,
+:root .highlight .sa,
+:root .highlight .sb,
+:root .highlight .sc,
+:root .highlight .dl,
+:root .highlight .sd,
+:root .highlight .s2,
+:root .highlight .se,
+:root .highlight .sh,
+:root .highlight .si,
+:root .highlight .sx,
+:root .highlight .sr,
+:root .highlight .s1,
+:root .highlight .ss,
+:root .highlight .ld {
+    color: var(--hl-string);
 }
-[data-theme="light"] .highlight .nb,
-[data-theme="light"] .highlight .bp {
-    color: #953800;
+:root .highlight .nb,
+:root .highlight .bp {
+    color: var(--hl-builtin);
 }
-[data-theme="light"] .highlight .nf,
-[data-theme="light"] .highlight .fm {
-    color: #8250df;
+:root .highlight .nf,
+:root .highlight .fm {
+    color: var(--hl-function);
 }
-[data-theme="light"] .highlight .na {
-    color: #953800;
+:root .highlight .na {
+    color: var(--hl-attribute);
 }
-[data-theme="light"] .highlight .nc,
-[data-theme="light"] .highlight .nn,
-[data-theme="light"] .highlight .no {
-    color: #953800;
+:root .highlight .nc,
+:root .highlight .nn,
+:root .highlight .no {
+    color: var(--hl-class);
 }
-[data-theme="light"] .highlight .mi,
-[data-theme="light"] .highlight .mf,
-[data-theme="light"] .highlight .mh,
-[data-theme="light"] .highlight .mo,
-[data-theme="light"] .highlight .il {
-    color: #0550ae;
+:root .highlight .nt {
+    color: var(--hl-tag);
 }
-[data-theme="light"] .highlight .o,
-[data-theme="light"] .highlight .ow {
-    color: #cf222e;
+:root .highlight .nv,
+:root .highlight .vc,
+:root .highlight .vg,
+:root .highlight .vi,
+:root .highlight .py {
+    color: var(--hl-variable);
 }
-[data-theme="light"] .highlight .p {
-    color: #24292f;
+:root .highlight .m,
+:root .highlight .mb,
+:root .highlight .mf,
+:root .highlight .mh,
+:root .highlight .mi,
+:root .highlight .mo,
+:root .highlight .mx,
+:root .highlight .il {
+    color: var(--hl-number);
 }
-[data-theme="light"] .highlight .n {
-    color: #24292f;
+:root .highlight .o,
+:root .highlight .ow {
+    color: var(--hl-operator);
 }
-[data-theme="light"] .highlight .err {
-    color: #cf222e;
+:root .highlight .p,
+:root .highlight .pi {
+    color: var(--hl-punctuation);
+}
+:root .highlight .n,
+:root .highlight .nx,
+:root .highlight .nl {
+    color: var(--hl-name);
+}
+:root .highlight .err {
+    color: var(--hl-error);
     background: transparent;
 }
-[data-theme="light"] .highlight .gd {
-    color: #82071e;
-    background: rgba(255, 213, 210, 0.4);
+:root .highlight .gd {
+    color: var(--hl-deleted-fg);
+    background: var(--hl-deleted-bg);
 }
-[data-theme="light"] .highlight .gi {
-    color: #116329;
-    background: rgba(187, 247, 208, 0.4);
+:root .highlight .gi {
+    color: var(--hl-inserted-fg);
+    background: var(--hl-inserted-bg);
 }
-[data-theme="light"] .highlight .gh {
-    color: #0550ae;
+:root .highlight .gd .x,
+:root .highlight .gi .x {
+    background: transparent;
+}
+:root .highlight .gh {
+    color: var(--hl-heading);
     font-weight: 600;
 }
-[data-theme="light"] .highlight .go {
-    color: #6e7781;
-}
-[data-theme="light"] .highlight .gp {
-    color: #cf222e;
+:root .highlight .gu {
+    color: var(--hl-unified);
     font-weight: 600;
 }
-[data-theme="light"] .highlight .gu {
-    color: #8250df;
+:root .highlight .go {
+    color: var(--hl-output);
+}
+:root .highlight .gp {
+    color: var(--hl-prompt);
     font-weight: 600;
 }
-[data-theme="light"] .highlight .lineno {
-    color: #8c959f;
+:root .highlight .ge {
+    font-style: italic;
+}
+:root .highlight .gs {
+    font-weight: bold;
+}
+:root .highlight .gr,
+:root .highlight .gt {
+    color: var(--hl-error);
+}
+:root .highlight .w {
+    color: var(--hl-whitespace);
+}
+:root .highlight .lineno {
+    color: var(--hl-lineno);
 }
 
-/* Copy button — Light */
-[data-theme="light"] .doc-wrapper .doc-article-body pre .doc-copy-btn {
-    color: #6e7781;
-    background: rgba(0, 0, 0, 0.04);
-    border-color: #d0d7de;
+/* Copy button */
+:root .doc-wrapper .doc-article-body pre .doc-copy-btn {
+    color: var(--hl-copy-fg);
+    background: var(--hl-copy-bg);
+    border-color: var(--hl-copy-border);
 }
-[data-theme="light"] .doc-wrapper .doc-article-body pre .doc-copy-btn:hover {
-    color: #24292f;
-    background: rgba(0, 0, 0, 0.08);
-    border-color: #afb8c1;
+:root .doc-wrapper .doc-article-body pre .doc-copy-btn:hover {
+    color: var(--hl-copy-hover-fg);
+    background: var(--hl-copy-hover-bg);
+    border-color: var(--hl-copy-hover-border);
 }
-[data-theme="light"]
-    .doc-wrapper
-    .doc-article-body
-    pre
-    .doc-copy-btn.is-copied {
-    color: #116329;
-    border-color: rgba(63, 185, 80, 0.4);
-    background: rgba(63, 185, 80, 0.08);
+:root .doc-wrapper .doc-article-body pre .doc-copy-btn.is-copied {
+    color: var(--hl-copy-copied-fg);
+    border-color: var(--hl-copy-copied-border);
+    background: var(--hl-copy-copied-bg);
 }
+
 /* ══════════════════════════════════════════
    Addition / Deletion Lines
    ══════════════════════════════════════════ */

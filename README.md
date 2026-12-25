@@ -30,7 +30,7 @@
 
 ## 专题文档库
 
-**20 个专题 · 110 篇文档**　|　**4 个博客栏目 · 106 篇随笔**
+**20 个专题 · 110 篇文档**　|　**4 个博客栏目 · 149 篇随笔**
 
 > [!NOTE]
 > 专题编号对应仓库中的内容目录；点击「阅读」可直接打开该专题的在线总览。
@@ -95,10 +95,10 @@
 | 领域 | 选型 |
 |:---|:---|
 | 站点框架 | [Jekyll 3.9.5](https://jekyllrb.com/) · [github-pages 231](https://github.com/github/pages-gem) · kramdown (GFM) |
-| 主题与样式 | Bootstrap 3.4.1 · Font Awesome 5.4.2 · Swiper · PACE · 自研 SCSS 主题 |
-| 插件 | jekyll-paginate-v2 · jekyll-toc · jekyll-roman · jekyll-babel · Rouge |
-| 自动化 | GitHub Actions（构建 / 同步 / 定时归档）· Ruby 2.6 CI 运行时 |
-| 内容 | 110 篇专辑文档 + 106 篇博客随笔 · 20 个专题专辑 |
+| 主题与样式 | Bootstrap 3.4.1 · Font Awesome 6.7.2 · Swiper · PACE · 自研 SCSS 主题 |
+| 插件 | jekyll-toc · jekyll-roman · jekyll-sitemap · Rouge（Gemfile 另含 jekyll-paginate / jekyll-paginate-v2 / jekyll-babel，未在 `_config.yml` 启用） |
+| 自动化 | GitHub Actions（提交门禁 / 构建部署 / 定时归档）· Ruby 2.6 CI 运行时 |
+| 内容 | 110 篇专辑文档 + 149 篇博客随笔（blog 81 · about 59 · daily 4 · top 5）· 20 个专题专辑 |
 | 工具链 | Playwright（PDF 导出）· pdfjs-dist（渲染校验）· Node.js |
 
 ---
@@ -145,4 +145,4 @@ bin4xin.github.io/
 
 `bin4xin[at]outlook.com`
 
-<sub>© 2020–2026 ver4.0.1 · Code by Bin4xin · Powered by Jekyll and GitHub Actions</sub>
+<sub>© 2020–2026 ver4.1.1 · Code by Bin4xin · Powered by Jekyll and GitHub Actions</sub>

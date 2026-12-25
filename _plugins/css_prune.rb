@@ -30,6 +30,20 @@ module SiteOptimizations
       swiper-zoom-container
     ].freeze
 
+    # 运行时由脚本拼装、不会以完整 class 出现在 HTML 中的类名（flipclock /time 页）。
+    FLIPCLOCK_CLASSES = %w[
+      flip-clock-wrapper flip-clock-divider flip-clock-dot flip-clock-meridium
+      flip-clock-label flip-clock-card flip-clock-value flip-clock-ur
+      flip-clock-active flip-clock-before
+      inn up down shadow flip top bottom play
+    ].freeze
+
+    # 运行时动态加载、不会直接出现在 <script src> 里的 JS 目录，仍需扫描以保留其类名。
+    DYNAMIC_JS_GLOBS = [
+      File.join("assets", "flipclock", "**", "*.js"),
+      File.join("assets", "js", "ajax", "**", "*.js")
+    ].freeze
+
     SAFELIST = (
       %w[
         active in show fade collapse collapsing open
@@ -41,7 +55,7 @@ module SiteOptimizations
         is-struck is-copied is-switching is-tags-open sp-copy-done
         has-hl-lines toc-h2 toc-h3 toc-h4
         doc-toc-item doc-nav-item doc-nav-group doc-copy-btn
-      ] + SWIPER_CLASSES
+      ] + SWIPER_CLASSES + FLIPCLOCK_CLASSES
     ).freeze
 
     class Parser
@@ -409,6 +423,7 @@ module SiteOptimizations
     def collect_used_tokens(dest)
       classes = Set.new(SAFELIST)
       ids = Set.new
+      script_paths = Set.new
       Dir.glob(File.join(dest, "**/*.html")).each do |path|
         html = File.read(path, encoding: "UTF-8", invalid: :replace, undef: :replace)
         html.scan(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i) do |dq, sq|
@@ -430,8 +445,29 @@ module SiteOptimizations
             ids << t
           end
         end
+        # 记录页面真正引用的外链脚本，后面只扫描这些文件。
+        html.scan(/<script\b[^>]*\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i) do |dq, sq|
+          src = (dq || sq).to_s.strip
+          next if src.empty? || src.include?("{{")
+          next if src =~ %r{\A(?:[a-z][a-z0-9+.-]*:)?//}i
+
+          rel = src.sub(/[?#].*\z/, "").sub(%r{\A/}, "")
+          next if rel.empty?
+
+          script_paths << File.join(dest, rel)
+          script_paths << File.join(File.dirname(path), rel)
+        end
       end
-      Dir.glob(File.join(dest, "assets", "js", "**", "*.js")).each do |path|
+      # 只扫描「页面实际引用的 JS」+「运行时动态加载的目录」。此前无差别扫描
+      # assets/js/**/*.js（含从未加载的 FontAwesome JS 约 6MB），等于把整本标识符词典
+      # 塞进白名单，裁剪对 class 选择器几乎失效；同时 assets/flipclock/ 不在扫描范围，
+      # 导致 /time 页的翻牌时钟样式被整段裁掉。
+      DYNAMIC_JS_GLOBS.each do |glob|
+        Dir.glob(File.join(dest, glob)).each { |p| script_paths << p }
+      end
+      script_paths.each do |path|
+        next unless File.file?(path)
+
         js = File.read(path, encoding: "UTF-8", invalid: :replace, undef: :replace)
         js.scan(/[A-Za-z_][A-Za-z0-9_-]*/) do |t|
           classes << t

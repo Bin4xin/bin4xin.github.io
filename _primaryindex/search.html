@@ -62,17 +62,17 @@ permalink: /search
             </span>
         </div>
         <div class="sp-links">
-            <a class="sp-link" href="/changelog/" target="_blank">
+            <a class="sp-link" href="/changelog/">
                 <span class="i18n-zh">查看更新日志</span><span class="i18n-en">Changelog</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
             </a>
-            <a class="sp-link" href="{{site.githubAccess}}/{{site.githubRepos}}/issues/new?labels=Search+feedback&template=2-bug_report.yaml&title={{page.path}}反馈搜索结果/feedback" target="_blank">
+            <a class="sp-link" href="{{site.githubAccess}}/{{site.githubRepos}}/issues/new?labels=Search+feedback&template=2-bug_report.yaml&title={{page.path}}反馈搜索结果/feedback" target="_blank" rel="noopener noreferrer">
                 <span class="i18n-zh">无关搜索结果反馈</span><span class="i18n-en">Report</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
             </a>
-            <a class="sp-link" href="{{site.githubAccess}}/{{site.githubRepos}}/edit/{{site.githubRepos-Branch}}/{{page.path}}" target="_blank">
+            <a class="sp-link" href="{{site.githubAccess}}/{{site.githubRepos}}/edit/{{site.githubRepos-Branch}}/{{page.path}}" target="_blank" rel="noopener noreferrer">
                 <span class="i18n-zh">帮助我们完善此页</span><span class="i18n-en">Help improve</span>
-                <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8.22 2.97a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.751.751 0 01-1.042-.018.751.751 0 01-.018-1.042l2.97-2.97H3.75a.75.75 0 010-1.5h7.44L8.22 4.03a.75.75 0 010-1.06z"/></svg>
             </a>
         </div>
     </div>
@@ -165,6 +165,17 @@ function initDecorate(data) {
     var rc = document.getElementById('results-container');
     var head = document.getElementById('s-head');
     if (!input || !rc) return;
+
+    /* ── 结果播报 ──
+       #s-status 是 search.html 里常驻的 aria-live="polite" 区域（内联 sr-only 样式，
+       不放在会被 hidden 的下拉里），这里只负责写文本：读屏器在结果重绘后能听到
+       「找到 N 条结果 / 未找到相关结果」。 */
+    var statusEl = document.getElementById('s-status');
+    function setStatus(zh, en) {
+        if (!statusEl) return;
+        var lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'zh';
+        statusEl.textContent = lang === 'en' ? en : zh;
+    }
 
     var LIMIT = 20;
     /* 命中字段的优先级：标题 > 标签 > 分类 > 链接 > 日期/正文 */
@@ -277,7 +288,7 @@ function initDecorate(data) {
     function decorate() {
         var q = input.value.trim();
         var items = rc.querySelectorAll('.s-result-item');
-        if (!q) { if (head) head.hidden = true; return; }
+        if (!q) { if (head) head.hidden = true; setStatus('', ''); return; }
 
         var ws = wordsOf(q);
         var re = ws.length ? new RegExp('(' + ws.map(function (w) {
@@ -314,27 +325,59 @@ function initDecorate(data) {
             keep.forEach(function (o) { rc.appendChild(o.li); });
         }
 
-        if (!head) return;
         var shown = keep.length;
         if (!shown) {
-            head.hidden = true;
+            if (head) head.hidden = true;
             addSuggest(rc.querySelector('.s-result-empty'));
+            setStatus('未找到相关结果', 'No results found');
             return;
         }
         var total = countMatches(ws);
-        Array.prototype.forEach.call(head.querySelectorAll('.s-count-num'), function (n) {
-            n.textContent = total;
-        });
-        Array.prototype.forEach.call(head.querySelectorAll('.s-count-cap'), function (c, i) {
-            c.textContent = total > shown
-                ? (i === 0 ? '，仅显示前 ' + shown + ' 条' : ', showing first ' + shown)
-                : '';
-        });
-        head.hidden = false;
+        if (head) {
+            Array.prototype.forEach.call(head.querySelectorAll('.s-count-num'), function (n) {
+                n.textContent = total;
+            });
+            Array.prototype.forEach.call(head.querySelectorAll('.s-count-cap'), function (c, i) {
+                c.textContent = total > shown
+                    ? (i === 0 ? '，仅显示前 ' + shown + ' 条' : ', showing first ' + shown)
+                    : '';
+            });
+            head.hidden = false;
+        }
+        setStatus(
+            '找到 ' + total + ' 条结果' + (total > shown ? '，仅显示前 ' + shown + ' 条' : ''),
+            total + ' results' + (total > shown ? ', showing first ' + shown : '')
+        );
     }
 
     new MutationObserver(decorate).observe(rc, { childList: true });
     decorate();
+
+    /* ── ARIA 同步 ──
+       oh-sentry.js 负责方向键 / Enter / ESC，并用 .s-result-active 标记当前项，
+       但没有同步 aria-selected 和 combobox 的 aria-activedescendant；
+       SimpleJekyllSearch 每次按键重绘 innerHTML，选项 id 也会丢，所以在这里补齐。
+       只写 id / aria-selected / aria-activedescendant，不改 class 与子节点，不会自激。 */
+    var optSeq = 0;
+    function syncAria() {
+        var items = rc.querySelectorAll('.s-result-item');
+        var active = null;
+        Array.prototype.forEach.call(items, function (li) {
+            if (!li.id) li.id = 's-opt-' + (++optSeq);
+            var isActive = li.classList.contains('s-result-active');
+            li.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            if (isActive) active = li;
+        });
+        if (active) input.setAttribute('aria-activedescendant', active.id);
+        else input.removeAttribute('aria-activedescendant');
+    }
+    new MutationObserver(syncAria).observe(rc, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    syncAria();
 
     /* 热门卡片 / 无结果建议：点一下填进搜索框并立刻搜 */
     document.addEventListener('click', function (e) {

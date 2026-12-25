@@ -6,33 +6,57 @@
 <meta name='full-screen' content='true'/>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--dev switch end-->
-<meta name="description" content="{{ site.about  }}">
+<!-- 内容安全策略：GitHub Pages 不支持自定义响应头，只能用 meta 下发。
+     - 站点仍有内联脚本/样式与 493 处 onclick 处理器，所以保留 'unsafe-inline'；MathJax 2 需要 'unsafe-eval'。
+       要收紧到 script-src 'self'，前提是先清掉内联事件处理器。
+     - img-src 用 https: 通配：正文图片来自 github.com / raw.githubusercontent.com / qhimg.com /
+       huaweicloud / loli.net / zhimg 等多个外部图床，逐个枚举会漏；另列 http://image.isisy.com，
+       保证本地 jekyll serve（http）下 146 处协议相对图片不被拦。
+     - connect-src 允许 https:：article-index 的「复制为 Markdown」会 fetch raw.githubusercontent.com。
+     - 无外部 <script>/<link>，故 script/style/font/media 保持 'self'；唯一外部 iframe 是
+       dual-player 的 B 站 / YouTube 播放器，由 frame-src 单独放行这两个源。 -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{%- assign title_main = page.title | default: page.Researchname -%}
+{%- assign meta_desc_raw = page.description | default: page.desc | default: page.excerpt -%}
+{%- assign meta_desc = meta_desc_raw | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+<meta name="description" content="{{ meta_desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.robots %}<meta name="robots" content="{{ page.robots }}">
+{% endif %}
 {% if site.bin4xin_google_verify %}
     <meta name="google-site-verification" content="{{ site.bin4xin_google_verify }}"/>
 {% endif %}
-    <meta name="baidu-site-verification" content="codeva-Bt0LqEvH6L" />
+<meta name="baidu-site-verification" content="codeva-Bt0LqEvH6L" />
 <!-- 字体预加载：Lato Regular 子集是正文主字体，crossorigin 与字体请求的 CORS 模式一致，避免重复下载；首页/更新日志不使用 Lato，跳过 -->
 {% unless page.layout == 'card-theater' or page.layout == 'changelog-timeline' %}
 <link rel="preload" href="{{ '/assets/fonts/Lato-Regular-subset.woff2' | prepend: site.baseurl }}" as="font" type="font/woff2" crossorigin>
 {% endunless %}
-<!-- 图片/头像域名预连接，缩短正文外链图片的握手时间 -->
+<!-- 图片/头像域名预连接，缩短正文外链图片的握手时间（preconnect 已含 DNS 解析，不再重复 dns-prefetch） -->
 <link rel="preconnect" href="https://image.isisy.com">
-<link rel="dns-prefetch" href="https://image.isisy.com">
-<link rel="preconnect" href="https://avatars.githubusercontent.com">
-<link rel="dns-prefetch" href="https://avatars.githubusercontent.com">
 <link rel="shortcut icon" href="{{ "/assets/img/favicon.png" | prepend: site.baseurl }}">
-<link type="application/atom+xml" rel="alternate" href="{{ "/feed.xml" | prepend: site.baseurl }}" title="{{ site.title }}" />
+<link type="application/rss+xml" rel="alternate" href="{{ "/feed.xml" | prepend: site.baseurl }}" title="{{ site.title }}" />
 
-{% capture page_title %}{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}{% endcapture %}
-{% capture page_description %}{% if page.description %}{{ page.description }} | © {% else %} {{ content | escape }}{% endif %}{{ site.description }} {{ site.brand }}{% endcapture %}
+{%- capture page_title -%}{% if title_main %}{{ title_main }}{% if include.cattitle %} | {{ include.cattitle }}{% endif %}{% elsif include.cattitle %}{{ include.cattitle }}{% else %}{{ site.title }}{% endif %}{%- endcapture -%}
 
 <!-- Open Graph metadata -->
+{% if page.date %}
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}" />
+{% for tag in page.tags %}<meta property="article:tag" content="{{ tag | escape }}" />
+{% endfor %}{% else %}
 <meta property="og:type" content="website" />
-<meta property="og:title" content="{{ page_title }}" />
-<meta property="og:description" content="{{ site.about }}" />
-<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/logo-share.png" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
-<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}" />
-<title>{% if page.Researchname %} {{ page.Researchname }} |{% elsif page.title %} {{ page.title }} |{% endif %}{% if include.cattitle %} {{ include.cattitle }} |{% endif %}{% if (page.title || include.cattitle) %}{{" "}}{% endif %}{{ site.title }}{% if site.brand %} | {{ site.brand }}{% endif %}</title>
+{% endif %}
+<meta property="og:title" content="{{ page_title | escape }}" />
+<meta property="og:description" content="{{ meta_desc | escape }}" />
+<meta property="og:image" content="{{ page.image | default: '/assets/img/logo-share.png' | absolute_url }}" /> <!-- WeChat requires that thumbnail image is larger than 300x300 -->
+<meta property="og:url" content="{{ page.url | absolute_url }}" />
+<meta property="og:site_name" content="{{ site.brand | default: site.title | escape }}" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ page_title | escape }}" />
+<meta name="twitter:description" content="{{ meta_desc | escape }}" />
+<meta name="twitter:image" content="{{ page.image | default: '/assets/img/logo-share.png' | absolute_url }}" />
+<title>{% if title_main %} {{ title_main }} | {% endif %}{% if include.cattitle %} {{ include.cattitle }} | {% endif %}{{ site.title }}{% if site.brand %} | {{ site.brand }}{% endif %}</title>
 <link rel="stylesheet" href="/assets/css/cate-document.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/pace-minimal.css">
 <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">

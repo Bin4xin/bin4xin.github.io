@@ -16,11 +16,11 @@ desc: 「poseidon3」
 | 字段 | 内容 |
 |------|------|
 | **报告编号** | VULN-OMS-2026-006 |
-| **漏洞等级** | <span style="color:#bc6f00;font-weight:bold">🟠 中危</span> |
+| **漏洞等级** | <span class="sev sev-mid sev-bold">🟠 中危</span> |
 | **漏洞类型** | 安全机制绕过 (Security Mechanism Bypass) |
 | **目标系统** | example-poseidon3.*****.com (Poseidon3企业应用平台) |
 | **发现日期** | 2026-07-07 |
-| **影响范围** | <span style="color:#cf222e;font-weight:bold">🔴 全部10个微服务</span> |
+| **影响范围** | <span class="sev sev-high sev-bold">🔴 全部10个微服务</span> |
 
 ---
 
@@ -88,8 +88,8 @@ curl -sk "https://example-poseidon3.*****.com/po-server/inner/getPreventBurpToke
 {: .table}
 | 字段 | 内容 | 风险等级 |
 |------|------|----------|
-| `code` | 状态码 `00000` 表示成功 | <span style="color:#1f7bdf">🔵 低</span> |
-| `data` | 防护Token数组，包含MD5格式的Token值 | <span style="color:#cf222e;font-weight:bold">🔴 高</span> |
+| `code` | 状态码 `00000` 表示成功 | <span class="sev sev-low">🔵 低</span> |
+| `data` | 防护Token数组，包含MD5格式的Token值 | <span class="sev sev-high sev-bold">🔴 高</span> |
 
 ### 3.3 Token特征分析
 
@@ -229,11 +229,11 @@ curl -sk "https://example-poseidon3.*****.com/po-server/portal/member/login/getU
 {: .table}
 | 维度 | 影响 |
 |------|------|
-| **机密性** | <span style="color:#bc6f00">🟡 中</span> — 绕过防护后可使用代理工具抓取请求数据 |
-| **完整性** | <span style="color:#bc6f00">🟡 中</span> — 绕过防护后可重放和篡改请求 |
-| **可用性** | <span style="color:#1f7bdf">🔵 低</span> — 不直接影响系统可用性 |
-| **业务影响** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 整个平台的防抓包防护机制失效 |
-| **攻击面** | <span style="color:#cf222e;font-weight:bold">🔴 极广</span> — 影响全部10个微服务 |
+| **机密性** | <span class="sev sev-mid">🟡 中</span> — 绕过防护后可使用代理工具抓取请求数据 |
+| **完整性** | <span class="sev sev-mid">🟡 中</span> — 绕过防护后可重放和篡改请求 |
+| **可用性** | <span class="sev sev-low">🔵 低</span> — 不直接影响系统可用性 |
+| **业务影响** | <span class="sev sev-high sev-bold">🔴 高</span> — 整个平台的防抓包防护机制失效 |
+| **攻击面** | <span class="sev sev-high sev-bold">🔴 极广</span> — 影响全部10个微服务 |
 
 ---
 

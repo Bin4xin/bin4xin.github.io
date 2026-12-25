@@ -6,7 +6,7 @@
         </summary>
         <ul class="db db-ns db-m db-l ma0 pa0 mt2 mt2-ns mt2-m mt0-l list">
             {% for data in node.data %}
-            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="{{ data.link }}" target="_blank">{{ data.name }}</a></li>
+            <li class="mt1 lh-6 "><a class="dotted-underline no-underline f2 fw4 footer-abstract" href="{{ data.link }}"{% if data.link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ data.name }}</a></li>
             {% endfor %}
             {% else %}
                 {% if node.desc %}

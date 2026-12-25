@@ -81,7 +81,7 @@ adc
 
 `encrypt=$(passwd -S root | sed -rn 's/.* (\w+) crypt.*/\1/p')` 
 
-<a href=""> <i class="fa fa-hand-o-down"></i></a> 
+<i class="fa fa-hand-o-down" aria-hidden="true"></i>
 
 `encrypt=$(passwd -S root | sed -rn 's/.* (\w+) 加密.*/\1/p')`
 

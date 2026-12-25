@@ -1,0 +1,41 @@
+name: gate
+
+# 提交门禁：与本地 .githooks/pre-commit 共用 scripts/gate.sh。
+# PR 上跑全量（仓库检查 + 构建 + 产物断言）；main 上再跑一次，作为部署前的独立信号。
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: repo checks + build + output assertions
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+
+      - name: Change rubygems loading
+        # 仓库 Gemfile 指向腾讯镜像，CI 里改回官方源（与 deploy.yml 保持一致）
+        run: sed -i "/^source/c source 'https://rubygems.org'" Gemfile
+
+      - name: Install dependencies
+        run: |
+          bundle config set --local path 'vendor/bundle'
+          bundle install --jobs=4 --retry=3
+
+      - name: Run gate
+        run: scripts/gate.sh --full --dest _site

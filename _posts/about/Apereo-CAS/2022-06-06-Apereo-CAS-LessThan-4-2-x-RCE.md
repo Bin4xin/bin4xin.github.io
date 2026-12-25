@@ -14,17 +14,17 @@ desc: 「Apereo CAS」
 ## CAS靶场搭建
 
 <div class="content">
-<a href="https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp" class="btn-primary btn color-border-accent-emphasis" target="blank">
+<a href="https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp" class="btn-primary btn color-border-accent-emphasis" target="_blank" rel="noopener noreferrer">
 CAS::Maven仓库地址</a>
 </div>
 ---
 <div class="content">
-<a href="https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp/4.1.6" class="btn-primary btn color-border-accent-emphasis" target="blank">
+<a href="https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp/4.1.6" class="btn-primary btn color-border-accent-emphasis" target="_blank" rel="noopener noreferrer">
 cas-server-webapp::4.1.6</a>
 </div>
 ---
 <div class="content">
-<a href="https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp/4.2.7" class="btn-primary btn color-border-accent-emphasis" target="blank">
+<a href="https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp/4.2.7" class="btn-primary btn color-border-accent-emphasis" target="_blank" rel="noopener noreferrer">
 cas-server-webapp::4.2.7</a>
 </div>
 ---

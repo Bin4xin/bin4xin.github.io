@@ -13,7 +13,7 @@ tags:
 - JavaScript
 ---
 
-在上一篇文章中[《「Jekyll开发美化」:如何添加访客次数 I》](blog/2022/Jekyll-devOps-how-to-add-vistor-and-times-I/){:target="_blank"}
+在上一篇文章中[《「Jekyll开发美化」:如何添加访客次数 I》](/blog/2022/Jekyll-devOps-how-to-add-vistor-and-times-I/){:target="_blank"}
 
 我们已经向您介绍了如何获得访客次数，这一篇我们将会把这些数据「悠雅」地利用起来，效果如下：
 
@@ -164,7 +164,7 @@ curl ${{ secrets.GA_API }} > assets/ga.json
 
 ### REF
 
-[^1]: [《「Jekyll开发美化」:如何添加访客次数 I》](blog/2022/Jekyll-devOps-how-to-add-vistor-and-times-I/){:target="_blank"}
+[^1]: [《「Jekyll开发美化」:如何添加访客次数 I》](/blog/2022/Jekyll-devOps-how-to-add-vistor-and-times-I/){:target="_blank"}
 [^2]: [从 Google Analytics 获取 Pageviews](https://cotes.page/posts/fetch-pageviews-from-google-analytics/#web-%E7%AB%AF%E5%A4%84%E7%90%86-ga-%E6%95%B0%E6%8D%AE){:target="_blank"}
 [^3]: [GAE 上创建查询](https://cotes.page/posts/fetch-pageviews-from-google-analytics/#gae-%E4%B8%8A%E5%88%9B%E5%BB%BA%E6%9F%A5%E8%AF%A2){:target="_blank"}
 [^4]: [bin4xin.github.io::deploy.yml#L46](https://github.com/Bin4xin/bin4xin.github.io/blob/main/.github/workflows/deploy.yml#L46){:target="_blank"}

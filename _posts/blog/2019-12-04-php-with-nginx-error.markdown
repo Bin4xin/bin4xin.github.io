@@ -56,7 +56,7 @@ location ~ \.php{
 ```
 直拍大腿，当初配博客服务器的时候，嫌麻烦，直接把`/etc/nginx/sites-enabled/`这行配置注释掉了，自己在http区块配了php-location-server。赶紧重新配置php-fpm：
 
-> 传送门：[「移植」ubuntu with arm.公网存储容器搭建记录](/blog/2019/Ubuntu/with/arm/)
+> 传送门：[「移植」ubuntu with arm.公网存储容器搭建记录](/blog/2019/Ubuntu-linux-with-arm/)
 
 #### 茅塞顿开
 

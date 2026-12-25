@@ -52,13 +52,13 @@
     background: var(--color-primary, #82318E);
   }
   @media (prefers-color-scheme: dark) {
-    .dp-switch-btn.is-active,
-    .dp-switch-btn.is-active:hover,
-    .dp-switch-btn.is-active:focus-visible { color: #150a19; }
+    :root:not([data-theme="light"]) .dp-switch-btn.is-active,
+    :root:not([data-theme="light"]) .dp-switch-btn.is-active:hover,
+    :root:not([data-theme="light"]) .dp-switch-btn.is-active:focus-visible { color: #150a19; }
   }
-  [data-theme="dark"] .dp-switch-btn.is-active,
-  [data-theme="dark"] .dp-switch-btn.is-active:hover,
-  [data-theme="dark"] .dp-switch-btn.is-active:focus-visible { color: #150a19; }
+  :root[data-theme="dark"] .dp-switch-btn.is-active,
+  :root[data-theme="dark"] .dp-switch-btn.is-active:hover,
+  :root[data-theme="dark"] .dp-switch-btn.is-active:focus-visible { color: #150a19; }
 </style>
 
 <div id="dual_player" class="row col-md-9-5">
@@ -76,13 +76,13 @@
         </div>
         <div class="Box-row">
             <div class="extensions extensions--video" style="top: -0.5rem">
-                <iframe src="" frameborder="no" scrolling="no" allowfullscreen="true"></iframe>
+                <iframe title="视频播放器" src="" frameborder="no" scrolling="no" allowfullscreen="true"></iframe>
             </div>
         </div>
         <div class="o3j99 qarstb"><style data-iml="1666164875063">.vcVZ7d{text-align:center}</style>
             <div class="vcVZ7d" id="gws-output-pages-elements-homepage_additional_languages__als">
                 <style data-iml="1666164875063">#gws-output-pages-elements-homepage_additional_languages__als{font-size:small;margin-bottom:24px}#SIvCob a{padding:0 3px;}</style>
-                <div><a class="oBa0Fe aciXEb" href="{{site.githubAccess}}/{{site.githubRepos}}/issues/new?labels=Inappropriate+video+feedback&template=2-bug_report.yaml&title={{page.path}}不良视频反馈/feedback" target="_blank" id="sbfblt" data-async-trigger="duf3-46" role="button">
+                <div><a class="oBa0Fe aciXEb" href="{{site.githubAccess}}/{{site.githubRepos}}/issues/new?labels=Inappropriate+video+feedback&template=2-bug_report.yaml&title={{page.path}}不良视频反馈/feedback" target="_blank" rel="noopener noreferrer" id="sbfblt" data-async-trigger="duf3-46" role="button">
                     不良视频反馈&nbsp;|&nbsp;Inappropriate video feedback. </a>
                 </div>
             </div>
@@ -132,14 +132,13 @@
             // document.getElementById(unique_id).querySelector(".bilibili").addEventListener("click", function () {
             //     this.parentElement.querySelector("iframe").src = src_b;
             // });
+            const frame = document.getElementById(unique_id).querySelector("iframe");
             btn_b.addEventListener("click", function () {
-                document.querySelector("iframe").src = src_b;
-                // this.parentElement.querySelector("iframe").src = src_b;
+                frame.src = src_b;
                 setActive(this);
             });
             btn_y.addEventListener("click", function () {
-                document.querySelector("iframe").src = src_y;
-                //this.parentElement.querySelector("iframe").src = src_y;
+                frame.src = src_y;
                 setActive(this);
             });
 

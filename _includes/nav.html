@@ -11,7 +11,7 @@
           <!-- Brand -->
           <a class="sentinel-nav-brand" href="{{ '/' | relative_url }}">
             <i class="fas fa-hat-cowboy-side sentinel-nav-logo"></i>
-            <span class="sentinel-nav-name">{{ site.brand | default: site.title }}</span>
+            <span class="sentinel-nav-name">{{ page.nav_brand | default: site.brand | default: site.title }}</span>
           </a>
           {% endif %}
           <!-- Mobile toggle -->
@@ -26,17 +26,17 @@
               {% if site.harmony %}
 
                 <li class="sentinel-nav-item {% if page.permalink == '/' %}active{% endif %}">
-                  <a href="{{ '/news/index.htm' | prepend: site.harmonyURL }}" target="blank">
+                  <a href="{{ '/news/index.htm' | prepend: site.harmonyURL }}" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-landmark"></i> CNGONGJI.CN
                   </a>
                 </li>
                 <li class="sentinel-nav-item">
-                  <a href="{{ '/news/ej.htm?page=zxzx' | prepend: site.harmonyURL }}" target="blank">
+                  <a href="{{ '/news/ej.htm?page=zxzx' | prepend: site.harmonyURL }}" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-newspaper"></i> News
                   </a>
                 </li>
                 <li class="sentinel-nav-item">
-                  <a href="{{ '/news/ej.htm?page=ztbd' | prepend: site.harmonyURL }}" target="blank">
+                  <a href="{{ '/news/ej.htm?page=ztbd' | prepend: site.harmonyURL }}" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-tags"></i> Topics
                   </a>
                 </li>
@@ -44,12 +44,12 @@
                 <span class="sentinel-nav-sep"></span>
 
                 <li class="sentinel-nav-item">
-                  <a href="{{ '/news/ej.htm?page=tbch' | prepend: site.harmonyURL }}" target="blank">
+                  <a href="{{ '/news/ej.htm?page=tbch' | prepend: site.harmonyURL }}" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-star"></i> Special Plan
                   </a>
                 </li>
                 <li class="sentinel-nav-item">
-                  <a href="http://www.19371213.com.cn" target="blank">
+                  <a href="http://www.19371213.com.cn" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-database"></i> Data Research
                   </a>
                 </li>
@@ -57,7 +57,7 @@
                 <span class="sentinel-nav-sep"></span>
 
                 <li class="sentinel-nav-item">
-                  <a href="{{ '/2016-11/29/c_135866990.htm' | prepend: site.harmonyURL }}" target="blank">
+                  <a href="{{ '/2016-11/29/c_135866990.htm' | prepend: site.harmonyURL }}" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-envelope"></i> Contact Us
                   </a>
                 </li>

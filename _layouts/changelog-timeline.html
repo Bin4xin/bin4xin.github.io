@@ -32,7 +32,7 @@ layout: index
     <div class="cl-hero-badge">BUILD LOG</div>
     <!-- <h1 class="cl-hero-title">构建历程 · Changelog</h1> -->
     <div class="cl-hero-title">
-        <i class="fa-solid fa-clock-rotate-left"></i>
+        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
         构建历程 · Changelog
     </div>
     <p class="cl-hero-sub">哨兵博客 (bin4xin.github.io) 完整构建与维护记录 · {{ cl_start_year }} – {{ cl_end_year }}</p>
@@ -75,7 +75,7 @@ layout: index
   </section>
 
   <!-- Dots 提出来，作为独立 sticky 区域 -->
-  <div class="cl-dots" id="cl-dots"></div>
+  <div class="cl-dots" id="cl-dots" role="group" aria-label="年份导航"></div>
 
   <!-- Timeline -->
   <section class="cl-timeline-wrap">
@@ -124,8 +124,19 @@ document.addEventListener('DOMContentLoaded', function(){
     d.className = 'cl-dot' + (i === yearsData.length - 1 ? ' is-active' : '');
     d.dataset.idx = i;
     d.style.setProperty('--cl-year-color', yearsData[i].color);
+    /* 圆点原先只能鼠标点：补 role/tabindex/键盘可达，类名保持不变以免动 CSS */
+    d.setAttribute('role', 'button');
+    d.setAttribute('tabindex', '0');
+    d.setAttribute('aria-label', yearsData[i].year + ' 年');
+    d.setAttribute('aria-current', i === yearsData.length - 1 ? 'true' : 'false');
     d.addEventListener('click', function(){
       if(window.clSwiper) window.clSwiper.slideTo(+this.dataset.idx);
+    });
+    d.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32){
+        e.preventDefault();
+        if(window.clSwiper) window.clSwiper.slideTo(+this.dataset.idx);
+      }
     });
     dotsBox.appendChild(d);
   });
@@ -134,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function updateDots(idx){
     dotsBox.querySelectorAll('.cl-dot').forEach(function(d, i){
       d.classList.toggle('is-active', i === idx);
+      d.setAttribute('aria-current', i === idx ? 'true' : 'false');
     });
   }
 
@@ -198,7 +210,11 @@ document.addEventListener('DOMContentLoaded', function(){
         /* strike: true = 该变更已作废（文件已删），用删除线显示且不再渲染链接 */
         html += '<span class="cl-entry-text' + (e.strike ? ' is-struck' : '') + '">' + escHtml(e.text) + '</span>';
         if(e.link && !e.strike){
-          html += '<a class="cl-entry-link" href="' + escHtml(e.link) + '" target="_blank" rel="noopener">' + escHtml(e.linkLabel || 'Link') + '</a>';
+          /* 只有外链才开新窗口；/usage/ 这类站内相对链接保持当前窗口（原来一律 target="_blank"） */
+          var isExternal = /^https?:\/\//i.test(e.link) || e.link.indexOf('//') === 0;
+          html += '<a class="cl-entry-link" href="' + escHtml(e.link) + '"' +
+                  (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+                  escHtml(e.linkLabel || 'Link') + '</a>';
         }
         html += '</div>';
         delay += 0.04;

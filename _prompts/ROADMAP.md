@@ -118,3 +118,75 @@
 - 增加 `preconnect` + `dns-prefetch`：`https://image.isisy.com`（正文外链图片）与 `https://avatars.githubusercontent.com`（头像）。
 - 重新构建：270 个页面含字体 preload，首页/更新日志为 0；`<head>` 中 preconnect/dns-prefetch 正确输出。
 - Headless Chromium 验证：`/usage/`、`/search.html` 中 `Lato-Regular-subset.woff2` 仅 1 次请求且 `initiatorType=link`（预加载命中，36,496 B），Bold/Italic 仍按需加载；首页无任何 Lato 请求；三个页面控制台均无预加载未使用警告与异常。
+
+## 无障碍（A11y）待办清单
+
+审计范围：当前构建产物的 274 个 HTML 页面 + 相关源码实现 + Headless Chromium 实测（移动端 390×844、桌面端 1280×900）。
+只收录**可复现**的问题，每条附证据；已核验为非问题的项列在末尾，避免重复排查。
+审计脚本是临时脚本（不在仓库内），复核前需先重新构建产物。
+未评估工时；优先级按「是否让辅助技术读到错误状态 / 是否阻断键盘操作」排序。状态：`[ ]` 待办。
+
+### 总览
+
+| 编号 | 待办项 | 影响面 | 优先级 | 状态 |
+| --- | --- | --- | --- | --- |
+| A11y-1 | 文档页移动端 TOC 面板 / 侧栏开关的 ARIA 状态与对话框焦点管理 | 111 个文档页 | P0 | [ ] |
+| A11y-2 | 通知横幅 `aria-labelledby` 指向不存在的 id | 149 页 / 394 处 | P1 | [ ] |
+| A11y-3 | 102 个页面缺 `<main>` 地标 | 90 篇 blog 文章 + 12 个索引/独立页 | P1 | [ ] |
+| A11y-4 | 页脚图标链接没有可见焦点指示 | 97 页 × 6 个链接 | P1 | [ ] |
+| A11y-5 | 同页多个 `<nav>` 缺少可访问名称 | 253 页 | P2 | [ ] |
+| A11y-6 | 内容层：图片缺 alt、空名链接、标题层级、表格无表头 | 见明细 | P2 | [ ] |
+| A11y-7 | 重新实现「跳到主内容」skip link | 全站 | P2 | [ ] |
+| A11y-8 | Markdown 任务列表的 disabled 复选框无关联标签 | 9 页 / 75 个 | 待定 | [ ] |
+
+### 明细
+
+- [ ] **A11y-1 文档页移动端 TOC 面板 / 侧栏开关的 ARIA 状态与对话框焦点管理**（P0，111 个文档页）
+  - 实测（390×844）：点开 TOC 后 `#doc-toc-mobile-btn` 的 `aria-expanded` 仍为 `false`、`#doc-toc-mobile-panel` 的 `aria-hidden` 仍为 `true`；点开侧栏后 `#doc-mobile-toggle` 的 `aria-expanded` 仍为 `false`；按 ESC 面板不关闭；焦点停留在按钮上，不进入面板。
+  - 成因：`assets/js/cate-document.js`（HEAD 未改动）只切换 `is-open` / `is-visible` / `is-collapsed` class，从不写 `aria-expanded` / `aria-hidden`；而 `_layouts/document.html`（未提交改动）给两个按钮加了 `aria-expanded="false"`、给面板加了 `role="dialog" aria-modal="true" aria-hidden="true"`。分组折叠按钮 `.doc-nav-group-toggle` 的 `aria-expanded` 会随交互同步（实测折叠后变 `false`），不在此列。
+  - 附带问题（HEAD 既有）：关闭态面板用 `transform: translateY(100%)` 移出视口（`assets/css/cate-document.css:1134`；移动端 `:1183` 把它从 `display: none` 改成 `display: block`），`visibility` 仍为 `visible`、无 `inert`，面板内链接可被聚焦（实测 `focused: true`，rect y=901 超出 844 视口）→ 键盘 Tab 会落到看不见的链接上；与 `aria-hidden="true"` 同时存在时自相矛盾。
+  - 验收：打开/关闭时 `aria-expanded`、`aria-hidden` 与实际状态一致；ESC 可关闭；打开时焦点移入面板、关闭后归还触发按钮；关闭态面板内元素不可聚焦（`inert` 或 `visibility: hidden`）；移动端视口与明暗主题各验证一次。
+
+- [ ] **A11y-2 通知横幅 `aria-labelledby` 指向不存在的 id**（P1，149 页 / 394 处）
+  - `_includes/common-index/index-preset.html:53`（HEAD 既有）输出 `aria-labelledby="banner-title-{{ include.msg | slugify }}"`，但横幅内没有任何 `id="banner-title-…"` 元素（产物中该 id 出现 0 次）；全站悬空 aria 引用 394 处全部来自这一条；`msg` 含 HTML 时 slug 里还会带 `br` / `strong`。
+  - 影响：`role="region"` 没有可访问名称。
+  - 验收：每个横幅实例的 `aria-labelledby` 指向页面内存在的 id（或改用 `aria-label`）；全站悬空 aria 引用 0 处。
+
+- [ ] **A11y-3 102 个页面缺 `<main>` 地标**（P1）
+  - 274 个页面中 102 个没有 `<main>`：90 篇 blog 文章（2020 年 33、2019 年 18、2021 年 13、2025 年 12、2022 年 9、2026 年 3、2024 年 1、GainPower 1；走 `layout: post` → `default`，`_layouts/post.html:2`，post.html 与 HEAD 的 default.html 都没有 `<main>`）+ 12 个索引/独立页（`404`、`blog`、`categories`、`changelog`、`daily`、`newest`、`privacy`、`search`、`sentinel-design`、`time`、`top`、`usage`）。
+  - 现状：这些页面的 `<main id="main-content">` 包装随 skip-link 一起按要求撤回，HEAD 原本就没有 `<main>`（已核对 default / common / news / blog-pagintor / index / about-default / 404）。
+  - 验收：每页恰好一个 `<main>`；不引入悬空锚点；改完重跑构建与门禁。
+
+- [ ] **A11y-4 页脚图标链接没有可见焦点指示**（P1，97 页 × 6 个链接）
+  - `assets/css/style.scss:2369` 的 `#{{footer}} a` 写 `outline: none`，该块及其后没有 `:focus` 规则；实测（`/usage/`，1280×900）6 个页脚图标链接聚焦后计算样式仍为 `outline: none 0px`、`box-shadow: none`，border 与背景不变，聚焦后的截图里图标周围没有焦点环。
+  - 影响：键盘用户看不出焦点位置（WCAG 2.4.7）。
+  - 验收：聚焦时出现可见指示（`:focus-visible` outline 或 box-shadow），明暗主题各验证一次；不改动图标尺寸与配色。
+
+- [ ] **A11y-5 同页多个 `<nav>` 缺少可访问名称**（P2，253 页）
+  - 253 个页面存在多个 `<nav>`；其中无 `aria-label` / `aria-labelledby` 的有 `.sentinel-nav`（`_includes/nav.html:7`）253 页、`.doc-nav`（`_includes/common-index/doc-nav.html:24`）111 页、`.hdr-nav`（`_primaryindex/privacy.md:376`）1 页。同页的 `help-nav`、`breadcrumb-nav`、`toc-nav`、`doc-pager` 都有名称。
+  - 验收：同页每个 `<nav>` 都有唯一名称。
+
+- [ ] **A11y-6 内容层：图片缺 alt、空名链接、标题层级、表格无表头**（P2）
+  - 图片缺 `alt`：8 张 / 5 页（均为外站图床图片，如 `about/ALL-mvn-build-errors`、`about/JRMP-Gadget`）。
+  - 空名链接：12 个 / 2 页 —— `about/ShiroDeser`（1 个 `a[href="#"]` 内只有图标）、`blog/2025/Android-Frida-Learning`（11 个链接内图片 `alt=""`）。
+  - 标题层级：无 `<h1>` 33 页；多个 `<h1>` 26 页；跳级 47 处 / 36 页（都在正文 Markdown）。
+  - 表格无表头：1 处 —— `blog/2021/memorandum-todo`（1 行 2 单元格、无 `<th>`，由 blockquote 里的 `|` 触发）。
+  - 验收：逐项清零，或在文档里记录「有意为之」的理由；只改正文，不动模板。
+
+- [ ] **A11y-7 重新实现「跳到主内容」skip link**（P2，全站）
+  - 现状：上一版已按要求整条撤回。撤回前实测的三个缺口：没有任何 `.skip-link` CSS（链接常驻可见，80×16 px 蓝色链接）；59 个 `/about/**` 页面锚点 `#main-content` 不存在（`_layouts/about-default.html` 的 `<main>` 是 `id="research-content"`）；274 页中 272 页有，首页与 `/daily/` 没有。
+  - 顺序：先定 CSS（视觉隐藏 + focus 可见）→ 统一锚点目标 → 补覆盖 → 再铺开到各布局，每步单独验收。
+
+- [ ] **A11y-8 Markdown 任务列表的 disabled 复选框无关联标签**（待定，9 页 / 75 个）
+  - 正文 `- [ ]` 渲染出的 `<input type="checkbox" class="task-list-item-checkbox" disabled>` 没有 `<label>`、`aria-label` 或 `aria-labelledby`，相邻文本未程序化关联。
+  - 待定：属内容策略（保留任务列表 / 改纯文本 / 补 `aria-label`），先定策略再动手。
+
+### 已核验为非问题（不必重复排查）
+
+- lightbox：关闭态 `inert` + `aria-hidden="true"`，打开时置 `aria-hidden="false"`，有焦点陷阱（`_includes/components/lightbox.html`）→ 静态审计里「aria-hidden 内含可聚焦元素」是误报。
+- 首页 hero video：位于 `.hero-media[aria-hidden="true"]` 内，自身 `aria-hidden="true" tabindex="-1"`、muted 无声 → 不需要 `<track>`；`prefers-reduced-motion` 已处理（JS 暂停视频 + CSS）。
+- 搜索输入框：`.search-scope .s-bar:focus-within` 会改边框色与 `box-shadow` → 有可见焦点指示。
+- 文档页分组折叠、about 侧栏、搜索下拉的 `aria-expanded` / `aria-hidden` 均随交互同步。
+- 全站：`<html lang>` 齐全；无重复 id；无 `tabindex` 大于 0；viewport 无 `user-scalable=no` 或 `maximum-scale` 小于 2；`<iframe>` 均有 `title`。
+- 对比度：本轮 6 页 × 明暗实测 FAIL 0（渐变背景与渐变字项按元素级截图复核）。
+- `/time` 的 FlipClock 无 reduced-motion 处理：数字翻牌属内容更新而非动效，暂不列为待办。

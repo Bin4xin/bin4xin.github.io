@@ -16,7 +16,7 @@ desc: 「poseidon3」
 | 字段 | 内容 |
 |------|------|
 | **报告编号** | VULN-OMS-2026-004 |
-| **漏洞等级** | <span style="color:#bc6f00;font-weight:bold">🟠 中危</span> |
+| **漏洞等级** | <span class="sev sev-mid sev-bold">🟠 中危</span> |
 | **漏洞类型** | 用户名枚举 (Username Enumeration) |
 | **目标系统** | example-poseidon3.*****.com (Poseidon3企业应用平台) |
 | **发现日期** | 2026-07-07 |
@@ -66,17 +66,17 @@ poServer.post("/portal/member/userRegister/checkUserName", params);
 {: .table}
 | 请求用户名 | 响应状态 | 含义 |
 |-----------|----------|------|
-| `admin` | 返回"用户名已存在"或特定状态码 | <span style="color:#cf222e;font-weight:bold">🔴 用户名有效（已注册）</span> |
-| `nonexistuser12345` | 返回"用户名可用"或不同状态码 | <span style="color:#1f7bdf">🔵 用户名不存在</span> |
+| `admin` | 返回"用户名已存在"或特定状态码 | <span class="sev sev-high sev-bold">🔴 用户名有效（已注册）</span> |
+| `nonexistuser12345` | 返回"用户名可用"或不同状态码 | <span class="sev sev-low">🔵 用户名不存在</span> |
 
 ### 3.2 敏感字段解读
 
 {: .table}
 | 信息 | 攻击利用价值 |
 |------|-------------|
-| 有效用户名列表 | <span style="color:#cf222e;font-weight:bold">🔴 作为暴力破解的输入字典</span> |
-| 系统用户命名规则 | <span style="color:#bc6f00;font-weight:bold">🟠 推断用户名生成模式（如姓名拼音、工号等）</span> |
-| 账号存在性确认 | <span style="color:#bc6f00;font-weight:bold">🟠 用于定向钓鱼攻击和社会工程</span> |
+| 有效用户名列表 | <span class="sev sev-high sev-bold">🔴 作为暴力破解的输入字典</span> |
+| 系统用户命名规则 | <span class="sev sev-mid sev-bold">🟠 推断用户名生成模式（如姓名拼音、工号等）</span> |
+| 账号存在性确认 | <span class="sev sev-mid sev-bold">🟠 用于定向钓鱼攻击和社会工程</span> |
 
 {% include common-index/index-preset.html level="error" msg="警告：用户名枚举是暴力破解和撞库攻击的关键前置步骤，一旦有效用户名列表泄露，攻击者可大幅缩小密码爆破范围，提高攻击成功率。" %}
 
@@ -197,10 +197,10 @@ for user in common_users:
 {: .table}
 | 维度 | 影响 |
 |------|------|
-| **机密性** | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> — 泄露系统有效用户名 |
-| **完整性** | <span style="color:#1f7bdf">🔵 低</span> — 不直接导致数据篡改 |
-| **可用性** | <span style="color:#1f7bdf">🔵 低</span> — 不直接影响系统可用性 |
-| **业务影响** | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> — 为暴力破解和撞库攻击提供前提条件 |
+| **机密性** | <span class="sev sev-mid sev-bold">🟠 中</span> — 泄露系统有效用户名 |
+| **完整性** | <span class="sev sev-low">🔵 低</span> — 不直接导致数据篡改 |
+| **可用性** | <span class="sev sev-low">🔵 低</span> — 不直接影响系统可用性 |
+| **业务影响** | <span class="sev sev-mid sev-bold">🟠 中</span> — 为暴力破解和撞库攻击提供前提条件 |
 
 ---
 

@@ -204,9 +204,12 @@
     color: black;
     text-shadow: none; }
 @media (prefers-color-scheme: dark) {
-    .flip-clock-divider .flip-clock-label {
+    :root:not([data-theme="light"]) .flip-clock-divider .flip-clock-label {
         color: white; /* 在暗黑模式下设置颜色为白色 */
     }
+}
+:root[data-theme="dark"] .flip-clock-divider .flip-clock-label {
+    color: white;
 }
 .flip-clock-divider.minutes .flip-clock-label {
     right: -88px; }

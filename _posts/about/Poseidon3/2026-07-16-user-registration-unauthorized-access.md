@@ -16,7 +16,7 @@ desc: 「poseidon3」
 | 字段 | 内容 |
 |------|------|
 | **报告编号** | VULN-OMS-2026-001 |
-| **漏洞等级** | <span style="color:#cf222e;font-weight:bold">🔴 高危</span> |
+| **漏洞等级** | <span class="sev sev-high sev-bold">🔴 高危</span> |
 | **漏洞类型** | 未授权访问 (Broken Access Control) |
 | **目标系统** | example-poseidon3.*****.com (Poseidon3企业应用平台) |
 | **发现日期** | 2026-07-07 |
@@ -64,20 +64,20 @@ poServer.post("/portal/member/userRegister/registerSubmit", params);
 {: .table}
 | 功能 | 暴露内容 | 风险等级 |
 |------|---------|----------|
-| 用户注册（registerSubmit） | 可创建任意用户名账号，无需认证 | <span style="color:#cf222e;font-weight:bold">🔴 极高</span> |
-| 用户名检查（checkUserName） | 可枚举已注册用户名，辅助社工/撞库 | <span style="color:#bc6f00;font-weight:bold">🟠 高</span> |
+| 用户注册（registerSubmit） | 可创建任意用户名账号，无需认证 | <span class="sev sev-high sev-bold">🔴 极高</span> |
+| 用户名检查（checkUserName） | 可枚举已注册用户名，辅助社工/撞库 | <span class="sev sev-mid sev-bold">🟠 高</span> |
 
 ### 3.2 防护缺失一览
 
 {: .table}
 | 防护措施 | 状态 |
 |---------|------|
-| CAS SSO 认证保护 | <span style="color:#cf222e">❌ 未启用</span> |
-| 接口级别 Token/Session 校验 | <span style="color:#cf222e">❌ 未实现</span> |
-| 图形验证码/行为验证码 | <span style="color:#cf222e">❌ 未配置</span> |
-| 邮箱/手机号验证 | <span style="color:#cf222e">❌ 未实现</span> |
-| 注册频率限制 | <span style="color:#cf222e">❌ 未实现</span> |
-| 管理员审批流程 | <span style="color:#cf222e">❌ 未实现</span> |
+| CAS SSO 认证保护 | <span class="sev sev-high">❌ 未启用</span> |
+| 接口级别 Token/Session 校验 | <span class="sev sev-high">❌ 未实现</span> |
+| 图形验证码/行为验证码 | <span class="sev sev-high">❌ 未配置</span> |
+| 邮箱/手机号验证 | <span class="sev sev-high">❌ 未实现</span> |
+| 注册频率限制 | <span class="sev sev-high">❌ 未实现</span> |
+| 管理员审批流程 | <span class="sev sev-high">❌ 未实现</span> |
 
 {% include common-index/index-preset.html level="error" msg="警告：上述6项防护措施全部缺失，攻击者可零成本、全自动地批量注册账号，建议将此漏洞列为最高优先级修复项。" %}
 
@@ -208,10 +208,10 @@ for i in range(1, 10000):
 {: .table}
 | 维度 | 影响 |
 |------|------|
-| **机密性** | <span style="color:#1f7bdf">🔵 低</span> — 不直接泄露数据 |
-| **完整性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 可篡改系统用户体系，注入恶意账号 |
-| **可用性** | <span style="color:#bc6f00">🟡 中</span> — 批量注册可导致数据库膨胀，影响系统性能 |
-| **业务影响** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 绕过正常用户注册审批流程，威胁平台账号安全 |
+| **机密性** | <span class="sev sev-low">🔵 低</span> — 不直接泄露数据 |
+| **完整性** | <span class="sev sev-high sev-bold">🔴 高</span> — 可篡改系统用户体系，注入恶意账号 |
+| **可用性** | <span class="sev sev-mid">🟡 中</span> — 批量注册可导致数据库膨胀，影响系统性能 |
+| **业务影响** | <span class="sev sev-high sev-bold">🔴 高</span> — 绕过正常用户注册审批流程，威胁平台账号安全 |
 
 ---
 

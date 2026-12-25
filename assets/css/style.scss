@@ -19,6 +19,7 @@ $color_primary_rgb: 92,48,125;
 $color_secondary_dark: #ddd;
 $color_link_dark: #6793cf;
 $color_link_hover: #62bbe7;
+$color_link_hover_light: #0550ae;
 $color_footer_heading: #ffffff;
 $color_footer_content: #bfc9d3;
 $font_default: 'Lato', 'Hiragino Sans GB', 'Source Han Sans SC', 'Source Han Sans CN', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', 'WenQuanYi Micro Hei', '微软雅黑', sans-serif;
@@ -36,7 +37,7 @@ $color_row_hover: $color_row_hover_dark;
 $color_thu_purple: #82318E;
 $color_grey: #555;
 $color_secondary: #384452;
-$color_link: #088acb;
+$color_link: #0969da;
 $color_navbar_bg: #d3d3d3;
 $color_row_hover: #e0f3fc;
 $color_bg_dark: #222;
@@ -58,24 +59,38 @@ html {
 }
 
 
+// 暗色样式：系统暗色（且未手动指定 light）或手动指定 dark。
+// 输出 `:root:not([data-theme="light"]) &` 与 `:root[data-theme="dark"] &`
+// 两个分支，两者都与系统偏好无关时保持独立。
 @mixin dark {
   {% unless site.issue %}
-    @media (prefers-color-scheme: dark) {
-        @content
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @content
     }
+  }
+  :root[data-theme="dark"] & {
+    @content
+  }
   {% else %}
   @content
   {% endunless %}
 }
 
-// 新增：支持手动主题切换 (body.theme-dark / body.theme-light)
-@mixin manual-dark {
+// 顶层暗色块（选择器写在 @content 内部时使用，不能带 `&`）。
+@mixin dark-root {
+  {% unless site.issue %}
   @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      @content
+    }
+  }
+  :root[data-theme="dark"] {
     @content
   }
-  body.theme-dark & {
-    @content
-  }
+  {% else %}
+  @content
+  {% endunless %}
 }
 
 // CSS 变量回退到 SCSS 变量 (当 JS 设置了 CSS 变量时使用，否则回退到 SCSS 变量)
@@ -84,7 +99,7 @@ html {
   --color-bg: #{if($color_bg_dark, $color_bg_dark, #fff)};
   --color-text: #{if($color_secondary, $color_secondary, #384452)};
   --color-primary: #{$color_thu_purple};
-  --color-link: #{if($color_link, $color_link, #088acb)};
+  --color-link: #{if($color_link, $color_link, #0969da)};
 }
 
 // 基础 CSS 变量定义 (由 JS 动态更新)
@@ -97,25 +112,13 @@ html {
   --color-bg: #ffffff;
   --color-text: #384452;
   --color-primary: #82318E;
-  --color-link: #088acb;
+  --color-link: #0969da;
   --color-navbar-bg: #d3d3d3;
   --color-code-bg: #f6f8fa;
 }
 
-// 深色模式 CSS 变量
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #222;
-    --color-text: #ddd;
-    --color-primary: #C353D3;
-    --color-link: #6793cf;
-    --color-navbar-bg: #1a1a1a;
-    --color-code-bg: #1e1e1e;
-  }
-}
-
-// 手动深色主题覆盖
-body.theme-dark {
+// 深色模式 CSS 变量（系统暗色且未手动选浅色，或手动选深色）
+@include dark-root {
   --color-bg: #222;
   --color-text: #ddd;
   --color-primary: #C353D3;
@@ -124,17 +127,10 @@ body.theme-dark {
   --color-code-bg: #1e1e1e;
 }
 
-body.theme-dark .emcav{
-  background: rgba(255, 255, 255, 0.15);
-}
-// 手动浅色主题覆盖
-body.theme-light {
-  --color-bg: #ffffff;
-  --color-text: #384452;
-  --color-primary: #82318E;
-  --color-link: #088acb;
-  --color-navbar-bg: #d3d3d3;
-  --color-code-bg: #f6f8fa;
+.emcav {
+  @include dark {
+    background: rgba(255, 255, 255, 0.15);
+  }
 }
 
 // 主题切换过渡动画
@@ -390,7 +386,7 @@ body {
   --banner-border: rgba(74, 194, 107, 0.4);
   --banner-icon-color: #08882b;
 }
-@media (prefers-color-scheme: dark) {
+@include dark-root {
   .gh-banner {
       --banner-bg: #1c2a3e;
       --banner-border: #2d4a6e;
@@ -517,7 +513,7 @@ body {
 /* ══════════════════════════════════════════
     GitHub Primer Tokens — Dark
     ══════════════════════════════════════════ */
-@media (prefers-color-scheme: dark) {
+@include dark-root {
     .banner-feedback {
         --bg-default: #0d1117;
         --bg-subtle: #161b22;
@@ -566,7 +562,7 @@ body {
     animation: bannerReveal 0.45s cubic-bezier(0.33, 1, 0.68, 1) 0.1s forwards;
 }
 
-@media (prefers-color-scheme: dark) {
+@include dark-root {
     .banner-feedback {
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
@@ -2150,9 +2146,10 @@ csmall {
   */
 .tooltipped {
   position: relative!important;
-  box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 200%), 0 6px 20px 0 rgba(0, 0, 0, 190%);
+  /* 200%/190% 会被浏览器夹到 alpha=1（纯黑不透明），原意是 0.20 / 0.19 */
+  box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
   @include dark{
-    box-shadow: 0 8px 17px 0 rgba(136, 32, 134, 200%), 0 6px 20px 0 rgba(136, 32, 134, 190%);
+    box-shadow: 0 8px 17px 0 rgba(136, 32, 134, 0.2), 0 6px 20px 0 rgba(136, 32, 134, 0.19);
     //box-shadow: 0 8px 17px 0 rgba(2, 0, 50, 200%), 0 6px 20px 0 rgba(2, 0, 50, 190%);
   }
 }
@@ -2271,7 +2268,7 @@ devsite-header .devsite-collapsible-section, devsite-header[no-lower-row][fixed]
   color: var(--color-btn-text);
   background-color: var(--color-btn-bg);
   @include dark{
-    color: var(--color-accent-emphasis);
+    color: #58a6ff;
     background-color: var(--color-btn-bg-dark);
   }
 }
@@ -2401,7 +2398,7 @@ pre {
 }
 
 /* 深色模式适配 */
-@media (prefers-color-scheme: dark) {
+@include dark-root {
   .highlight,
   pre {
     color: #e6e6e6 !important;
@@ -2440,7 +2437,7 @@ nav.pagination span {
   color: #fff;
   cursor: default;
 }
-@media (prefers-color-scheme: dark) {
+@include dark-root {
   nav.pagination a, nav.pagination span {
     background: #23272e;
     color: #90cdf4;
@@ -2463,6 +2460,11 @@ nav.pagination span {
   //max-width: 245px;
   //background: #fff;
   width: 100%;
+  /* 这条规则在输出顺序上晚于 _structure.scss 的 .toc-sidebar（@import 在 1414 行），
+     同特异性下会覆盖它；width:100% 因此把目录撑到实测 388.844px。
+     补上 max-width/flex-shrink，让 280px 的设计宽度重新生效。 */
+  max-width: 280px;
+  flex-shrink: 0;
   box-sizing: border-box;
   // border-radius: 10px;
   // box-shadow: 0 2px 12px #000000;
@@ -2498,7 +2500,7 @@ nav.pagination span {
   --s-hit-bg: rgba(9, 105, 218, .16);
 }
 
-@media (prefers-color-scheme: dark) {
+@include dark-root {
   .search-scope {
       --s-bg: #0d1117;
       --s-border: #30363d;
@@ -2649,7 +2651,7 @@ nav.pagination span {
 
 .search-scope .s-dropdown.open { display: block; }
 
-@media (prefers-color-scheme: dark) {
+@include dark-root {
   .search-scope .s-dropdown { box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 }
 
@@ -2748,7 +2750,7 @@ nav.pagination span {
   text-align: center;
 }
 
-@media (prefers-color-scheme: dark) {
+@include dark-root {
   .search-page {
       --sp-text: #e6edf3;
       --sp-muted: #8b949e;
@@ -3261,6 +3263,14 @@ body, .post-content, .article-content {
   font-family: 'Lato', 'Hiragino Sans GB', 'Source Han Sans SC', 'Source Han Sans CN', 'Noto Sans CJK SC', 'WenQuanYi Zen Hei', 'WenQuanYi Micro Hei', '微软雅黑', sans-serif;
 }
 
+/* 文章内宽表格在自身内部横向滚动，避免撑破页面（文档页有同款规则） */
+.post-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* ══════════════════════════════════════════
    Download Panel
    ══════════════════════════════════════════ */
@@ -3295,17 +3305,20 @@ body, .post-content, .article-content {
   .download-title pointer {
     cursor: pointer;
   }
-  details {
+  /* 这三条原本漏在 .download-wrap 作用域之外（花括号深度 0），全局生效后会把
+     页脚 <summary> 的颜色压成 var(--doc-text-strong)（实测 rgb(0,0,0)，页脚文本是
+     rgb(101,109,118)）。.download-wrap 在构建产物里出现 0 次，重新挂回作用域即可。 */
+  .download-wrap details {
     margin: 0;
   }
-  summary {
+  .download-wrap summary {
     font-size: .85rem;
     font-weight: 600;
     color: var(--doc-text-strong);
     padding: 8px 0;
     list-style: none;
   }
-  summary::-webkit-details-marker {
+  .download-wrap summary::-webkit-details-marker {
     display: none;
   }
   
@@ -3773,6 +3786,21 @@ html:not(:has(.doc-wrapper)) {
   }
   
   /* ── Nav List ── */
+  /* 包裹层是 .sentinel-nav-inner 的 flex 项：默认 min-width:auto 会把它锁在
+     min-content 宽度上，无法收缩，于是把 .sentinel-nav-right 顶出视口
+     （768px 实测 docScrollW=907；~992px 时 RSS 项被盖住且点不到）。
+     min-width:0 + overflow-x:auto 让它在自身内部滚动，与 cate-document.css
+     .doc-breadcrumb .sentinel-nav-list-wrap 的做法一致。 */
+  .sentinel-nav-list-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sentinel-nav-list-wrap::-webkit-scrollbar {
+    display: none;
+  }
   .sentinel-nav-list {
     display: flex;
     align-items: center;
@@ -3781,6 +3809,11 @@ html:not(:has(.doc-wrapper)) {
     margin: 0;
     padding: 0;
     flex: 1;
+    /* 滚动容器上移到包裹层：ul 自身不再裁切，保持 max-content 让条目不换行，
+       由包裹层横向滚动；padding-bottom 1px 保住 active 下划线（bottom:-1px）。 */
+    overflow-x: visible;
+    min-width: max-content;
+    padding-bottom: 1px;
   }
   .sentinel-nav-item {
     margin: 0;
@@ -3833,7 +3866,7 @@ html:not(:has(.doc-wrapper)) {
   
   /* Light theme nav items */
   [data-theme="light"] .sentinel-nav-item a {
-    color: rgba(0, 0, 0, .5);
+    color: #57606a;
   }
   [data-theme="light"] .sentinel-nav-item a:hover {
     color: #000;
@@ -3845,7 +3878,7 @@ html:not(:has(.doc-wrapper)) {
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme]) .sentinel-nav-item a {
-      color: rgba(0, 0, 0, .5);
+      color: #57606a;
     }
     :root:not([data-theme]) .sentinel-nav-item a:hover {
       color: #000;
@@ -3904,7 +3937,7 @@ html:not(:has(.doc-wrapper)) {
   }
   [data-theme="light"] .sentinel-nav-right a,
   [data-theme="light"] .sentinel-nav-right button {
-    color: rgba(0, 0, 0, .5);
+    color: #57606a;
   }
   [data-theme="light"] .sentinel-nav-right a:hover,
   [data-theme="light"] .sentinel-nav-right button:hover {
@@ -3914,7 +3947,7 @@ html:not(:has(.doc-wrapper)) {
   @media (prefers-color-scheme: light) {
     :root:not([data-theme]) .sentinel-nav-right a,
     :root:not([data-theme]) .sentinel-nav-right button {
-      color: rgba(0, 0, 0, .5);
+      color: #57606a;
     }
     :root:not([data-theme]) .sentinel-nav-right a:hover,
     :root:not([data-theme]) .sentinel-nav-right button:hover {
@@ -3933,14 +3966,10 @@ html:not(:has(.doc-wrapper)) {
     .sentinel-nav-inner {
       padding: 0 16px;
     }
+    /* 横向滚动由 .sentinel-nav-list-wrap 负责，ul 不再是滚动容器 */
     .sentinel-nav-list {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      overflow-x: visible;
       gap: 1px;
-    }
-    .sentinel-nav-list::-webkit-scrollbar {
-      display: none;
     }
     .sentinel-nav-item a {
       padding: 6px 10px;
@@ -3977,7 +4006,7 @@ html:not(:has(.doc-wrapper)) {
     }
     [data-theme="light"] .sentinel-nav-toggle {
       border-color: rgba(0, 0, 0, .1);
-      color: rgba(0, 0, 0, .5);
+      color: #57606a;
     }
     [data-theme="light"] .sentinel-nav-toggle:hover {
       background: rgba(0, 0, 0, .04);
@@ -3986,7 +4015,7 @@ html:not(:has(.doc-wrapper)) {
     @media (prefers-color-scheme: light) {
       :root:not([data-theme]) .sentinel-nav-toggle {
         border-color: rgba(0, 0, 0, .1);
-        color: rgba(0, 0, 0, .5);
+        color: #57606a;
       }
       :root:not([data-theme]) .sentinel-nav-toggle:hover {
         background: rgba(0, 0, 0, .04);
@@ -4005,6 +4034,8 @@ html:not(:has(.doc-wrapper)) {
     .sentinel-nav-list {
       flex-wrap: wrap;
       padding: 4px 0 8px;
+      /* 汉堡菜单展开后条目要能换行，不能再被 min-width:max-content 撑宽 */
+      min-width: 0;
     }
     .sentinel-nav-sep {
       display: none;
@@ -4012,7 +4043,22 @@ html:not(:has(.doc-wrapper)) {
   }
   
   @media print {
-    .sentinel-nav {
-      display: none;
+    .sentinel-nav,
+    .no-print {
+      display: none !important;
     }
   }
+/* ══════════════════════════════════════════
+   漏洞等级标签（替代文章里写死的内联颜色）
+   原先 <span style="color:#cf222e"> 之类在暗色底上对比度不足（2.97~4.1），
+   改为随主题切换的 class。
+   ══════════════════════════════════════════ */
+.sev-bold { font-weight: 700; }
+.sev-high { color: #cf222e; }
+.sev-mid  { color: #9a6700; }
+.sev-low  { color: #0969da; }
+@include dark-root {
+  .sev-high { color: #ff7b72; }
+  .sev-mid  { color: #e3b341; }
+  .sev-low  { color: #58a6ff; }
+}

@@ -33,7 +33,7 @@
   --doc-border-hover: #333333;
   --doc-text: #f0f0f0;
   --doc-text-strong: #ffffff;
-  --doc-muted: #7a7a7a;
+  --doc-muted: #8b949e;
   --doc-muted-hover: #aaaaaa;
   --doc-accent: #bf5af2;
   --doc-accent-dim: rgba(191, 90, 242, 0.1);
@@ -54,6 +54,15 @@
   --doc-shadow: rgba(0, 0, 0, 0.5);
   --doc-overlay: rgba(0, 0, 0, 0.6);
   --doc-table-head-bg: #141414;
+  --doc-badge-draft-fg: #f5a623;
+  --doc-badge-new-fg: #30d158;
+  --doc-badge-updated-fg: #0a84ff;
+  --doc-badge-deprecated-fg: #ff453a;
+  --doc-badge-wip-fg: #bf5af2;
+  --doc-badge-review-fg: #64d2ff;
+  --doc-badge-hot-fg: #ff6b35;
+  --doc-badge-stable-fg: #5e5ce6;
+  --doc-badge-todo-fg: #ac8e68;
 }
 
 /* ══════════════════════════════════════════
@@ -68,7 +77,7 @@
   --doc-border-hover: #cccccc;
   --doc-text: #1a1a1a;
   --doc-text-strong: #000000;
-  --doc-muted: #6e6e6e;
+  --doc-muted: #57606a;
   --doc-muted-hover: #333333;
   --doc-accent: #7b2fbe;
   --doc-accent-dim: rgba(123, 47, 190, 0.08);
@@ -89,6 +98,15 @@
   --doc-shadow: rgba(0, 0, 0, 0.12);
   --doc-overlay: rgba(0, 0, 0, 0.35);
   --doc-table-head-bg: #f0f0f0;
+  --doc-badge-draft-fg: #7d4e00;
+  --doc-badge-new-fg: #116329;
+  --doc-badge-updated-fg: #0550ae;
+  --doc-badge-deprecated-fg: #a40e26;
+  --doc-badge-wip-fg: #6f42c1;
+  --doc-badge-review-fg: #0550ae;
+  --doc-badge-hot-fg: #a8320f;
+  --doc-badge-stable-fg: #3d3ac4;
+  --doc-badge-todo-fg: #6b4f2f;
 }
 
 /* ══════════════════════════════════════════
@@ -104,7 +122,7 @@
     --doc-border-hover: #cccccc;
     --doc-text: #1a1a1a;
     --doc-text-strong: #000000;
-    --doc-muted: #6e6e6e;
+    --doc-muted: #57606a;
     --doc-muted-hover: #333333;
     --doc-accent: #7b2fbe;
     --doc-accent-dim: rgba(123, 47, 190, 0.08);
@@ -125,6 +143,15 @@
     --doc-shadow: rgba(0, 0, 0, 0.12);
     --doc-overlay: rgba(0, 0, 0, 0.35);
     --doc-table-head-bg: #f0f0f0;
+    --doc-badge-draft-fg: #7d4e00;
+    --doc-badge-new-fg: #116329;
+    --doc-badge-updated-fg: #0550ae;
+    --doc-badge-deprecated-fg: #a40e26;
+    --doc-badge-wip-fg: #6f42c1;
+    --doc-badge-review-fg: #0550ae;
+    --doc-badge-hot-fg: #a8320f;
+    --doc-badge-stable-fg: #3d3ac4;
+    --doc-badge-todo-fg: #6b4f2f;
   }
 }
 
@@ -424,63 +451,63 @@
 
 /* ── Draft ── */
 .doc-nav-badge--draft {
-  color: #f5a623;
+  color: var(--doc-badge-draft-fg);
   background: rgba(245, 166, 35, 0.1);
   border: 1px solid rgba(245, 166, 35, 0.25);
 }
 
 /* ── New ── */
 .doc-nav-badge--new {
-  color: #30d158;
+  color: var(--doc-badge-new-fg);
   background: rgba(48, 209, 88, 0.1);
   border: 1px solid rgba(48, 209, 88, 0.25);
 }
 
 /* ── Updated ── */
 .doc-nav-badge--updated {
-  color: #0a84ff;
+  color: var(--doc-badge-updated-fg);
   background: rgba(10, 132, 255, 0.1);
   border: 1px solid rgba(10, 132, 255, 0.25);
 }
 
 /* ── Deprecated / EOL ── */
 .doc-nav-badge--deprecated {
-  color: #ff453a;
+  color: var(--doc-badge-deprecated-fg);
   background: rgba(255, 69, 58, 0.1);
   border: 1px solid rgba(255, 69, 58, 0.25);
 }
 
 /* ── Work In Progress ── */
 .doc-nav-badge--wip {
-  color: #bf5af2;
+  color: var(--doc-badge-wip-fg);
   background: rgba(191, 90, 242, 0.1);
   border: 1px solid rgba(191, 90, 242, 0.25);
 }
 
 /* ── Under Review ── */
 .doc-nav-badge--review {
-  color: #64d2ff;
+  color: var(--doc-badge-review-fg);
   background: rgba(100, 210, 255, 0.1);
   border: 1px solid rgba(100, 210, 255, 0.25);
 }
 
 /* ── Hot ── */
 .doc-nav-badge--hot {
-  color: #ff6b35;
+  color: var(--doc-badge-hot-fg);
   background: rgba(255, 107, 53, 0.1);
   border: 1px solid rgba(255, 107, 53, 0.25);
 }
 
 /* ── Stable ── */
 .doc-nav-badge--stable {
-  color: #5e5ce6;
+  color: var(--doc-badge-stable-fg);
   background: rgba(94, 92, 230, 0.1);
   border: 1px solid rgba(94, 92, 230, 0.25);
 }
 
 /* ── Todo ── */
 .doc-nav-badge--todo {
-  color: #ac8e68;
+  color: var(--doc-badge-todo-fg);
   background: rgba(172, 142, 104, 0.1);
   border: 1px solid rgba(172, 142, 104, 0.25);
 }
@@ -571,7 +598,7 @@
   color: var(--doc-accent);
 }
 .doc-breadcrumb-sep {
-  color: var(--doc-border);
+  color: var(--doc-muted);
   transition: color 0.3s ease;
 }
 /* The site nav embedded in the breadcrumb must be allowed to shrink and
@@ -2346,17 +2373,20 @@ html {
 .download-title pointer {
   cursor: pointer;
 }
-details {
+/* 与 style.scss 同一处泄漏：details/summary 原本属于 Download Panel 组件，
+   却在顶层生效，会把页脚 <summary> 压成 var(--doc-text-strong)（实测黑色）。
+   重新挂回 .download-wrap 作用域（该类在构建产物里出现 0 次）。 */
+.download-wrap details {
   margin: 0;
 }
-summary {
+.download-wrap summary {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--doc-text-strong);
   padding: 8px 0;
   list-style: none;
 }
-summary::-webkit-details-marker {
+.download-wrap summary::-webkit-details-marker {
   display: none;
 }
 
@@ -2611,7 +2641,7 @@ csmall a {
     --d5-amber: #f59e0b;
     --d5-cyan: #22d3ee;
     --d5-txt: #e2e8f0;
-    --d5-dim: #64748b;
+    --d5-dim: #94a3b8;
     --d5-mono: 'JetBrains Mono', 'Consolas', monospace;
     --d5-sans: -apple-system, 'Segoe UI', system-ui, 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   
@@ -2720,7 +2750,9 @@ csmall a {
     border: 1px solid var(--d5-line);
     border-radius: 12px;
     padding: 12px 14px;
-    opacity: .55;
+    /* 未到达节点原本是 .55：10px 的 .d5-n / .d5-d 叠加透明度后有效对比度只有
+       2.6~3.0（低于 4.5）。提到 .85 后全部达标（最暗的 fr-broker 色已同步调亮）。 */
+    opacity: .85;
     transition: opacity .4s ease, border-color .4s ease,
                 box-shadow .4s ease, transform .4s ease;
   }
@@ -2757,9 +2789,9 @@ csmall a {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #475569;
+    color: var(--d5-dim);
     font-size: 13px;
-    opacity: .55;
+    opacity: .85;
     height: 22px;
     transform: rotate(90deg);
     transition: opacity .4s ease, color .4s ease;
@@ -2768,7 +2800,7 @@ csmall a {
   /* 每个节点色相 */
   #de5er1um-viz .d5-node[data-id="fr-att"]     .d5-n { color: #22d3ee; }
   #de5er1um-viz .d5-node[data-id="fr-payload"] .d5-n { color: #38bdf8; }
-  #de5er1um-viz .d5-node[data-id="fr-broker"]  .d5-n { color: #818cf8; }
+  #de5er1um-viz .d5-node[data-id="fr-broker"]  .d5-n { color: #a5b4fc; }
   #de5er1um-viz .d5-node[data-id="fr-queue"]   .d5-n { color: #a78bfa; }
   #de5er1um-viz .d5-node[data-id="fr-route"]   .d5-n { color: #f472b6; }
   #de5er1um-viz .d5-node[data-id="fr-convert"] .d5-n { color: #fbbf24; }
@@ -2982,4 +3014,20 @@ csmall a {
   @keyframes d5-pulse {
     0%, 100% { opacity: .3; }
     50%      { opacity: 1; }
+  }
+
+  /* d5 头部/流程/右栏依赖 `animation: d5-fadeUp ... forwards` 才能从 opacity:0
+     变成可见。一旦动画被禁用（prefers-reduced-motion、用户样式或扩展），
+     内容会永久不可见，这里兜底直接显示。 */
+  @media (prefers-reduced-motion: reduce) {
+    #de5er1um-viz .d5-header,
+    #de5er1um-viz .d5-flow,
+    #de5er1um-viz .d5-right {
+      opacity: 1;
+      animation: none;
+    }
+
+    #de5er1um-viz .d5-node.d5-live::after {
+      animation: none;
+    }
   }

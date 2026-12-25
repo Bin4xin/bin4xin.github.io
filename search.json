@@ -1,11 +1,19 @@
 ---
 ---
-[{% for post in site.posts %}{% unless post.layout == "encrypt" %}
-    {"title"    : "{% if post.Researchname %}{{ post.Researchname}}{% else %}{{ post.title | escape }}{% endif %}",
-    "category" : "{{ post.category }}",
-    "tags"     : "{{ post.tags | join: ', ' }}",
-    "url"      : "{{ site.baseurl }}{{ post.url }}",
-    "date"     : "{{ post.date | date: "%b %-d, %Y" }}",
-    "content"  : "{{ post.content | strip_html | replace :' ', '' | strip_newlines | jsonify |base64_encode}}"
-  }{% unless forloop.last %},{% endunless %}{% endunless %}
-{% endfor %}]
+{%- comment -%}
+全站搜索索引。
+- 覆盖 site.posts 与 site.document（此前只索引 posts，110 篇文档在 /search 里搜不到）；
+- 所有字段统一 | escape：结果模板经 innerHTML 渲染，未转义的 Researchname/category/tags
+  会构成存储型 XSS，同时未转义的引号会直接产出非法 JSON；
+- 用 sep 变量代替 forloop.last 生成逗号，避免集合拼接后出现尾逗号。
+{%- endcomment -%}
+{%- assign items = site.posts | concat: site.document -%}
+{%- assign sep = "" -%}
+[{% for post in items %}{% unless post.layout == "encrypt" %}{{ sep }}
+    {"title"    : "{% if post.Researchname %}{{ post.Researchname | escape }}{% else %}{{ post.title | escape }}{% endif %}",
+     "category" : "{{ post.category | default: post.categories.first | default: post.collection | default: 'document' | escape }}",
+     "tags"     : "{{ post.tags | join: ', ' | escape }}",
+     "url"      : "{{ site.baseurl }}{{ post.url | escape }}",
+     "date"     : "{{ post.date | date: "%b %-d, %Y" }}",
+     "content"  : "{{ post.content | strip_html | replace: ' ', '' | strip_newlines | jsonify | base64_encode }}"}
+{%- assign sep = "," -%}{% endunless %}{% endfor %}]

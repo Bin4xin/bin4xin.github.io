@@ -16,7 +16,7 @@ desc: 「poseidon3」
 | 字段 | 内容 |
 |------|------|
 | **报告编号** | VULN-OMS-2026-003 |
-| **漏洞等级** | <span style="color:#bc6f00;font-weight:bold">🟠 中危</span> |
+| **漏洞等级** | <span class="sev sev-mid sev-bold">🟠 中危</span> |
 | **漏洞类型** | 信息泄露 (Information Disclosure) |
 | **目标系统** | example-poseidon3.*****.com (Poseidon3企业应用平台) |
 | **发现日期** | 2026-07-07 |
@@ -73,13 +73,13 @@ GET https://example-poseidon3.*****.com/platform-server/member/desk/getLoginSwit
 {: .table}
 | 字段 | 泄露内容 | 风险等级 | 攻击利用价值 |
 |------|----------|----------|-------------|
-| `publicKey` | RSA公钥明文 | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> | 可用于构造加密后的登录密码payload，绕过前端加密保护 |
-| `casServerLoginURL` | 内网CAS服务器地址 `http://172.**.**.**:7070` | <span style="color:#cf222e;font-weight:bold">🔴 高</span> | 暴露内网IP地址和端口，可用于SSRF攻击或内网横向渗透 |
-| `enable.2fa` | 双因素认证状态：`false` | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> | 攻击者确认系统未启用2FA，仅需密码即可完成认证 |
-| `checkVerifyCode` | 验证码校验策略：`0`（未启用） | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> | 攻击者确认可进行无验证码的暴力破解攻击 |
-| `checkPwdEncrypt` | 密码加密策略：`1`（RSA加密） | <span style="color:#1f7bdf">🔵 低</span> | 攻击者了解密码传输加密方式 |
-| `sendSMSCooldown` | 短信发送冷却时间：60秒 | <span style="color:#1f7bdf">🔵 低</span> | 攻击者了解短信接口限频策略 |
-| `deskTitle` | 平台名称 | <span style="color:#1f7bdf">🔵 低</span> | 确认目标系统为Poseidon3平台 |
+| `publicKey` | RSA公钥明文 | <span class="sev sev-mid sev-bold">🟠 中</span> | 可用于构造加密后的登录密码payload，绕过前端加密保护 |
+| `casServerLoginURL` | 内网CAS服务器地址 `http://172.**.**.**:7070` | <span class="sev sev-high sev-bold">🔴 高</span> | 暴露内网IP地址和端口，可用于SSRF攻击或内网横向渗透 |
+| `enable.2fa` | 双因素认证状态：`false` | <span class="sev sev-mid sev-bold">🟠 中</span> | 攻击者确认系统未启用2FA，仅需密码即可完成认证 |
+| `checkVerifyCode` | 验证码校验策略：`0`（未启用） | <span class="sev sev-mid sev-bold">🟠 中</span> | 攻击者确认可进行无验证码的暴力破解攻击 |
+| `checkPwdEncrypt` | 密码加密策略：`1`（RSA加密） | <span class="sev sev-low">🔵 低</span> | 攻击者了解密码传输加密方式 |
+| `sendSMSCooldown` | 短信发送冷却时间：60秒 | <span class="sev sev-low">🔵 低</span> | 攻击者了解短信接口限频策略 |
+| `deskTitle` | 平台名称 | <span class="sev sev-low">🔵 低</span> | 确认目标系统为Poseidon3平台 |
 
 {% include common-index/index-preset.html level="error" msg="警告：泄露的内网CAS服务器地址和RSA公钥可直接用于构造暴力破解攻击和内网渗透，属于高价值情报信息。" %}
 
@@ -174,10 +174,10 @@ curl -sk "https://example-poseidon3.*****.com/platform-server/member/desk/getLog
 {: .table}
 | 维度 | 影响 |
 |------|------|
-| **机密性** | <span style="color:#cf222e;font-weight:bold">🔴 高</span> — 泄露系统内部架构和安全策略 |
-| **完整性** | <span style="color:#1f7bdf">🔵 低</span> — 不直接导致数据篡改 |
-| **可用性** | <span style="color:#1f7bdf">🔵 低</span> — 不直接影响系统可用性 |
-| **业务影响** | <span style="color:#bc6f00;font-weight:bold">🟠 中</span> — 为后续攻击提供关键情报 |
+| **机密性** | <span class="sev sev-high sev-bold">🔴 高</span> — 泄露系统内部架构和安全策略 |
+| **完整性** | <span class="sev sev-low">🔵 低</span> — 不直接导致数据篡改 |
+| **可用性** | <span class="sev sev-low">🔵 低</span> — 不直接影响系统可用性 |
+| **业务影响** | <span class="sev sev-mid sev-bold">🟠 中</span> — 为后续攻击提供关键情报 |
 
 ---
 

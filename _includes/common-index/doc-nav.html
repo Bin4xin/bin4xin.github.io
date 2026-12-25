@@ -23,13 +23,13 @@
 
 <nav class="doc-nav">
   <div class="doc-nav-header">
-    <i class="fas fa-book-open"></i>
+    <i class="fas fa-book-open" aria-hidden="true"></i>
     <span>文档导航</span>
   </div>
 
   <div class="doc-nav-search">
-    <input type="text" id="doc-search" placeholder="搜索文档..." autocomplete="off" />
-    <i class="fas fa-search"></i>
+    <input type="text" id="doc-search" placeholder="搜索文档..." aria-label="搜索文档" autocomplete="off" />
+    <i class="fas fa-search" aria-hidden="true"></i>
   </div>
 
   {% for dir in sorted_directions %}
@@ -62,11 +62,11 @@
     {% endfor %}
 
   <div class="doc-nav-group" data-dir="{{ dir }}">
-    <button class="doc-nav-group-toggle" data-target="doc-group-{{ dir }}">
-      <i class="fas fa-folder doc-nav-group-icon"></i>
+    <button type="button" class="doc-nav-group-toggle" data-target="doc-group-{{ dir }}" aria-controls="doc-group-{{ dir }}" aria-expanded="true">
+      <i class="fas fa-folder doc-nav-group-icon" aria-hidden="true"></i>
       <span>{{ label_display | upcase }}</span>
       <em class="doc-nav-count">{{ count }}</em>
-      <i class="fas fa-chevron-down doc-nav-arrow"></i>
+      <i class="fas fa-chevron-down doc-nav-arrow" aria-hidden="true"></i>
     </button>
 
     <ul class="doc-nav-list" id="doc-group-{{ dir }}">
@@ -81,7 +81,7 @@
       {% for doc in sorted_group %}
       <li class="doc-nav-item {% if doc.url == current_url %}is-active{% endif %}">
         <a href="{{ doc.url | relative_url }}" title="{{ doc.title }}">
-          {% if doc.icon %}<i class="{{ doc.icon }}"></i>{% endif %}
+          {% if doc.icon %}<i class="{{ doc.icon }}" aria-hidden="true"></i>{% endif %}
           <span class="doc-nav-label">{{ doc.short_title | default: doc.title }}</span>
         </a>
       </li>
@@ -163,4 +163,34 @@
         sidebarHandle.click();
     }
   window.collapseDocSidebar = collapseDocSidebar;
+
+  /* 分组折叠状态同步到 aria-expanded：
+     cate-document.js 只切 .is-collapsed / 行内 display，不改 ARIA，
+     所以这里在点击后与 class 变化时把状态补到按钮上。 */
+  (function () {
+    var btns = document.querySelectorAll('.doc-nav-group-toggle');
+    if (!btns.length) return;
+
+    function sync(btn) {
+      var group = btn.closest('.doc-nav-group');
+      if (!group) return;
+      btn.setAttribute('aria-expanded', group.classList.contains('is-collapsed') ? 'false' : 'true');
+    }
+
+    Array.prototype.forEach.call(btns, function (btn) {
+      btn.addEventListener('click', function () {
+        setTimeout(function () { sync(btn); }, 0);
+      });
+      sync(btn);
+    });
+
+    if (typeof MutationObserver !== 'undefined') {
+      Array.prototype.forEach.call(document.querySelectorAll('.doc-nav-group'), function (group) {
+        var btn = group.querySelector('.doc-nav-group-toggle');
+        if (!btn) return;
+        new MutationObserver(function () { sync(btn); })
+          .observe(group, { attributes: true, attributeFilter: ['class'] });
+      });
+    }
+  })();
   </script>

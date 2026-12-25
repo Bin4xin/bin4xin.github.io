@@ -17,7 +17,7 @@ permalink: /about/Cobalt-Stike-hidden-true-ip/
 
 ## cobaltstrike服务端配置
 
-> *TIPS*: [查看Cobalt Stike服务器搭建](/about/Cobalt-Stike-Server-build-walkthrough/)
+> *TIPS*: [查看Cobalt Stike服务器搭建](/about/Cobalt-Strike-Server-build-walkthrough/)
 
 - 登录VPS启动`teamserver`
 - 修改域名dns到Cloudflare

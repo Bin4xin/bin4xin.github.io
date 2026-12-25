@@ -19,7 +19,7 @@ public class Main {
     }
 }
 ```
-### <kbd>⌘ command</kbd>+ 左键单击 `TDOAFrame` 跳转<a href=""> <i class="fa fa-hand-o-down"></i></a>
+### <kbd>⌘ command</kbd>+ 左键单击 `TDOAFrame` 跳转<i class="fa fa-hand-o-down" aria-hidden="true"></i>
 ```java
 //TDOAFrame.java
 import javax.swing.*;
@@ -46,12 +46,12 @@ public class TDOAFrame extends JFrame {
 同样的，我们通过初始化按钮监听器，传入对应按钮所对应的参数，如：
 `GetCookieActionListener(field_url, field_cookie, textArea)` & `GetShellActionListener(field_url, field_cookie, jcomboBox, textArea)`
 
-即：`button获取cookie`获取用户输入的`field_url, field_cookie` 输入到`textArea`<a href=""><i class="fa fa-hand-o-right"></i></a> 紧接着`button利用按钮`点击触发获取`field_url, field_cookie, jcomboBox`，
+即：`button获取cookie`获取用户输入的`field_url, field_cookie` 输入到`textArea`<i class="fa fa-hand-o-right" aria-hidden="true"></i> 紧接着`button利用按钮`点击触发获取`field_url, field_cookie, jcomboBox`，
 将最终结果输出到`textArea`，但我们从图形界面来看，两个文本域应该不是同一个域，实际上我也很奇怪这一点。
 
 紧接着，继续
 
-### <kbd>⌘ command</kbd> + 左键单击`GetCookieActionListener`跳转<a href=""> <i class="fa fa-hand-o-down"></i></a>
+### <kbd>⌘ command</kbd> + 左键单击`GetCookieActionListener`跳转<i class="fa fa-hand-o-down" aria-hidden="true"></i>
 
 ```
 private JTextField field_url; //目标地址

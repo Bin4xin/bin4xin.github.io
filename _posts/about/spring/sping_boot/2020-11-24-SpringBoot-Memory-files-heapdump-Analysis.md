@@ -13,7 +13,7 @@ desc: 「Spring」
 ------
 **本文通过下面三个问题进行技术分享：**
 - **在哪些地方可以发现？关于SpringBoot的一些参考**
-    - [Spring Boot框架渗透参考](/blog/2020/Spring-boot/){:target="_blank"}
+    - [Spring Boot框架渗透参考](/blog/2020/spring-boot-vuln-summary/){:target="_blank"}
 - **发现了怎么找到她？heapdump文件下载路由**
     - spring boot v1版本：
         * https://url-to-spring-boot-error/heapdump

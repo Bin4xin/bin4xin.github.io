@@ -6,7 +6,7 @@ brand: SENTINEL SECURITY, LAB
 description: 哨兵安全实验室
 baseurl: "" #important: start with /
 url: "https://bin4xin.github.io"
-web_version: ver 4.0.1
+web_version: ver 4.1.1
 script_version: ver 1.0.2
 timezone: Asia/Shanghai #set timezone to display build time correctly
 highlighter: rouge
@@ -19,7 +19,7 @@ kramdown:
 permalink: "/:categories/:year/:title/"
 
 excerpt_separator: <!--more--> #use this in posts to define how long the excerpt of the post (that is shown on the Blog page) is
-plugins: [ "jekyll-toc", "jekyll-roman"]
+plugins: [ "jekyll-toc", "jekyll-roman", "jekyll-sitemap"]
 
 #--[toc plugin], while run jekyll to build sites, jekyll-toc could define some to display:
 #--the toc class
@@ -41,7 +41,35 @@ collections:
   document:
     output: true
     permalink: /:collection/:path/
-exclude: ['BUILD.md', 'README.md','vendor']
+# 注意：Jekyll 的 exclude 是「整体替换」默认值，不是追加。一旦写了 exclude，
+# 默认排除的 Gemfile / Gemfile.lock / node_modules / .sass-cache / vendor/bundle 等全部失效，
+# 之前正是因此把 Gemfile.lock 与 scripts/ 发布到了 gh-pages。
+exclude:
+  - README.md
+  - BUILD.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - node_modules
+  - scripts
+  - _prompts
+  - bin4xin.github.io.wiki
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
+  # 以下为「已发布但零引用」的资产：保留在仓库里，只是不再随站点发布（约 21 MB）
+  - assets/ga.json
+  - assets/metadata
+  - assets/svgs
+  - assets/sprites
+  - assets/img/readme-banner.png
+  # 8.7 MB PNG 海报仅被 README 引用（GitHub 渲染），首页已改用 assets/img/readme-banner2.webp
+  - assets/img/readme-banner2.png
+  # 仓库里的 CNAME 只剩 CRLF 两个字节；站点用默认 bin4xin.github.io 域名，发布空 CNAME 只会
+  # 让 GitHub Pages 的自定义域设置处于「已配置但无效」状态。要恢复自定义域时先写入域名再移除本行。
+  - CNAME
 
 # Short text about your company. Shown in footer on every page and also separately on Home and Contact page.
 about: "本站由哨兵安全实验室支持创办"
@@ -51,5 +79,6 @@ githubAccess: "https://github.com/Bin4xin"
 githubRepos: "bin4xin.github.io"
 # repos:
 githubIO: "https://bin4xin.github.io"
+giteeIO: "https://bin4xin.gitee.io"
 githubRepos-Branch: "main"
 # Build commit hash strings settings
