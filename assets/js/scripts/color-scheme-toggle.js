@@ -80,8 +80,8 @@
             root.style.setProperty('--color-bg-darker', '#f5f5f5');
             root.style.setProperty('--color-text', '#384452');
             root.style.setProperty('--color-text-secondary', '#555');
-            root.style.setProperty('--color-link', '#088acb');
-            root.style.setProperty('--color-link-hover', '#62bbe7');
+            root.style.setProperty('--color-link', '#0969da');
+            root.style.setProperty('--color-link-hover', '#0550ae');
             root.style.setProperty('--color-primary', '#82318E');
             root.style.setProperty('--color-border', '#ddd');
             root.style.setProperty('--color-navbar-bg', '#d3d3d3');
