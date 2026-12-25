@@ -22,6 +22,8 @@ concurrency:
 jobs:
   build:
     name: build + gate + deploy
+    permissions:
+      contents: write
     # 固定 22.04：workflow 仍用 Ruby 2.6，而 ubuntu-latest(24.04) 已不再提供 2.6 预编译包。
     runs-on: ubuntu-22.04
     env:
