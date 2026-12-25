@@ -16,6 +16,10 @@
 
 | 日期 | 变更内容 | 备注 |
 |:---|:---|:---|
+| 2026/12/24 | WEB 版本更新到 4.1.1 | [_config.yml](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_config.yml#L9) |
+| 2026/12/24 | feat: 首页重构为全屏视频门户；文案、统计、入口和视频源由 _data/home.yml 驱动；导航复用 nav.html；原项目展示页迁至 /projects/ | [_data/home.yml](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_data/home.yml) |
+| 2026/12/24 | feat: 新增 banner-1 / banner-2 WebM 视频源；首页按序播放两段视频 | [index.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/index.html) |
+| 2026/12/24 | perf: 为首页 readme-banner2 海报生成 WebP 版本，图片由 8.4 MB PNG 缩减至约 952 KB | [readme-banner2.webp](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/img/readme-banner2.webp) |
 | 2026/12/22 | fix: 修复白天模式下导航汉堡按钮不可见：补齐 prefers-color-scheme: light 下的图标、边框与 hover 配色 | [style.scss](https://github.com/Bin4xin/bin4xin.github.io/blob/main/assets/css/style.scss) |
 | 2026/12/22 | feat: About 侧边栏折叠按钮改为 Apple 风格毛玻璃边缘把手；移动端新增文章目录底部抽屉，移除旧 sidebar-toggle-btn | [about.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_layouts/about.html) |
 | 2026/12/22 | fix: Document 侧边栏折叠把手与 About 统一（毛玻璃胶囊 + chevron + aria 状态），目录滚动时把手保持固定 | [doc-nav.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/common-index/doc-nav.html) |
@@ -148,7 +152,7 @@
 | 2022/09/25 | About/Daily 布局重构 | — |
 | 2022/09/22 | 新增网鼎杯 Web FindIT；更新 copy.js | — |
 | 2022/09/17 | 新增 btnloadmore.js 加载更多按钮 | — |
-| 2022/09/14 | 更改书签显示为 flex-column；修改 Blog 展示页面 | [blog.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/_includes/_primaryindex/blog.html) |
+| 2022/09/14 | 更改书签显示为 flex-column；修改 Blog 展示页面 | [blog/index.html](https://github.com/Bin4xin/bin4xin.github.io/blob/main/blog/index.html) |
 | 2022/09/10 | 新增《互联网记忆》日志文章 | — |
 | 2022/09/07 | 新增网鼎杯 2022 白虎 WriteUp；编辑 Action 文章 | — |
 | 2022/07/17 | 修复 .tooltipped:after 暗黑模式显示 | — |
