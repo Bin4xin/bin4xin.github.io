@@ -1126,13 +1126,8 @@ code{
   font-family: var(--font-mono);
   font-size: 0.875em;
   padding: 0.15em 0.4em;
-  background: #eff1f3;
+  background: var(--doc-inline-code-bg);
   border-radius: 4px; }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) code{
-      background: rgba(110, 118, 129, 0.2); }
-}
-:root[data-theme="dark"] code{
-    background: rgba(110, 118, 129, 0.2); }
 hr{
   border: none;
   border-top: 1px solid #d0d7de;
@@ -2598,11 +2593,6 @@ h1,h2,h3,h4,h5,h6{
 :root[data-theme="dark"] pre{
   color: #ccc;
   background-color: #272822; }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) code{
-    background-color: #060d0b; }
-}
-:root[data-theme="dark"] code{
-  background-color: #060d0b; }
 .dropdown-menu{
   background: #384452; }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dropdown-menu{
@@ -4684,33 +4674,7 @@ body,.post-content,.article-content{
   overflow-x: auto;
   -webkit-overflow-scrolling: touch; }
 .dl-tab-btn{
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 16px;
-  margin: 4px 6px 4px 0;
-  background: var(--doc-surface);
-  border: 1px solid var(--doc-border);
-  border-radius: 8px;
-  color: var(--doc-muted);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  cursor: pointer;
-  transition: all .25s ease;
-  font-style: normal; }
-.dl-tab-btn:hover{
-  color: var(--doc-text);
-  border-color: var(--doc-border-hover);
-  background: var(--doc-surface-hover); }
-.dl-tab-btn.active{
-  color: #ffffff;
-  background: var(--doc-accent);
-  border-color: var(--doc-accent);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
-.dl-tab-btn i{
-  font-size: .8rem; }
+  margin: 4px 6px 4px 0; }
 csmall{
   display: block;
   font-size: .72rem;
