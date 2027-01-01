@@ -1,11 +1,11 @@
 
 <a href="https://bin4xin.github.io/">
-  <img src="./assets/img/readme-banner2.png" width="100%" alt="Bin4xin — Security Researcher, Incident Response, Builder, Sentinel" />
+  <img src="./assets/img/readme-banner2.webp" width="100%" alt="Bin4xin — Security Researcher, Incident Response, Builder, Sentinel" />
 </a>
 
 <br>
 
-<h1><img src="./assets/img/logo-small.svg" width="34" height="25" alt="" align="middle" /> 哨兵 · SENTINEL SECURITY LAB</h1>
+<h1><img src="./assets/img/logo-small.webp" width="34" height="25" alt="" align="" /> 哨兵 · SENTINEL SECURITY LAB</h1>
 
 <p>Security research · Incident response · Practical tools</p>
 
